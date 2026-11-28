@@ -1,0 +1,29 @@
+{
+ "curves": 64687,
+ "conductor_max": 9999,
+ "status": {
+  "ok": 64687
+ },
+ "ok_by_analytic_rank": {
+  "0": 30427,
+  "1": 31871,
+  "2": 2388,
+  "3": 1
+ },
+ "sha_an_distribution_ok": {
+  "1": 62062,
+  "4": 1836,
+  "9": 508,
+  "16": 181,
+  "25": 65,
+  "36": 6,
+  "49": 18,
+  "64": 6,
+  "81": 3,
+  "100": 1,
+  "121": 1
+ },
+ "max_sha_err_ok": 1.69e-34,
+ "min_precision_agreement_digits_ok": 38,
+ "sha256_csv": "a6a3654c4429e8811ed2c7b015ed76755439f636e07501a47e5c7917f9fd4b93"
+}

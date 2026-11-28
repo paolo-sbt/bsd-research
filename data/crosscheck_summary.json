@@ -1,0 +1,21 @@
+{
+ "source": "https://raw.githubusercontent.com/JohnCremona/ecdata/6fedd3ab463a70e52061ebc0b04832ad19fd2e01/allbsd/allbsd.00000-09999",
+ "source_sha256": "b078b5226d276fbc64289833abfd8430e3f5969c657bc32f94db546e8f96e8fd",
+ "curves_in_source": 64687,
+ "curves_in_ours": 64687,
+ "disagreements": 0,
+ "exact_field_mismatches": {
+  "rank": 0,
+  "torsion": 0,
+  "tamagawa": 0,
+  "sha_int": 0,
+  "ainvs": 0
+ },
+ "max_relative_difference": {
+  "omega": 5.000176169933526e-15,
+  "lstar": 4.883199632326945e-15,
+  "regulator": 5.052265793581331e-15,
+  "sha": 0.0
+ },
+ "tolerance": 1e-12
+}

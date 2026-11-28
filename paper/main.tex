@@ -1,0 +1,335 @@
+\documentclass[11pt]{amsart}
+\usepackage[OT2,T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{microtype}
+\emergencystretch=3em
+\DeclareSymbolFont{cyrletters}{OT2}{wncyr}{m}{n}
+\DeclareMathSymbol{\Sha}{\mathalpha}{cyrletters}{"58}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{conjecture*}{Conjecture}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\status}[1]{\textsf{[#1]}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\ran}{r_{\mathrm{an}}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\input{numbers.tex}
+
+\title[A reproducible verification of the BSD formula]{A reproducible verification of the
+Birch and Swinnerton-Dyer formula for elliptic curves of conductor below $10^4$, with a formal
+statement of the rank conjecture}
+\author{Millennium Research Lab}
+\subjclass[2020]{11G05, 11G40, 14G10, 11F67}
+\keywords{elliptic curves, Birch and Swinnerton-Dyer conjecture, $L$-functions,
+Tate--Shafarevich group, modular symbols, formal verification, Lean}
+
+\begin{document}
+
+\begin{abstract}
+The conjecture of Birch and Swinnerton-Dyer remains open; this paper does not settle it.
+We report an independent and fully scripted recomputation of every quantity in the
+Birch and Swinnerton-Dyer formula for all \NCurves{} elliptic curves over $\Q$ of conductor
+below $10\,000$, together with three checks of its reliability: agreement at two working
+precisions, agreement to within the printed precision ($\le\XMaxRelL$ relative difference)
+with the independently computed tables of Cremona for every curve, and an exact
+modular-symbol certificate that $L(E,1)=0$ for each of the \NRankTwo{} curves of analytic
+rank two. For every curve the analytic and algebraic ranks agree and the analytic order of
+the Tate--Shafarevich group lies within $\MaxShaErr$ of a perfect square. We also give a
+machine-checked statement of the rank part of the conjecture in Lean~4 using Mathlib's
+$L$-series of a Weierstrass curve, a proof that the analytic rank in that statement is well
+defined, and formal certificates for the curve data used. Finally we give an audited map of
+the gap between known theorems and the full conjecture. Every statement carries a label
+indicating whether it is a known theorem, proved here, formally verified, numerically
+verified, or conjectural.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $E/\Q$ be an elliptic curve of conductor $N$. By the modularity theorem
+\cite{wiles1995,taylorwiles1995,bcdt2001} its $L$-function $L(E,s)$ extends to an entire
+function satisfying a functional equation relating $s$ and $2-s$ with sign $w(E)=\pm1$.
+Write $\ran=\operatorname{ord}_{s=1}L(E,s)$ and $r=\operatorname{rank}E(\Q)$.
+
+\begin{conjecture*}[Birch and Swinnerton-Dyer] \status{CONJECTURAL}
+\begin{enumerate}
+\item (rank part) $r=\ran$;
+\item (finiteness) $\Sha(E/\Q)$ is finite;
+\item (leading term)
+\[
+  \frac{L^{(r)}(E,1)}{r!}
+  \;=\; \frac{\Omega_E\cdot\Reg_E\cdot\#\Sha(E/\Q)\cdot\prod_{p}c_p}{\#E(\Q)_{\mathrm{tors}}^{2}} .
+\]
+\end{enumerate}
+\end{conjecture*}
+
+\subsection*{What is known}
+When $\ran\le1$, (1) and (2) are known for every $E/\Q$ by Gross--Zagier
+\cite{grosszagier1986} and Kolyvagin \cite{kolyvagin1989,kolyvagin1990}, using modularity and
+non-vanishing results for twists \cite{bfh1990,murtymurty1991}. The $p$-part of (3) is known
+in rank zero for many ordinary primes through Kato's Euler system and the main conjecture of
+Skinner--Urban \cite{kato2004,skinnerurban2014}, and in rank one for good primes $p\ge5$ with
+irreducible residual representation for semistable curves \cite{jsw2017}, building on
+\cite{zhang2014,skinner2020}; CM curves are treated in \cite{rubin1991} and in recent work
+\cite{burungaletian2020,burungaletian2026}. Bhargava, Shankar, Skinner and Zhang showed that a
+majority of curves, ordered by height, satisfy (1)
+\cite{bhargavashankar2015quartic,bhargavashankar2015cubic,bhargavaskinner2014,bsz2014}. When
+$\ran\ge2$ nothing is known in general; in particular, as far as we were able to verify, no
+curve of rank two is known to have finite $\Sha$ \cite{banwait2026}. Section~\ref{sec:discussion}
+and the file \path{frontier/gap_map.md} give a ranked list of the open steps.
+
+On the computational side, Cremona's tables \cite{cremonadata,ecdata} contain all curves of
+conductor below $500\,000$ with their BSD invariants, and the full formula (3) has been proved
+for many individual curves of analytic rank at most one and small conductor
+\cite{gjpst2009,miller2011,creutzmiller2012}.
+
+\subsection*{Contribution}
+This paper makes no claim toward a proof or disproof of the conjecture. Its contributions are:
+\begin{enumerate}
+\item an independent recomputation, with a single open-source system \cite{pari2026}, of every
+quantity in (3) for all \NCurves{} curves of conductor $N<10^4$, with explicit consistency
+checks (Section~\ref{sec:results});
+\item a curve-by-curve comparison with the independently computed tables of
+\cite{ecdata}, with no disagreement (Proposition~\ref{prop:crosscheck});
+\item an exact (rational-arithmetic) certificate that $L(E,1)=0$ for every curve of analytic
+rank two in the range, which removes the only zero-test in the determination of the analytic
+rank of these curves (Proposition~\ref{prop:modsym});
+\item a formal statement in Lean~4 \cite{lean4,mathlib2020} of the rank part of the conjecture
+(Section~\ref{sec:formal});
+\item an audited summary of the literature with every hypothesis that could not be checked
+marked as such (\path{frontier/what_is_proven.md}).
+\end{enumerate}
+
+\subsection*{Status labels}
+Every statement carries one label: \status{KNOWN-THEOREM} (published, cited);
+\status{PROVEN-HERE} (proof given here); \status{FORMALLY-VERIFIED} (checked in Lean with no
+\texttt{sorry}); \status{NUMERICALLY-VERIFIED} (floating-point computation, without rigorous
+error bounds); \status{CONDITIONAL}; \status{CONJECTURAL}.
+
+\section{Preliminaries and notation}\label{sec:prelim}
+
+All curves are given by their global minimal Weierstrass models, as listed in Cremona's
+tables, with Cremona labels. We use:
+\begin{itemize}
+\item $\Omega_E=\omega_1\cdot n_\infty$, where $\omega_1>0$ is the least positive real period
+of the Néron differential and $n_\infty\in\{1,2\}$ is the number of connected components of
+$E(\mathbb{R})$ ($n_\infty=2$ if and only if $\Delta_E>0$);
+\item $\Reg_E=\det\big(\langle P_i,P_j\rangle\big)$ for a basis $P_1,\dots,P_r$ of
+$E(\Q)/E(\Q)_{\mathrm{tors}}$, where $\langle\,,\rangle$ is the Néron--Tate pairing with the
+normalisation $\hat h(P)=\lim 4^{-n}h(2^nP)$ and $h(x/z^{2})=\log\max(|x|,|z|^{2})$ (the
+normalisation for which (3) is stated); $\Reg_E=1$ if $r=0$;
+\item $c_p=[E(\Q_p):E^0(\Q_p)]$ the Tamagawa numbers;
+\item the leading coefficient $L^*(E)=L^{(\ran)}(E,1)/\ran!$;
+\item the \emph{analytic order of $\Sha$}
+\[
+  \#\Sha_{\mathrm{an}}(E)\;=\;\frac{L^*(E)\cdot\#E(\Q)_{\mathrm{tors}}^2}{\Omega_E\cdot\Reg_E\cdot\prod_pc_p},
+\]
+the value predicted by (3) when $r=\ran$.
+\end{itemize}
+
+\begin{remark}\label{rem:pari}
+Two conventions of the software are relevant and were checked on examples with known
+values: PARI/GP's \texttt{ellanalyticrank} returns $L^{(\ran)}(E,1)$ \emph{without} the
+factor $1/\ran!$ (for $5077a1$ it returns $10.3911\ldots=3!\cdot1.73184\ldots$), and
+\texttt{elltamagawa} includes the factor $n_\infty$; we therefore take $\prod c_p$ from
+\texttt{ellglobalred} and compute $\Omega_E$ from the period lattice directly.
+\end{remark}
+
+\section{Main results}\label{sec:results}
+
+Let $\mathcal{C}$ be the set of the \NCurves{} elliptic curves over $\Q$ of conductor $N<10^4$
+in Cremona's tables \cite{ecdata}, with the Mordell--Weil generators listed there.
+
+\begin{proposition}[Ranks]\label{prop:rank} \status{NUMERICALLY-VERIFIED}
+For every $E\in\mathcal{C}$, the analytic rank $\ran$ computed numerically, the number of
+generators listed in the tables, and the rank bounds from $2$-descent satisfy
+$r_{\mathrm{lo}}\le\ran\le r_{\mathrm{hi}}$ and $\ran=\#\{\text{generators}\}$. For \NDescent{}
+curves the $2$-descent bounds coincide; for the remaining \NGZK{} curves (all of analytic rank
+$0$, with $\#\Sha_{\mathrm{an}}\in\{16,64\}$, so that $\Sha[2]$ is expected to be
+non-trivial) the descent bound does not close and the
+rank is $0$ by Corollary~\ref{cor:gzk}. The distribution is
+\begin{center}\input{table_rank.tex}\end{center}
+\end{proposition}
+
+\begin{proof}[Method]
+The analytic rank is computed by \texttt{ellanalyticrank} at $57$ and at $38$ significant
+digits; both runs agree for every curve. The rank bounds are from \texttt{ellrank}. The
+generators are checked to lie on the curve, and their height matrix is non-singular. The
+smallest leading coefficient that occurs is $\MinLZero$ for $\ran=0$, $\MinLOne$ for
+$\ran=1$ and $\MinLTwo$ for $\ran\ge2$, so no non-vanishing decision is close to the
+working precision. These are floating-point computations without rigorous error bounds.
+\end{proof}
+
+\begin{corollary}\label{cor:gzk} \status{KNOWN-THEOREM, applied}
+For each of the \NRankLeOne{} curves $E\in\mathcal{C}$ with $\ran\le1$, provided the analytic
+rank is as computed in Proposition~\ref{prop:rank}, one has $r=\ran$ and $\Sha(E/\Q)$ is
+finite.
+\end{corollary}
+\begin{proof}
+This is the theorem of Gross--Zagier and Kolyvagin \cite{grosszagier1986,kolyvagin1990}
+(with \cite{bfh1990,murtymurty1991} and modularity \cite{bcdt2001}); see
+\path{frontier/what_is_proven.md}, Statement~4.1.
+\end{proof}
+
+\begin{proposition}[Exact vanishing of $L(E,1)$ in analytic rank two]\label{prop:modsym}
+\status{PROVEN-HERE, computer-assisted}
+Of the \MSCurves{} curves $E\in\mathcal{C}$ with numerically computed $\ran\ge2$, the plus
+modular symbol $\{0,\infty\}^+$ attached to $E$ vanishes exactly for \MSVanishTwo{} curves
+of analytic rank two (and for the rank-three curve $5077a1$). Consequently, for each of the
+\NRankTwo{} curves of analytic rank two, $L(E,1)=L'(E,1)=0$, so that
+$\operatorname{ord}_{s=1}L(E,s)\ge2$; since the numerically computed $L''(E,1)/2$ is at least
+$\MinLTwo$, $\ran=2$ \status{NUMERICALLY-VERIFIED}.
+\end{proposition}
+\begin{proof}
+Let $f$ be the newform attached to $E$. By Manin \cite{manin1972}, $L(f,1)=L(E,1)$ is the
+integral of $f$ along the path from $0$ to $i\infty$, which is a rational multiple of the real
+period; it vanishes if and only if the plus modular symbol of $f$ on $\{0,\infty\}$ vanishes.
+PARI/GP's \texttt{msfromell(E,1)} returns this symbol in the space $\mathrm{msinit}(N,2)$,
+computed by exact linear algebra over $\Q$, and \texttt{mseval} evaluates it on $\{0,\infty\}$
+as an exact rational number; this number is $0$ for every curve listed in
+\path{data/modsym_rank_ge2.csv} with analytic rank two (\MSNonVanishTwo{} exceptions,
+\MSErrors{} failures). For these curves $w(E)=+1$, so the functional equation forces $L'(E,1)=0$.
+The correctness of the conclusion rests on the correctness of PARI/GP's modular-symbol code.
+\end{proof}
+
+\begin{proposition}[Leading term]\label{prop:sha} \status{NUMERICALLY-VERIFIED}
+For every $E\in\mathcal{C}$, $\#\Sha_{\mathrm{an}}(E)$ lies within $\MaxShaErr$ of a positive
+integer, and that integer is a perfect square. The values occurring are
+\begin{center}\input{table_sha.tex}\end{center}
+with \NShaNontrivial{} curves having $\#\Sha_{\mathrm{an}}>1$ and maximum $\MaxSha$.
+\end{proposition}
+
+\begin{remark}
+For $\ran\le1$ the finiteness of $\Sha$ is known (Corollary~\ref{cor:gzk}), and
+Proposition~\ref{prop:sha} is consistent with (3) but does not prove it: proving (3) for an
+individual curve requires bounding $\#\Sha(E/\Q)[p^\infty]$ at every prime, as done in
+\cite{gjpst2009,miller2011,creutzmiller2012}. For $\ran\ge2$ finiteness of $\Sha$ is unknown
+for every curve, and $\#\Sha_{\mathrm{an}}$ is only the value the conjecture predicts.
+\end{remark}
+
+\begin{proposition}[Independent cross-check]\label{prop:crosscheck} \status{NUMERICALLY-VERIFIED}
+For each of the \XCurves{} curves in the file \texttt{allbsd.00000-09999} of \cite{ecdata}
+(computed independently with \texttt{eclib}), the rank, torsion order, Tamagawa product,
+Weierstrass model and rounded $\#\Sha_{\mathrm{an}}$ agree exactly with ours, and the real
+period, leading coefficient and regulator agree to relative differences at most
+$\XMaxRelOmega$, $\XMaxRelL$ and $\XMaxRelReg$ respectively (the file prints $15$ significant
+digits). The number of disagreements is \XDisagree.
+\end{proposition}
+
+No counterexample to any part of the conjecture occurs in $\mathcal{C}$. This is consistent
+with all previous computations and says nothing about curves outside $\mathcal{C}$.
+
+\section{Computational evidence}\label{sec:comp}
+
+\subsection{Methods}
+All computations use PARI/GP~2.19.1 \cite{pari2026} through its Python interface. For each
+curve, \path{scripts/bsd_verify.py} computes $\ran$ and $L^*(E)$, $2$-descent rank bounds,
+the regulator of the listed generators (with $p$-saturation checked for all $p\le100$ by
+\texttt{ellsaturation}), $\Omega_E$, $\prod c_p$, the torsion order and $\#\Sha_{\mathrm{an}}$,
+at $57$ and at $38$ significant digits, and also computes $\#\Sha_{\mathrm{an}}$ a second way
+from PARI/GP's \texttt{ellbsd} constant. A curve is recorded as consistent only if every check
+passes; the minimum agreement between the two precisions is \MinPrecAgree{} digits (the full
+lower precision) for every curve.
+
+\subsection{Error control}
+The computations are in floating point. PARI/GP does not provide rigorous error bounds for
+$L$-values, so these results are labelled \status{NUMERICALLY-VERIFIED}. The safeguards are:
+agreement between two working precisions; agreement with an independent implementation
+(Proposition~\ref{prop:crosscheck}); a margin of more than $25$ orders of magnitude between
+every leading coefficient and the working precision; and an exact certificate for the only
+zero-test that is not forced by the functional equation in ranks $\le 2$
+(Proposition~\ref{prop:modsym}). An interval-arithmetic computation of $L$-values would
+upgrade Propositions~\ref{prop:rank} and~\ref{prop:sha}; it was not carried out here.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_rank_proportions.pdf}
+\caption{Proportion of curves of analytic rank $0$, $1$ and $\ge2$ in $\mathcal{C}$, by
+conductor.}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_sha_error.pdf}
+\caption{Distance between $\#\Sha_{\mathrm{an}}(E)$ and the nearest integer, for the curves
+of $\mathcal{C}$ where it is non-zero at working precision.}
+\end{figure}
+
+\subsection{Reproducibility}
+From the repository root:
+\begin{verbatim}
+scripts/fetch_data.sh
+scripts/run_sweep.sh 1 10000 250 4
+python3 scripts/crosscheck_cremona.py
+python3 scripts/modsym_check.py 0 1
+python3 scripts/merge_modsym.py
+python3 scripts/make_figures.py
+python3 scripts/make_numbers.py
+\end{verbatim}
+The sweep takes about two minutes on four cores; the modular-symbol step takes longer
+(it computes $\mathrm{msinit}(N,2)$ for each conductor carrying a curve of rank two).
+The SHA-256 of \path{data/bsd_verification.csv} begins \texttt{\CsvHash}; that of the
+comparison file begins \texttt{\XSourceHash}.
+
+\section{Formal verification}\label{sec:formal}
+
+The Lean~4 project in \path{formal/} (Mathlib tag \texttt{v4.37.0-rc1}) contains:
+\begin{itemize}
+\item \texttt{BSDFormal.WeakBSD E}: the rank part of the conjecture for a Weierstrass curve
+$E/\Q$, stated as: $E(\Q)$ is a finitely generated group, and there is an entire function
+agreeing with Mathlib's \texttt{WeierstrassCurve.LSeries E} on $\operatorname{Re}s>3/2$
+whose order of vanishing at $s=1$ equals the $\mathbb{Z}$-rank of $E(\Q)$. \status{definition}
+\item \texttt{BSDFormal.analyticOrder\_unique}: any two such entire extensions have the
+same order at $s=1$ (identity theorem), so the analytic rank in the statement is well
+defined. \status{FORMALLY-VERIFIED}
+\item Discriminants of 11a1, 11a3, 37a1, 389a1, 5077a1 and 571a1, and the fact that the
+listed generators of 37a1, 389a1 and 5077a1 are nonsingular rational points.
+\status{FORMALLY-VERIFIED}
+\end{itemize}
+All theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound} (\path{scripts/check_axioms.sh}). Mathlib does not yet contain the
+analytic continuation of $L(E,s)$, the Mordell--Weil theorem, the canonical height, the real
+period, Tamagawa numbers or the Tate--Shafarevich group of an elliptic curve, so neither the
+finiteness statement nor the leading-term formula can be stated, and no numerical result of
+Section~\ref{sec:results} is formalized. Build: \texttt{lake exe cache get; lake build}.
+
+\section{Discussion}\label{sec:discussion}
+
+The conjecture remains open \status{CONJECTURAL}. The steps that separate the known theorems
+from it are, in decreasing distance from current methods (\path{frontier/gap_map.md}):
+(G1) finiteness of $\Sha$ for any curve with $\ran\ge2$, for which no method is known;
+(G2) the rank part for $\ran\ge2$ in general, which would require constructing $\ran$
+independent points, a higher-rank analogue of Heegner points over $\Q$ (in the function-field
+setting higher derivatives are accessible \cite{yunzhang2017,yunzhang2019}); and (G3) the
+leading-term formula for $\ran\le1$ at the remaining primes ($p=2$, $p=3$ in general, primes
+of additive or multiplicative reduction, reducible residual representations). The $p$-parity
+conjecture is known \cite{dokchitser2010}; full parity would follow from finiteness of $\Sha$.
+
+Natural extensions of the computations here are: rigorous interval-arithmetic $L$-values;
+exact modular-symbol certificates for $L(E,1)\ne0$ in rank zero, which together with
+\cite{manin1972} and the Manin constant give $\#\Sha_{\mathrm{an}}$ as an exact rational
+number; larger conductor ranges; and, as Mathlib grows, formal statements of the full
+conjecture.
+
+\section*{Data and code availability}
+All data and code are in this repository: \path{data/bsd_verification.csv} (one row per curve),
+\path{data/summary.json}, \path{data/crosscheck_cremona.csv} and
+\path{data/crosscheck_summary.json}, \path{data/modsym_rank_ge2.csv}, the scripts in
+\path{scripts/}, and the Lean project in \path{formal/}. External inputs (Cremona's database
+packaged for PARI/GP and the file \texttt{allbsd.00000-09999}) are downloaded by the scripts and
+recorded by SHA-256 in \path{data/MANIFEST.sha256}.
+
+\bibliographystyle{amsplain}
+\bibliography{../bib/refs}
+
+\end{document}
