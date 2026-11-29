@@ -1,0 +1,14 @@
+  *** msfromell: Warning: increasing stack size to 16000000.
+  *** msfromell: Warning: increasing stack size to 32000000.
+  *** msfromell: Warning: increasing stack size to 64000000.
+  *** msfromell: Warning: increasing stack size to 128000000.
+  *** msfromell: Warning: increasing stack size to 256000000.
+  *** msfromell: Warning: increasing stack size to 512000000.
+  *** msfromell: Warning: increasing stack size to 1000013824.
+R|9978|a|0|error|error("the PARI stack overflows !\n  current stack size: 1000013824 (953.688 Mbytes)\n  [hint] you can increase 'parisizemax' using default()\n")
+C|9999|f|basis=[[10, 5], [-12, -50]]|regerr=4.770956111001832726 E-16|setup_ms=3731
+R|9999|f|5|ok||[41, 131, 421, 661]|[[3, 4], [0, 1], [2, 4], [0, 3]]|[0, 0, 0, 0]|[[1, 2, 2, 3], [1, 3, 3, 4], [1, 4, 3, 4], [2, 3, 1, 3], [2, 4, 0, 0], [3, 4, 4, 1]]|nq=0|nqfail=0|d0fail=0|d1fail=0|model=1|lp=-0.6020599913279623905|qr=0/0|fails=[]|ms=6651
+R|9999|f|7|drop:k<4||adm=[71, 659, 2087, 2689]
+R|9999|f|11|skip:q|N
+R|9999|f|13|drop:k<4||adm=[79, 859, 1223, 1873]
+END|9978|10000

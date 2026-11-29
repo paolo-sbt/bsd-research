@@ -104,7 +104,8 @@ GD = igammaderivs();               \\ GD[m+1] contains Gamma^(m)(1)
 L2PI = [ilog(2 * IPI[1])[1], ilog(2 * IPI[2])[2]];   \\ contains log(2 pi)
 
 \\ ---------- tables of (log n)^i / n, i = 0..JMAX, scaled by LBS (integers, outward) ----------
-MMAX = ceil((XCUT + 1) * sqrtint(500000) / 6) + 10;
+LBMAXN0 = if(type(LBMAXN) == "t_INT", LBMAXN, 500000);   \\ largest conductor handled (caller may set LBMAXN)
+MMAX = ceil((XCUT + 1) * sqrtint(LBMAXN0) / 6) + 10;
 LOGP = Map();
 forprime(p = 2, MMAX, mapput(LOGP, p, ilog(p)));
 LLO = vector(MMAX); LHI = vector(MMAX);      \\ LBS * log n, lower / upper integers

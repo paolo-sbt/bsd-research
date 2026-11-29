@@ -1,0 +1,617 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+% ---------------------------------------------------------------- counts
+% Every number about the computation is a macro defined in generated/counts.tex.
+\IfFileExists{generated/counts.tex}{\input{generated/counts}}{%
+  % fallback used only when the generated counts file is absent
+  \newcommand{\NcurvesAll}{\textbf{??}}\newcommand{\NclassesAll}{\textbf{??}}
+  \newcommand{\NcurvesRzero}{\textbf{??}}\newcommand{\NclassesRzero}{\textbf{??}}
+  \newcommand{\NcurvesRone}{\textbf{??}}\newcommand{\NclassesRone}{\textbf{??}}
+  \newcommand{\NclassesNew}{\textbf{??}}\newcommand{\NcurvesNew}{\textbf{??}}
+  \newcommand{\NclassesClosed}{\textbf{??}}\newcommand{\NcurvesClosed}{\textbf{??}}
+  \newcommand{\NclassesConditional}{\textbf{??}}\newcommand{\NcurvesConditional}{\textbf{??}}
+  \newcommand{\NclassesException}{\textbf{??}}\newcommand{\NcurvesException}{\textbf{??}}
+  \newcommand{\NpairsExc}{\textbf{??}}\newcommand{\NpairsCond}{\textbf{??}}\newcommand{\NpairsClosed}{\textbf{??}}}
+
+% guarded inclusion of generated tables and figures
+\newcommand{\gentable}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1}}{%
+  \par\smallskip\noindent\textit{[table \texttt{\detokenize{#1}} not yet available]}\par\smallskip}}
+\newcommand{\genfigure}[2]{\IfFileExists{generated/#1.pdf}{\includegraphics[width=#2]{generated/#1.pdf}}{%
+  \fbox{\parbox{0.8\textwidth}{\centering\textit{[figure \texttt{\detokenize{#1}} not yet available]}}}}}
+
+% ---------------------------------------------------------------- macros
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Sha}{\mathrm{Sha}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Sel}{\operatorname{Sel}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Tors}{E(\Q)_{\mathrm{tors}}}
+\newcommand{\San}{S_{\mathrm{an}}}
+\newcommand{\ran}{r_{\mathrm{an}}}
+\newcommand{\rhoEp}{\rho_{E,p}}
+\newcommand{\pairs}[1]{(\mathcal{C},#1)}
+\urlstyle{tt}
+\newcommand{\code}[1]{\path{#1}}
+\newcommand{\file}[1]{\path{#1}}
+\emergencystretch=3em
+\newcommand{\hyp}[1]{\textsf{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\renewcommand{\thetheorem}{\arabic{theorem}}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+
+\title{The Birch and Swinnerton-Dyer formula for elliptic curves over $\Q$ of conductor below $10^4$ and analytic rank at most one}
+\author{Millennium Research Lab}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We extend the computer-assisted verification of the Birch and Swinnerton-Dyer formula for elliptic curves $E/\Q$ of analytic rank $0$ or $1$, which was known for conductor $N<5000$ (Miller; Creutz--Miller, with the correction of Lawson--Wuthrich), to the range $5000\le N<10000$. For every elliptic curve in this range with certified analytic rank at most $1$ we prove that the rank of $E(\Q)$ equals the analytic rank and that the Tate--Shafarevich group is finite. We prove the full formula, at every prime including $2$, for all curves in a set of \NclassesClosed{} isogeny classes (\NcurvesClosed{} curves) (Theorem~A); all of these classes have analytic rank $0$, because for analytic rank $1$ the $2$-part of the formula is not established by our methods. For the remaining classes we prove the $p$-part of the formula for every prime $p$ except an explicit list of \NpairsExc{} pairs (class, $p$), each tagged with the exact obstruction, and we identify \NpairsCond{} further pairs whose $p$-part holds under an explicitly named hypothesis (Theorem~B). The proofs combine isogeny invariance, the theorems of Kato, Skinner--Urban, Skinner, Jetchev--Skinner--Wan, Gross--Zagier and Kolyvagin in the corrected form of Lawson--Wuthrich, a $2$-descent argument in rank zero (including the case of a nontrivial $2$-part of $\Sha$, through the Cassels pairing), Kato's bound in the form of Jetchev--Skinner--Wan for semistable curves of rank zero, and interval-arithmetic enclosures of periods and $L$-values together with Heegner-index computations whose uncertified inputs are listed explicitly. The auxiliary lemmas on denominators of $L$-ratios, on the Gross--Zagier identity and on the $2$-part in rank zero are proved in an appendix. All inputs and outputs are published as data files.
+\end{abstract}
+
+\section{Introduction}
+
+Let $E$ be an elliptic curve over $\Q$ of conductor $N$ and let $L(E,s)$ be its $L$-function. By modularity $L(E,s)$ is entire; $\ran(E)=\ord_{s=1}L(E,s)$ is the analytic rank. The Birch and Swinnerton-Dyer conjecture asserts that $\operatorname{rank}E(\Q)=\ran(E)=:r$, that the Tate--Shafarevich group $\Sha(E/\Q)$ is finite, and that
+\begin{equation}\label{eq:bsd}
+\frac{L^{(r)}(E,1)}{r!\,\Omega_E\,\Reg(E)}\;=\;\frac{\#\Sha(E/\Q)\prod_{q}c_q(E)}{\#E(\Q)_{\mathrm{tors}}^{2}},
+\end{equation}
+where $\Omega_E$ is the integral of the absolute value of the N\'eron differential over $E(\R)$, $\Reg(E)$ is the regulator for the N\'eron--Tate height pairing (equal to $1$ if $r=0$), and $c_q(E)$ are the Tamagawa numbers. Write $\San(E)$ for the left-hand side of \eqref{eq:bsd} multiplied by $\#E(\Q)_{\mathrm{tors}}^2/\prod_q c_q(E)$; the conjecture predicts $\#\Sha(E/\Q)=\San(E)$.
+
+For a prime $p$ we use the formulation of Miller \cite[Definition~1.1]{miller2011}: $\mathrm{BSD}(E,p)$ holds if (1) $r=\ran(E)$ is the rank of $E(\Q)$, (2) $\Sha(E/\Q)[p^\infty]$ is finite, (3) $\San(E)$ is a rational number, and (4) $\ord_p\#\Sha(E/\Q)[p^\infty]=\ord_p\San(E)$. The full formula holds for $E$ iff $\mathrm{BSD}(E,p)$ holds for all primes $p$ (given finiteness of $\Sha$).
+
+\subsection*{Prior work}
+Grigorov, Jorza, Patrikis, Stein and Tarnita \cite{gjpst2009} verified the formula for non-CM curves with $N\le 1000$ and $\ran\le1$ at $p=2$ and at odd $p$ with $E[p]$ irreducible and $p$ not dividing any Tamagawa number. Miller \cite[Theorem~1.2]{miller2011} proved: if $E/\Q$ has $\ran(E)\le1$ and $N<5000$, then $\mathrm{BSD}(E,p)$ holds for every prime $p$ such that $E[p]$ is irreducible, and for reducible $E[p]$ it holds unless $(E,p)$ is one of the pairs of \cite[Table~9]{miller2011}. Creutz and Miller \cite[Theorem~1.1]{creutzmiller2012} treated those pairs by second isogeny descents and concluded that the full formula holds for all $E/\Q$ with $N<5000$ and $\ran(E)\le 1$. The argument of \cite{gjpst2009,miller2011} used a bound for $\Sha$ in terms of the index of a Heegner point (\cite[Theorem~3.5]{gjpst2009}, \cite[Theorem~5.3]{miller2011}) whose published proof contains an error; Lawson and Wuthrich \cite[Theorem~14]{lawsonwuthrich2015} proved a corrected statement, with additional exclusions (their Theorem~1), and recomputed the finitely many affected cases in the range $N<5000$ \cite[Section~5]{lawsonwuthrich2015}. We use the corrected statement throughout (Section~\ref{sec:heegner}), and we do not recompute the range $N<5000$.
+
+\subsection*{What is new}
+Nothing in the sources above treats $5000\le N<10000$. We treat all curves in this range with certified analytic rank $\le1$, including CM curves. The result is Theorems~A and~B below. The novelty is the range, a systematic classification of every pair (isogeny class, prime) by the theorem that closes it, and a certified computational pipeline in which every real quantity read as a rational number is enclosed in interval arithmetic. We state precisely which pairs remain open and which rest on a named hypothesis; we do not claim the full formula for all curves of the range.
+
+\emph{At present the set of classes closed by Theorem~A consists of classes of analytic rank $0$ only.} The reason is the prime $2$. No Euler-system theorem applies at $p=2$; in rank $0$ the $2$-part is settled by a $2$-descent (Lemma~\ref{lem:S2}), but in rank $1$ the exact value of $\ord_2\San(E)$ requires the exact $2$-adic value of the regulator quotient, that is, the Gross--Zagier identity with the precise normalisation of the height, a generator of $E(\Q)$ (full saturation) and a certified enclosure of its canonical height; none of these is available in certified form (Lemma~\ref{lem:R1b} and the list following it). So every rank-$1$ class has a pair $(\mathcal C,2)$ with status exception, and no rank-$1$ class is closed. In other words, the set of closed classes consists of rank-$0$ classes, and the rank-$1$ classes are open at $p=2$, pending a saturation certificate for the generator of the Mordell--Weil group (together with the other inputs listed in Section~\ref{sec:p2}); that certificate is work in progress and nothing in this paper depends on it. For the odd primes in rank $1$ the pairs are at best conditional, on the hypotheses \hyp{C1}, \hyp{M4} and \hyp{M4s} of Table~\ref{tab:hyp}. What Theorem~B still gives for rank-$1$ classes is the rank statement and the finiteness of $\Sha$, and the $p$-part for the pairs that are closed.
+
+\subsection*{Organisation}
+Section~\ref{sec:results} states the theorems. Section~\ref{sec:rank} treats rank and isogeny invariance. Section~\ref{sec:method} gives the method prime by prime, with the exact theorem and hypotheses used by each rule. Section~\ref{sec:lemmas} states the auxiliary lemmas (proved in Appendix~\ref{app:lemmas}). Section~\ref{sec:alg} describes the algorithms and certification, Section~\ref{sec:tables} the results, Section~\ref{sec:exc} the exceptions, and Section~\ref{sec:data} the data and code.
+
+\section{Statement of the results}\label{sec:results}
+
+\subsection{The set of curves}
+Over all conductors $N<10^4$ there are \NcurvesAll{} curves in \NclassesAll{} isogeny classes with analytic rank $\le1$ (the classification by analytic rank comes from the verification table, Section~\ref{sec:data}); \NclassesRzero{} classes (\NcurvesRzero{} curves) have rank $0$ and \NclassesRone{} classes (\NcurvesRone{} curves) have rank $1$ (Table~\ref{tab:rank}). Let $\mathcal S$ be the set of those curves (up to $\Q$-isomorphism) of conductor $5000\le N<10000$ for which our interval computation certifies the analytic rank (Section~\ref{sec:rank}); the counts \NcurvesNew{} curves in \NclassesNew{} isogeny classes are those of the range with analytic rank $\le1$ in the verification table, and are the scope of every status statement below (classes whose rank is not certified are exceptions of code \code{E-RANK}, see Section~\ref{sec:exc}). Classes of the range whose rank could not be certified would be marked \code{rank_uncertified} in \file{data/s15/generic_K.csv} and listed with code \code{E-RANK} in the exceptions file; they would not be part of any statement below. In the final run no class of the range received this mark: the code \code{E-RANK} does not occur in Table~\ref{tab:exc}.
+
+\subsection{Statuses of a pair}
+Let $\mathcal C$ be an isogeny class of conductor in $[5000,10000)$ and $p$ a prime. By isogeny invariance (Section~\ref{sec:iso}) $\mathrm{BSD}(E,p)$ is the same statement for all $E\in\mathcal C$, so we write $\mathrm{BSD}(\mathcal C,p)$. For every pair, exactly one rule of Section~\ref{sec:method} is applied (or none), and the pair receives one of three statuses:
+\begin{description}[leftmargin=1.2em,itemsep=2pt]
+\item[closed] all hypotheses of the rule are verified by the computation or by a cited published theorem, and no unproved hypothesis remains. Then $\mathrm{BSD}(\mathcal C,p)$ holds.
+\item[conditional] all hypotheses of the rule are verified, but the conclusion rests on one or more of the named hypotheses of Table~\ref{tab:hyp} (an unrefereed preprint, an auxiliary lemma whose proof is not yet complete, or a computational input that is not certified). Then $\mathrm{BSD}(\mathcal C,p)$ holds if those hypotheses hold.
+\item[exception] no rule closes the pair, or a needed input is missing. Nothing is claimed about $\mathrm{BSD}(\mathcal C,p)$ beyond what Theorem~B(i) states. Each exception carries a code (Section~\ref{sec:exc}).
+\end{description}
+The generic rule for the primes outside the finite set $P_{\mathcal C}$ of Section~\ref{sec:generic} is recorded as a single pseudo-pair $(\mathcal C,\ast)$ per class and has the same three statuses. A class is \emph{closed} if all its pairs, including $(\mathcal C,\ast)$, are closed; \emph{exceptional} if at least one pair is an exception; and \emph{conditional} otherwise. Let $\mathcal C_{\mathrm{cl}}$ be the set of closed classes.
+In \file{data/s15/exceptions_list.csv} (columns curve, class, p, code, reason) the generic pseudo-pair is written with \code{p} equal to \code{generic}. A conditional row whose unresolved hypotheses are all listed in \file{data/s15_inputs/accepted_gaps.txt} is written as closed; the accepted identifiers are \hyp{M2}, \hyp{S2LEM}, \hyp{GZ1} and \hyp{C5}, which stand for Lemmas~\ref{lem:P}--\ref{lem:R1a}, Lemma~\ref{lem:S2} (including its part~(e)), Lemma~\ref{lem:gz1} and the formulas for the periods of Section~\ref{sec:periods} respectively (the lemmas are proved in Appendix~\ref{app:lemmas}, with the dependencies stated there). The identifier \hyp{C5} is accepted for the real period and for the covolume when the discriminant is positive; it is not accepted for the imaginary period when the discriminant is negative, which only rank-$1$ rows use, and no closed pair depends on that quantity. The status of a pair is the column \code{status} of \file{data/s15/coverage_K.csv}, the status of the generic rule is the column \code{generic_status} of \file{data/s15/generic_K.csv}, and the status of a class is the column \code{class_status} of the latter file, which is \code{closed} exactly when the generic row and all pair rows are closed.
+
+\subsection{The theorems}
+\begin{theoremA}[unconditional]
+Let $E/\Q$ be an elliptic curve in one of the classes of $\mathcal C_{\mathrm{cl}}$, that is, in one of the \NclassesClosed{} isogeny classes (containing \NcurvesClosed{} curves) of conductor $5000\le N<10000$ all of whose pairs are closed. Then $\operatorname{rank}E(\Q)=\ran(E)$, $\Sha(E/\Q)$ is finite, and the full Birch and Swinnerton-Dyer formula \eqref{eq:bsd} holds for $E$.
+\end{theoremA}
+
+\begin{theoremB}
+Let $E\in\mathcal S$ be a curve whose class $\mathcal C$ is not closed.
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+\item $\operatorname{rank}E(\Q)=\ran(E)$, $\Sha(E/\Q)$ is finite, and $\San(E)$ is a rational number.
+\item $\mathrm{BSD}(E,p)$ holds for every prime $p$ such that $(\mathcal C,p)$ is closed, and, if $(\mathcal C,\ast)$ is closed, for every prime outside $P_{\mathcal C}$.
+\item The pairs with status conditional are \NpairsCond{} in number; for each of them $\mathrm{BSD}(E,p)$ holds if the hypotheses listed for that pair in \file{data/s15/exceptions_list.csv} (a subset of those in Table~\ref{tab:hyp}) hold.
+\item The pairs with status exception are \NpairsExc{} in number, in \NclassesException{} classes (\NcurvesException{} curves). They are listed with their codes in Table~\ref{tab:exc} and in full in \file{data/s15/exceptions_list.csv}. No claim is made about $\mathrm{BSD}(E,p)$ for these pairs.
+\end{enumerate}
+Over all classes of the range, \NpairsClosed{} pairs are closed. Here and in (iii), (iv) a pair means a pair $(\mathcal C,p)$ with $p\in P_{\mathcal C}$, one row of the coverage files per pair; the generic pseudo-pairs $(\mathcal C,\ast)$ are rows of their own and are not included in these three numbers, and a generic pseudo-pair that is not closed is listed in the exceptions file with \code{p} equal to \code{generic}.
+\end{theoremB}
+
+\begin{remark}\label{rem:rank0}
+Every class of $\mathcal C_{\mathrm{cl}}$ has analytic rank $0$. This is a consequence of the rules of Section~\ref{sec:method}, not an additional hypothesis: the pair $(\mathcal C,2)$ of a rank-$1$ class is an exception of code \code{E-P2} (reason \code{r1_open}), see Section~\ref{sec:p2}, so no rank-$1$ class has all its pairs closed.
+\end{remark}
+
+\begin{remark}
+Theorem~B(i) is unconditional for \emph{every} curve of $\mathcal S$, closed or not: it is the combination of the theorems of Gross--Zagier, Kolyvagin and Kato with the interval certificates of Section~\ref{sec:rank}. The word ``unconditional'' in Theorem~A means that no hypothesis of Table~\ref{tab:hyp} is used. It does not mean that no computation is trusted: Section~\ref{sec:limits} lists every external result and every software output on which Theorem~A depends.
+\end{remark}
+
+\begin{table}[ht]
+\centering\small
+\caption{Hypotheses that may remain behind a conditional pair. A pair is conditional exactly when its rule is applicable and its set of unresolved flags among those below (column of unresolved gaps in the coverage data, after removing the accepted identifiers \hyp{M2}, \hyp{S2LEM}, \hyp{GZ1}, \hyp{C5}) is non-empty. Only the flags that occur in the final run are listed. The flag \hyp{M5a} (Mazur's list, Section~\ref{sec:limits}) is recorded on rows that use $\mathrm{irr}(p)$ but does not make a pair conditional. The flags \hyp{M1}, \hyp{M3} that remain refer to rows whose period or $L$-value interval is not available; rows with a pinned period carry neither.}\label{tab:hyp}
+\begin{tabular}{@{}p{1.6cm}p{9.2cm}p{3.2cm}@{}}
+\toprule
+flag & content & rules affected\\\midrule
+\hyp{PREPRINT} & Theorems~1.5 and~1.9 of Burungale--Skinner--Tian--Wan \cite{bstw2024} hold as stated in the arXiv version~2 (an unrefereed preprint, no journal reference known) & A2, A3\\
+\hyp{C1} & Theorem~14 of Lawson--Wuthrich \cite{lawsonwuthrich2015}, read as an upper bound $\ord_p\#\Sha(E/\Q)\le 2\ord_p I_K$ with $I_K=[E(K)/\mathrm{tors}:\Z y_K]$ for a Heegner field $K$; the statement was read in the authors' manuscript, the published page was not read, and the statement does not say which field the Tate--Shafarevich group is over & C1, C1-0\\
+\hyp{M4} & full saturation of the generator used for the Heegner index (or a proved bound on its index): a pinned value of $k=2m$ identifies $Q_D$ only for a generator (Lemma~\ref{lem:gz1}, Remark~\ref{rem:gzpoint}); the computation proves only that the index is prime to every prime below $200$ & C1, C1-0, CM1i\\
+\hyp{M4s} & the certified enclosure of the canonical height of the generator: the height window rests on a bound that is not re-derived from a verified source (Section~\ref{sec:ht}) & C1, C1-0, CM1i\\
+\hyp{Q1PIN} & the twist datum $q_1$ of Lemma~\ref{lem:gz1} is not pinned for the pair, so $\ord_p\San$ is read from the numerical table & rank-$1$ rows\\
+\hyp{M1}, \hyp{M3} & a row for which the interval period (M1) or the interval $L$-values (M3) are not available, so a floating-point value is used & B2, C1, CM1i\\
+\hyp{CM} & Theorem~3.1(3), Corollary~3.2 and Proposition~3.3 of \cite{miller2011} used at a prime dividing the conductor or ramified in the CM field (the printed hypotheses were recorded without restriction to good primes, so the statements are not known to cover these primes) & CM0, CM0-3, CM1s\\
+
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Ranks, finiteness and isogeny invariance}\label{sec:rank}
+
+\subsection{Certified analytic rank}\label{sec:certrank}
+Let $\Lambda(E,s)=(\sqrt N/2\pi)^s\Gamma(s)L(E,s)$, so that $\Lambda(E,s)=w\Lambda(E,2-s)$ with $w=\pm1$ the root number. The script \file{scripts/lbcert.gp} computes, in exact rational arithmetic with outward dyadic rounding and explicit truncation and tail bounds, an interval $[lo,hi]$ containing $\Lambda^{(j)}(E,1)$ and takes the least $j$ of the parity of $w$ such that $0\notin[lo,hi]$. We say the class has \emph{certified rank} $j$ if $j\in\{0,1\}$. For a class with $j=0$ we have $L(E,1)\ne0$, so $\ran(E)=0$; for $j=1$ we have $w=-1$ and $L'(E,1)\ne0$, so $\ran(E)=1$. The root number and the conductor are recomputed independently and compared with the table row.
+
+\subsection{Rank and finiteness}
+\begin{theorem}[Gross--Zagier, Kolyvagin, Kato; as in {\cite[Theorem~4.4]{miller2011}}]\label{thm:rank}
+Let $E/\Q$ be an elliptic curve with $\ran(E)\le1$. Then $\operatorname{rank}E(\Q)=\ran(E)$ and $\Sha(E/\Q)$ is finite.
+\end{theorem}
+For $\ran(E)=1$ this combines the Gross--Zagier formula \cite[Chapter~V, Theorem~(2.1), p.~311; Chapter~I, Theorem~(6.3), p.~230]{grosszagier1986}, whose hypotheses are those of \cite[Chapter~I, Section~3, p.~227]{grosszagier1986} (an imaginary quadratic field $K$ of discriminant $D$ with $\gcd(D,2N)=1$ in which every prime dividing $N$ splits), with the existence of $K$ with $L'(E/K,1)\ne0$ \cite[Theorem~4.4]{miller2011} and Kolyvagin's theorem in the form of \cite[Theorem~1.3]{gross1991} (Theorem~A of \cite{kolyvagin1990}, whose primary text we did not access). For $\ran(E)=0$, Kato's theorem \cite[Theorem~14.2(2), Corollary~14.3]{kato2004} gives finiteness of $E(\Q)$ and $\Sha(E/\Q)$ when $L(E,1)\ne0$. Combined with Section~\ref{sec:certrank}, Theorem~\ref{thm:rank} gives Theorem~B(i) apart from rationality of $\San(E)$, which is Lemma~\ref{lem:R0} (rank $0$) and, in rank $1$, Lemma~\ref{lem:gz1}(f) (an exact identity which expresses $\San(E_0)$ through rational numbers; it is also the rationality statement of \cite[Chapter~V, Theorem~(7.3)]{grosszagier1986}), transferred to the other curves of the class by Theorem~\ref{thm:iso}(b) below.
+
+\subsection{Isogeny invariance}\label{sec:iso}
+\begin{theorem}[Cassels]\label{thm:iso}
+Let $E,E'$ be $\Q$-isogenous elliptic curves. Then $\operatorname{rank}E(\Q)=\operatorname{rank}E'(\Q)$ and $\ran(E)=\ran(E')$, and $\San(E)/\San(E')$ is a positive rational number. If moreover $\Sha(E/\Q)[p^\infty]$ is finite, then $\Sha(E'/\Q)[p^\infty]$ is finite and $\mathrm{BSD}(E,p)$ holds iff $\mathrm{BSD}(E',p)$ holds.
+\end{theorem}
+This is due to Cassels \cite{cassels1965} (statement as in \cite[Theorem~1.4]{gjpst2009}); we use the self-contained deduction, which follows Milne's \emph{Arithmetic Duality Theorems}, Chapter~I, Theorem~7.3 with Remark~7.4, and is reproduced in Appendix~\ref{app:lemmas} (Lemma~\ref{lem:iso}). The finiteness hypothesis is supplied by Theorem~\ref{thm:rank}. Consequently every hypothesis in Section~\ref{sec:method} that depends on the curve (optimality, the Heegner index, the case distinctions of Lawson--Wuthrich) is checked on a single curve $E_0$ of the class, namely the curve numbered $1$ in Cremona's tables, which is the optimal curve of its class for $N<60000$ with the single exception of class $990$h \cite[Theorem~5.2 of the Appendix]{agasheribetstein2006}.
+
+\section{The method, prime by prime}\label{sec:method}
+
+\subsection{Invariants of a pair}\label{sec:inv}
+Fix a class $\mathcal C$ with certified rank $r$, the optimal curve $E_0$, and a prime $p$. All of the following are computed exactly (with PARI/GP, version~2.19.1) and are class invariants unless stated.
+\begin{itemize}[itemsep=1pt]
+\item \emph{Reduction.} Kodaira symbol, Tamagawa numbers $c_q$ and the valuation $v_q(\Delta_{\min})$ at each $q\mid N$; $p$ is \emph{good ordinary} if $p\nmid N$ and $p\nmid a_p$, \emph{good supersingular} if $p\nmid N$ and $p\mid a_p$, \emph{multiplicative} if $p\,\|\,N$, \emph{additive} if $p^2\mid N$. The curve is \emph{semistable} if $N$ is squarefree. Its type is S (semistable), NS (not semistable, non-CM) or CM.
+\item $\mathrm{irr}(p)$: no curve of the class has a rational cyclic isogeny of degree divisible by $p$, decided as follows. For an odd $p$ in the list below, $\mathrm{irr}(p)$ is set only if a prime $\ell<400$, $\ell\nmid pN$, has $a_\ell^2-4\ell$ a non-square modulo $p$ (then the characteristic polynomial of a Frobenius at $\ell$ has no root in $\F_p$, so $E[p]$ is irreducible, with no use of the isogeny matrix); for every other prime the matrix of cyclic isogeny degrees of the class is used. This is complete because by Mazur \cite{mazur1978} a prime $p$ for which some elliptic curve over $\Q$ has a rational isogeny of degree $p$ lies in $\{2,3,5,7,11,13,17,19,37,43,67,163\}$; the statement of this theorem was taken from a secondary source and Mazur's text was not read (flag \hyp{M5a}, see Section~\ref{sec:limits}). If $p$ is odd and $\mathrm{irr}(p)$ holds then $E[p]$ is absolutely irreducible: complex conjugation acts on $E[p]$ with the distinct eigenvalues $1,-1\in\F_p$, so a $\Gal(\bar\Q/\Q)$-stable line over $\bar\F_p$ would be one of its two eigenlines, which are defined over $\F_p$.
+\item $\mathrm{tors}(p)=1$ if $p$ divides $\#E'(\Q)_{\mathrm{tors}}$ for some curve $E'$ of the class.
+\item $\mathrm{ram}(p)=1$ if there is a prime $q\ne p$ with $q\,\|\,N$ and $p\nmid v_q(\Delta_{\min}(E_0))$; then $E[p]$ is ramified at $q$ by the Tate-curve criterion, as quoted in \cite{steinwuthrich2013} and \cite[Introduction]{skinnerurban2014}. If $\mathrm{ram}(p)=0$ the ramification hypothesis is treated as not verified.
+\item $x=L(E_0,1)/\Omega_{E_0}$ (rank $0$), exactly determined by the pinning of Section~\ref{sec:pin}; $v_{\mathrm{an}}=\ord_p\San(E_0)$.
+\end{itemize}
+
+\subsection{Closing criterion}\label{sec:closing}
+Rules of type A below give $\mathrm{BSD}(\mathcal C,p)$ directly. Rules of type B and C give an upper bound $u$ for $\ord_p\#\Sha(E_0/\Q)[p^\infty]$. Since $\#\Sha[p^\infty]$ is a square when finite \cite[Theorem~1.5]{gjpst2009}, put $u'=2\lfloor u/2\rfloor$. The pair is closed when $u'=v_{\mathrm{an}}=0$: then $\Sha(E_0/\Q)[p^\infty]=0$ and $\ord_p\San(E_0)=0$. If $v_{\mathrm{an}}$ is odd, negative or exceeds $u'$ the pair is flagged \code{anomaly} and the class is reported (this would contradict the conjecture or reveal an input error; every such case is reported in the data). If $2\le v_{\mathrm{an}}\le u'$ a lower bound for $\Sha[p]$ would be required; no odd-$p$ descent is available in our software, so the pair is an exception of code \code{E-LB} unless a rule of type A applies; these are the pairs of code \code{E-LB} of Table~\ref{tab:exc}.
+No pair received the code \code{anomaly} in the final run (this code does not occur in Table~\ref{tab:exc}).
+
+\subsection{The prime $p=2$}\label{sec:p2}
+No Euler-system theorem applies at $p=2$. We use $2$-descent, and only in rank $0$. Two rules are used: P2r0 when $\Sha(E_0/\Q)[2^\infty]$ is trivial and P2r0e when it is the sum of $s=2$ copies of $\Z/2$ (in the final run every class closed by P2r0e has $s=2$).
+
+\emph{Rank $0$ (rule P2r0).} Let $E_0$ be the minimal model of curve number $1$ of the class and let $[r_1,r_2,s,L]$ be the output of the PARI function \code{ellrank} for $E_0$, with $C=\dim_{\F_2}\Sel_2(E_0/\Q)$ and $T=\dim_{\F_2}E_0(\Q)[2]$ (so that $r_2=C-T-s$). The pair $(\mathcal C,2)$ is closed by Lemma~\ref{lem:S2}(d) if and only if all of the following hold.
+\begin{enumerate}[label=(\arabic*),itemsep=1pt]
+\item The analytic rank of the class is certified to be $0$.
+\item The descent row, the period row and the $L$-value row are all for the same curve: the minimal model of Cremona's curve number $1$ of the class (equal minimal $a$-invariants, the class label followed by $1$ as curve label, and $n_\infty$ of the sign of the discriminant of that model). In the descent table three classes carry curve number $2$, so for them this condition fails and they are not closed at $2$ (reason \code{curve_mismatch}).
+\item The class groups of the cubic fields used by the descent are certified (\code{cubic_certified}${}=1$, Section~\ref{sec:descent}), and $r_2=0$ and $s=0$; then $C=T$.
+\item The period row is \emph{pinned}: the interval for $x=L(E_0,1)/\Omega_{E_0}$ contains exactly one rational $n_0/(n_\infty M_0g)$, and this agrees with the value of the descent table; and $n_0\ne0$.
+\item $\ord_2\San(E_0)=0$, where $\San(E_0)=x\,\#\Tors^2/\prod_qc_q$ is computed exactly from the pinned $n_0$, with $\#\Tors$ and $\prod_qc_q$ recomputed with PARI and compared with the table.
+\end{enumerate}
+Then $\Sha(E_0/\Q)[2^\infty]=0$ and $\mathrm{BSD}(E_0,2)$ holds (Lemma~\ref{lem:S2}(d)), hence $\mathrm{BSD}(E,2)$ for every curve $E$ of the class (Theorem~\ref{thm:iso}). A rank-$0$ class that fails (1)--(5) receives an exception \code{E-P2} with the reason recorded in the data: \code{nodescent} (no descent row with certified cubic fields), \code{nopin} (period not pinned), \code{curve_mismatch}, \code{zero_n}, \code{sel_gt} (positive $r_2$), \code{san_ne_s} (rule P2r0e applies and $\ord_2\San(E_0)\ne s$) or \code{anomaly} (condition (3) holds and $\ord_2\San(E_0)>0$, which would contradict the conjecture). The case $s>0$ is rule P2r0e below. The method follows \cite[Theorem~7.1]{miller2011} and \cite[Section~7.1]{creutzmiller2012} for $N<5000$; the identity between $\ord_2\San$ and the descent data is the one of Lemma~\ref{lem:S2}. The statuses use the hypothesis \hyp{S2LEM}, which is Lemma~\ref{lem:S2} together with Lemma~\ref{lem:R0}, accepted (Appendix~\ref{app:lemmas}); the computational contract of \code{ellrank} on which the lemma depends is stated in Section~\ref{sec:descent}.
+
+\emph{Rank $0$ with nontrivial $\Sha[2]$ (rule P2r0e).} Suppose conditions (1), (2) and (4) of P2r0 hold, the class groups are certified, $r_2=0$ and $s>0$. Then $C=T+s$ and $s=\dim_{\F_2}\Sha(E_0/\Q)[2]/2\Sha(E_0/\Q)[4]$ by the output contract of \code{ellrank} (Section~\ref{sec:descent}), which is computed from the $2$-part of the Cassels pairing. By Lemma~\ref{lem:S2}(e) (note that $r_2=0$ forces $R=0$ and then $\dim\Sha[2]=C-T=s$, so $2\Sha[4]=0$ and $\Sha[2^\infty]=\Sha[2]$) we get $\Sha(E_0/\Q)[2^\infty]\cong(\Z/2)^s$, of order $2^s$, and $\mathrm{BSD}(E_0,2)$ holds if and only if $\ord_2\San(E_0)=s$, with $\San(E_0)$ exact as in (5). The rule closes the pair when this equality holds; otherwise the pair is an exception \code{E-P2} with reason \code{san_ne_s}. In the final run $\ord_2\San(E_0)=s$ in every case where the rule applies, so the reason \code{san_ne_s} does not occur. The rule rests on the hypotheses \hyp{S2LEM} (Lemma~\ref{lem:S2}, part (e) included) and \hyp{C5} and on the contract of \code{ellrank} and \code{bnfcertify} of Section~\ref{sec:descent}.
+
+\emph{Rank $1$: open.} Every rank-$1$ class has status exception, code \code{E-P2}, reason \code{r1_open}, at $p=2$, so by Remark~\ref{rem:rank0} no rank-$1$ class is closed. Lemma~\ref{lem:R1b} is a complete deduction of the exact value of $\San(E_0)$ and of $\ord_2\San(E_0)$ from four inputs, none of which is available in certified form:
+\begin{enumerate}[label=(H\arabic*),itemsep=1pt]
+\item the constant $\theta$ relating the height in the Gross--Zagier formula to the height used in the regulator is exactly $1$: the normalisation is taken from the accepted proof file for the rationality of the rank-one quotient, but the text of Gross--Zagier \cite[Chapter~I, (4.1)--(4.3), p.~228]{grosszagier1986} that fixes it was not transcribed; at an odd prime ``$\theta$ is a power of $2$'' suffices, at $p=2$ the exact value is needed ($\theta=1/2$ would change $\ord_2\San$ by $-1$);
+\item the point $G$ used generates $E_0(\Q)$ modulo torsion: the scripts prove only that its index is prime to every prime below $200$, and without a bound on the index the pinning of $k$ is not justified (Remark~\ref{rem:gzpoint} after Lemma~\ref{lem:gz1});
+\item a certified enclosure of $\hat h(G)$: PARI proves no error bound for \code{ellheight}, and the proved window rests on a bound not re-derived from a verified source (flag \hyp{M4s}, Section~\ref{sec:ht});
+\item a certified interval for $q_1$ (and for $L'(E_0,1)$, $L(E_0^D,1)$) that pins $j$, together with the certified period area of $E_0$ for $\Omega_2$ (Lemma~\ref{lem:N}(d)).
+\end{enumerate}
+Until (H1)--(H4) are supplied, the $2$-part of every rank-$1$ class stays open. In particular full saturation of the generator (H2) is not available; a certificate of saturation is work in progress and is not claimed here.
+
+\subsection{Equality theorems (type A)}
+These rules need no $L$-value, no index and no saturation; their hypotheses are flags computed in Section~\ref{sec:inv}.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.8cm}p{5.1cm}p{3.2cm}p{5.2cm}@{}}
+\toprule
+rule & hypotheses on $(\mathcal C,p)$ & source & checked by\\\midrule
+A1 & $r=0$; $p\ge3$; $p$ good ordinary or multiplicative; $\mathrm{irr}(p)$; $\mathrm{ram}(p)=1$ & Skinner \cite[Theorem~C]{skinner2016} & flags; $q$ is multiplicative because $q\,\|\,N$; no surjectivity needed\\
+A2 & $r\le1$; $N$ squarefree; $p>2$, $p\nmid N$; $p\mid a_p$; if $p=3$ then $a_3=0$ & BSTW \cite[Theorem~1.5]{bstw2024} (flag \hyp{PREPRINT}) & flags; $a_p$ from \code{ellap}\\
+A3 & $r=1$; $p\nmid 2N$; $p\nmid a_p$; $\mathrm{irr}(p)$; $\mathrm{ram}(p)=1$ & BSTW \cite[Theorem~1.9]{bstw2024} (flag \hyp{PREPRINT}) & flags; absolute irreducibility from $\mathrm{irr}(p)$ (Section~\ref{sec:inv})\\
+A4 & $r=1$; $N$ squarefree; $p\ge3$, $p\nmid N$; $p\nmid a_p$; $\mathrm{irr}(p)$ & JSW \cite[Theorem~1.2.1]{jsw2017} & flags (ordinary only)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Notes.} (i) For $p\nmid N$ and $E[p]$ surjective, Skinner--Urban \cite[Theorem~2(a)]{skinnerurban2014} gives the same conclusion as A1 in the good ordinary case; it is not needed. (ii) Rule A4 is used only for ordinary $p$: the supersingular input of \cite{jsw2017} is the withdrawn preprint of Wan \cite{wan2014withdrawn}, superseded by \cite{bstw2024}, so supersingular $p$ goes through A2. (iii) When both A3 and A4 apply the pair is closed by A4 alone, since A4 is published; only pairs whose sole rule is A2 or A3 carry the flag \hyp{PREPRINT}. (iv) The prime $p=3$ supersingular with $a_3=\pm3$ is covered by no rule of type A: the only sources are conditional or unpublished \cite{sprung2024}.
+
+\subsection{Kato's upper bound, rank $0$ (type B)}\label{sec:kato}
+Rule B2: $r=0$, $p$ odd, $p$ good or multiplicative, $\mathrm{irr}(p)$. By \cite[Theorem~7.2.1(i), p.~422]{jsw2017}, which rests on Kato's Euler system \cite{kato2004} (via Perrin-Riou), $\ord_p\#\Sha(E/\Q)[p^\infty]\le\ord_p\bigl(L(E,1)/(\Omega_E\prod_qc_q(E))\bigr)=v_{\mathrm{an}}$ (the torsion has trivial $p$-part because $\mathrm{irr}(p)$ holds; the Tamagawa product stands in the denominator, as checked on the printed page). No surjectivity and no semistability is assumed, and $p=3$ is allowed. The pair closes iff $v_{\mathrm{an}}=0$. It uses the exact $x$ of Section~\ref{sec:pin}, whose denominator bound is Lemma~\ref{lem:R0} (accepted identifier \hyp{M2}) and whose period is certified by Section~\ref{sec:periods} (accepted identifier \hyp{C5}); rows without a pinned period keep the flags \hyp{M1}, \hyp{M3} and are conditional. The pair closes only if $v_{\mathrm{an}}=0$ and the bound $u$ computed from the same data is $0$; if $u\ne v_{\mathrm{an}}-2\ord_p\#\Tors$ the pair is flagged \code{anomaly}.
+
+\emph{B2 for semistable classes.} For a class of type S (squarefree conductor) and rank $0$ with certified $x$, rule B2 replaces the route through rule A2 (which rests on the preprint \cite{bstw2024}): a pair that would otherwise be closed only by A2 is closed by B2 when $p$ is odd, $p$ is good or multiplicative, $\mathrm{irr}(p)$ holds and $v_{\mathrm{an}}=0$. The hypotheses of \cite[Theorem~7.2.1(i)]{jsw2017} do not include semistability, ordinarity or surjectivity, so no hypothesis is lost; rule A1 keeps precedence where it applies, and A2 stays only as a fallback (it then carries the flag \hyp{PREPRINT}). Hence no pair of a closed class uses a preprint: the closed rows use only A1, A4, B2, CM0-3, CM1s, P2r0 and P2r0e. A second rule B1 (Kato--Matsuno, \cite[Theorem~5.1]{miller2011}) requires surjectivity of $\rhoEp$ and is not used here, because the sufficient test for surjectivity is implemented only for semistable curves and $p\ge11$.
+
+\subsection{Heegner index bound (type C)}\label{sec:heegner}
+Let $K=\Q(\sqrt D)$ with $D<-4$ a fundamental discriminant, $\gcd(D,2N)=1$, every prime dividing $N$ split in $K$ (the Heegner hypothesis; then $D$ is odd and $D$ is a square mod $4N$), and $L(E_0^D,1)\ne0$ if $r=1$ (respectively $L'(E_0^D,1)\ne0$ if $r=0$), so that $L'(E_0/K,1)\ne0$ and the Heegner point $y_K\in E_0(K)$ has infinite order \cite{grosszagier1986}. Let $I_K=[E_0(K)/\mathrm{tors}:\Z y_K]$.
+
+Rule C1: $r\le1$; $p$ odd; $p\nmid D$; $\mathrm{tors}(p)=0$; $(E_0,p)$ is none of the cases (a), (b), (c) of \cite[Theorem~1]{lawsonwuthrich2015}. Then \cite[Theorem~14]{lawsonwuthrich2015} gives $\ord_p\#\Sha\le2\ord_p I_K$. Conditions checked: (a) $p=3$ and $E_0$ has a rational $3$-torsion point and no other $3$-isogeny---excluded already by $\mathrm{tors}(3)=0$; (b) $p=5$, the twist of $E_0$ by $5$ has a rational point of order $5$ and $E_0$ has exactly one $5$-isogeny (tested with \code{elltors} on the twist and by counting entries of the isogeny matrix); (c) the curve $121\mathrm c2$, not in the range. The printed hypothesis ``$E$ is not isogenous to an elliptic curve over $\Q$ such that the dual isogeny contains a rational $p$-torsion point'' is implied by $\mathrm{tors}(p)=0$: we use the conservative reading. The bound uses $2\ord_pI_K$. By Lemma~\ref{lem:gz1}(a)--(c),(g) we have $Q_D=\theta m^2$ with $2m\in\Z$ ($\theta=1$ by the normalisation of the height, gap C1 of Section~\ref{sec:p2}, harmless at odd $p$) and, for odd $p$ and a generator $G$ of $E_0(\Q)/\mathrm{tors}$, $\ord_pI_K=\ord_pm$; hence $u=2\ord_pI_K=\ord_pQ_D=2\ord_pk$ with $k=2|m|$ the integer pinned by the interval for $Q_D$ (Section~\ref{sec:pin}). The pair closes iff $u'=v_{\mathrm{an}}=0$, where for rank $1$ the value $v_{\mathrm{an}}$ is computed from Lemma~\ref{lem:gz1}(g) as $2\ord_pk+2\ord_p\#\Tors-\ord_pq_1-\ord_p\prod_qc_q$, after checking the hypotheses (G1)--(G4) of that lemma for the pair; the value must be the same for every discriminant with a pinned $q_1$ and equal to the numerical value read from the verification table, otherwise the pair is flagged \code{anomaly}. If no $q_1$ is pinned the numerical value is used and the row carries \hyp{Q1PIN}. \emph{Every rank-$1$ row of rule C1 keeps the flags \hyp{C1}, \hyp{M4} and \hyp{M4s}}: \hyp{C1} because the printed page of \cite[Theorem~14]{lawsonwuthrich2015} was not read; \hyp{M4} because a pinned $k$ reads $\ord_pm$ only for a generator, and saturation is certified only below $200$; \hyp{M4s} because the height window is not re-derived from a verified bound. The identifiers \hyp{M2} and \hyp{GZ1} are accepted (Lemmas~\ref{lem:P}--\ref{lem:R1a}, \ref{lem:gz1}), so no rank-$1$ pair is closed by rule C1 with the present inputs: these pairs are conditional on \hyp{C1}, \hyp{M4}, \hyp{M4s}. When $\mathrm{irr}(p)$ holds, $\mathrm{tors}(p)=0$ and cases (a), (b) cannot occur.
+
+\emph{A correction.} The theorem stated in \cite[Theorem~3.5]{gjpst2009} and copied in \cite[Theorem~5.3]{miller2011} is not correct as printed (the error is in Lemma~5.4 of the former). It is not used here; all uses are of \cite[Theorem~14]{lawsonwuthrich2015}.
+
+Rule C2 (Jetchev \cite[Corollary~1.5]{jetchev2008}: surjective $\rhoEp$, $p\nmid N$ gives $\ord_p\#\Sha(E/K)\le2\ord_pI_K-2\max_q\ord_pc_q$) needs surjectivity and is not used.
+
+Rule C1-0 ($r=0$, additive odd $p$; gap \hyp{C10}, which occurs in no pair of the final run and is therefore not in Table~\ref{tab:hyp}): the same bound with a Heegner field for which the twist $E_0^D$ has rank $1$ and a generator of $E_0^D(\Q)$ computed by \code{ellrank}; the index is read from the quantity $Q$ of Section~\ref{sec:pin}, which is accurate only up to a power of $2$ (only odd primes are read). This rule is new: the identity linking the quantity $Q$ to the Heegner index in this situation (the Heegner point lies in the minus eigenspace and comes from $E_0^D(\Q)$) is not proved here, and Lemma~\ref{lem:gz1}, which assumes root number $-1$ for $E_0$, does not cover it. The rule therefore carries the flags \hyp{C1}, \hyp{C10}, \hyp{M1}, \hyp{M3}, \hyp{M4}, \hyp{M4s} (after removal of accepted identifiers), never closes a pair, and only changes an \code{E-ADD0} exception into a conditional pair when the certified index is prime to $p$ and $v_{\mathrm{an}}=0$. It is time-boxed.
+
+\subsection{CM curves}\label{sec:cm}
+Let $E$ have CM by an order in the imaginary quadratic field $F$. All bad primes are additive. Rank $0$: BSD$(E,p)$ holds for all $p\ge5$ by Rubin as in \cite[Corollary~3.2]{miller2011} (rule CM0), and for $p=3$ if $F\ne\Q(\sqrt{-3})$ and $N<130000$ by \cite[Proposition~3.3]{miller2011} (rule CM0-3). Rank $1$: BSD$(E,p)$ holds for every odd $p$ split in $F$ by \cite[Theorem~3.1(3)]{miller2011} (rule CM1s; flag \hyp{CM} at primes dividing $N$); for $p\ge5$ inert of good reduction, $\ord_p\#\Sha\le2\ord_pI$ for a Heegner index $I$ with $D<-4$ \cite[Theorem~4.5(2b)]{miller2011} (rule CM1i). Every other odd prime (ramified in $F$, inert $p=3$, bad inert $p$, and $p=3$ in rank $0$ with $F=\Q(\sqrt{-3})$) goes through C1; the proof of \cite[Theorem~14]{lawsonwuthrich2015} does not use the non-CM hypothesis. $p=2$ is as in Section~\ref{sec:p2}.
+
+\emph{The CM bad-prime gap.} All bad primes of a CM curve are additive. The statements recorded for rules CM0, CM0-3 and CM1s (\cite[Corollary~3.2, Proposition~3.3, Theorem~3.1(3)]{miller2011}, resting on Rubin) were transcribed without a restriction to primes of good reduction, and we have not verified on the printed pages that they include primes of bad reduction, in particular primes ramified in $F$. Every row of these three rules at a prime dividing $N$, or ramified in the CM field, therefore carries the flag \hyp{CM}, and a class with such a row is conditional. Consequently no CM class is closed in the final run, although a CM row at a good prime unramified in $F$ can be closed.
+
+\subsection{Additive reduction and $p=3$}
+For additive odd $p$ in rank $0$ the rules A1, B2 do not apply (A1 requires good or multiplicative reduction at $p$; B2 as well); only C1-0 remains, and the pair is conditional at best (\code{E-ADD0}). In rank $1$ with additive $p$, only C1 applies. For $p=3$ the rule B2 is allowed by the printed hypotheses, while Kato's own Theorem~17.4 for good ordinary $p$ requires a separate condition at $p=3$ on the image of Galois over $\Q(\mu_{3^\infty})$ \cite[Theorem~12.5(4), condition (12.5.2)]{kato2004}; we do not use Kato directly. For good supersingular $p=3$ with $a_3=\pm3$ no rule of type A applies; if B2 and C1 fail the pair is an exception of code \code{E-SS3}.
+
+\subsection{Primes outside a finite set}\label{sec:generic}
+For each class the script writes a finite set $P_{\mathcal C}$ of primes processed individually by the rules above, and one generic rule for all other primes.
+\begin{itemize}[itemsep=2pt]
+\item \emph{Type S, $r=0$, $x$ pinned}: the generic rule is B2 with the set $P_{\mathcal C}$ of type NS, $r=0$ below (the primes $5$, $7$ are no longer forced into $P_{\mathcal C}$); for a prime outside, B2 gives $\Sha[p^\infty]=0$ and $v_{\mathrm{an}}=0$. No preprint is used.
+\item \emph{Type S otherwise} ($N$ squarefree, $r=1$, or $x$ not pinned): $P_{\mathcal C}=\{2,3,5,7\}\cup\{p\mid N\}$. For $p\ge11$, $p\nmid N$, $\rhoEp$ is surjective \cite[Theorem~2.1]{gjpst2009} (Mazur) and $E[p]$ is ramified at some $q\,\|\,N$ (as quoted in \cite[Introduction]{skinnerurban2014}). Then rank $0$ ordinary: \cite[Theorem~2(a)]{skinnerurban2014}; rank $1$ ordinary: \cite[Theorem~1.2.1]{jsw2017}; supersingular, $r\le1$: \cite[Theorem~1.5]{bstw2024} (flag \hyp{PREPRINT}). No numerical input.
+\item \emph{Type NS, $r=0$} (and type S, $r=0$, $x$ pinned): $P_{\mathcal C}=\{2,3\}\cup\{p\mid N\}\cup\{p:\mathrm{irr}(p)\text{ fails}\}\cup\{p\mid\text{num}(x)\text{den}(x)\prod_qc_q\}\cup\{p\mid\#E'(\Q)_{\mathrm{tors}}\text{ for some }E'\text{ in the class}\}$. For $p$ outside, $p\nmid 6N$, $\mathrm{irr}(p)$ holds, $\ord_px=0=\ord_p\prod c_q$, $p\nmid\#\Tors$, so B2 gives $\Sha(E_0)[p^\infty]=0$ and $v_{\mathrm{an}}=0$.
+\item \emph{Type NS, $r=1$}: fix one $D$ as in Section~\ref{sec:heegner} with $x_D=L(E_0^D,1)/\Omega_{E_0^D}$ exactly determined; $P_{\mathcal C}=\{2\}\cup\{p\mid ND\}\cup\{p:\mathrm{irr}(p)\text{ fails}\}\cup\{p\mid J_D\}\cup\{p\mid\text{num}(x_D)\text{den}(x_D)\prod_qc_q\}$ with $J_D=Q_D$. For $p$ outside, C1 gives $\Sha(E_0)[p^\infty]=0$, and Lemma~\ref{lem:gz1}(g) gives $v_{\mathrm{an}}=0$; this generic row inherits the flags \hyp{C1}, \hyp{M4}, \hyp{M4s} of rule C1, so it is conditional at best, and a rank-$1$ class is never closed.
+\item \emph{Type CM}: rank $0$, $P_{\mathcal C}=\{2,3\}$ (CM0). Rank $1$: $P_{\mathcal C}=\{2,3\}\cup\{p\mid N\}\cup\{p\text{ ramified in }F\}\cup\{p\text{ inert dividing }J_D\}\cup\{p\mid\text{num/den of }\San\}$; split $p$ by CM1s, inert $p\ge5$ by CM1i.
+\end{itemize}
+In the implementation $P_{\mathcal C}$ is enlarged by every prime dividing the numerical $\#\Sha_{\mathrm{an}}$, an isogeny degree, the torsion order or the Tamagawa product.
+
+\subsection{Summary of the rules}
+Table~\ref{tab:methods} (generated) gives the number of closed pairs by rule.
+
+\begin{table}[ht]
+\centering\small
+\caption{Closed pairs by rule and prime, and the numbers of conditional and exceptional pairs per prime. Rule A4\textbar{}A3 means a pair closed by A4 where A3 would also apply.}\label{tab:methods}
+\gentable{table_methods}
+\end{table}
+
+\section{Auxiliary lemmas}\label{sec:lemmas}
+The following statements are proved in Appendix~\ref{app:lemmas}. Throughout, $E_0$ is a curve of the class (in the computations the curve numbered $1$, which is optimal), given by a global minimal Weierstrass equation, $\omega_{E_0}$ is the invariant differential of that equation (the N\'eron differential, unique up to sign), $\Lambda_0$ is the period lattice of $\omega_{E_0}$, $n_\infty=[E_0(\R):E_0(\R)^0]\in\{1,2\}$, $\Lambda_0\cap\R=\Z\Omega_1$ and $\Lambda_0\cap i\R=\Z i\Omega_2$ with $\Omega_1,\Omega_2>0$ (so $\Omega_{E_0}=n_\infty\Omega_1$), and $A$ is the covolume of $\Lambda_0$ in $\C=\R^2$. $M_0$ is a positive integer divisible by the degree of an isogeny from the optimal curve to $E_0$ (we may take $M_0=1$ if $E_0$ is optimal; in general the least common multiple of the column of $E_0$ in the matrix of minimal degrees of isogenies between curves of the class, as returned by \code{ellisomat}), and $g$ is the greatest common divisor of the numbers $p+1-a_p(E_0)$ over the first $20$ primes $p\equiv1\pmod N$ (any non-empty finite set $S$ of primes $p\equiv1\pmod N$ would do). The height $\hat h$ is the canonical height normalised by $\hat h(P)=\lim4^{-n}h_x(2^nP)$, $h_x(P)=\log\max(|a|,|b|)$ for $x(P)=a/b$ in lowest terms: this is the normalisation of \code{ellheight}, twice that of Silverman, and $\Reg(E)=\hat h(G)$ in rank one for a generator $G$ modulo torsion. For $D$ a fundamental discriminant, $E_0^D$ is the quadratic twist.
+
+\begin{lemma}[N, shape of the lattice]\label{lem:N}
+Let $\iota=[\Lambda_0:\Z\Omega_1+\Z i\Omega_2]$. Then (a) $\iota\,n_\infty=2$: either $n_\infty=2$ and $\Lambda_0=\Z\Omega_1+\Z i\Omega_2$, or $n_\infty=1$ and $\Lambda_0=\Z\Omega_1+\Z(\Omega_1+i\Omega_2)/2$; (b) $A=\Omega_1\Omega_2/\iota=\Omega_{E_0}\Omega_2/2$; (c) $\|\omega_{E_0}\|^2:=\iint_{E_0(\C)}|\omega_{E_0}\wedge\overline{\omega_{E_0}}|=2A=\Omega_{E_0}\Omega_2$; (d) $\Omega_2=2A/\Omega_{E_0}$.
+\end{lemma}
+
+\begin{lemma}[P, a parametrisation with controlled constant]\label{lem:P}
+Let $\phi_{\mathrm{opt}}:X_0(N)\to E_{\mathrm{opt}}$ be the optimal parametrisation of the class, with $\phi_{\mathrm{opt}}(\infty)=0$ and $\phi_{\mathrm{opt}}^*\omega_{E_{\mathrm{opt}}}=c_{\mathrm{opt}}\,2\pi i f(z)\,dz$, and assume $c_{\mathrm{opt}}=\pm1$ (true for $N<60000$ \cite[Theorem~2.6 and Theorem~5.2 of the Appendix]{agasheribetstein2006}; the latter is a computer verification, so everything below that uses it inherits this dependence). Let $\psi:E_{\mathrm{opt}}\to E_0$ be an isogeny over $\Q$ of degree $n$. Then $\pi_0=\psi\circ\phi_{\mathrm{opt}}:X_0(N)\to E_0$ is a non-constant morphism over $\Q$ with $\pi_0(\infty)=0$ and $\pi_0^*\omega_{E_0}=c_0\,2\pi if(z)\,dz$ with $c_0$ a non-zero integer dividing $n$. In particular $c_0=\pm1$ if $E_0=E_{\mathrm{opt}}$, and $c_0\mid M_0$ whenever $n\mid M_0$.
+\end{lemma}
+
+\begin{lemma}[R0, rank $0$]\label{lem:R0}
+Under the hypotheses of Lemma~\ref{lem:P} with $n\mid M_0$, $M_0\,g\,L(E_0,1)/\Omega_1\in\Z$. Hence $x=L(E_0,1)/\Omega_{E_0}=n_0/(n_\infty M_0g)$ with $n_0\in\Z$, and $x\ne0$ iff $n_0\ne0$. If an interval $J$ contains $x$ and exactly one integer $n$ has $n/(n_\infty M_0g)\in J$, then $x=n/(n_\infty M_0g)$. In particular, for $\ran(E_0)=0$, $\San(E_0)\in\Q$.
+\end{lemma}
+
+\begin{lemma}[R1a, the twist datum]\label{lem:R1a}
+Under the same hypotheses, let $D<0$ be an odd fundamental discriminant with $\gcd(D,N)=1$ and put $q_1=\sqrt{|D|}\,L(E_0^D,1)/\Omega_2$ (here $\Omega_2$ belongs to $E_0$, not to the twist). Then $M_0g\,q_1\in\Z$; if an interval $J$ contains $q_1$ and exactly one integer $j$ has $j/(M_0g)\in J$, then $q_1=j/(M_0g)$. This holds for either root number of $E_0$.
+\end{lemma}
+
+\begin{lemma}[T, the twist]\label{lem:T}
+Let $E_0$ be given by $y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6$ (global minimal, integral) and $D\equiv1\pmod 4$ squarefree, $D\ne1$, $\gcd(D,N)=1$. Put $a_2'=a_2D+a_1^2(D-1)/4$, $a_4'=a_4D^2+a_1a_3(D^2-1)/2$, $a_6'=a_6D^3+a_3^2(D^3-1)/4$ and let $W_D$ be $Y^2+a_1XY+a_3Y=X^3+a_2'X^2+a_4'X+a_6'$. Then (a) $W_D$ has integer coefficients, $b_2(W_D)=Db_2$, $b_4(W_D)=D^2b_4$, $b_6(W_D)=D^3b_6$, $c_4(W_D)=D^2c_4$, $\Delta(W_D)=D^6\Delta$; (b) $x=X/D$, $2y+a_1x+a_3=(2Y+a_1X+a_3)/(D\sqrt D)$ is an isomorphism $\varphi:W_D\to E_0$ over $\Q(\sqrt D)$ with $\varphi^\sigma=[-1]\circ\varphi$, so $W_D$ is a model of $E_0^D$, and $\varphi^*\omega_{E_0}=\sqrt D\,\omega_{W_D}$; (c) $W_D$ is a global minimal equation of $E_0^D$, so $\omega_{E_0^D}=\pm\omega_{W_D}$; (d) $\Lambda_{E_0^D}=\Lambda_0/\sqrt D$; (e) if $D<0$: $\Lambda_{E_0^D}\cap\R=\Z\Omega_2/\sqrt{|D|}$, $\Lambda_{E_0^D}\cap i\R=\Z i\Omega_1/\sqrt{|D|}$, $n_\infty(E_0^D)=n_\infty(E_0)$, $\Omega_{E_0^D}=n_\infty\Omega_2/\sqrt{|D|}$, and $\sqrt{|D|}\,\Omega_{E_0}\Omega_{E_0^D}=n_\infty^2\Omega_1\Omega_2=2n_\infty A$. In particular $q_1=n_\infty\,L(E_0^D,1)/\Omega_{E_0^D}$.
+\end{lemma}
+
+\begin{lemma}[GZ1, the Gross--Zagier identity; root number $-1$, odd $p$]\label{lem:gz1}
+Assume
+\begin{description}[leftmargin=2.2em,itemsep=1pt]
+\item[(G1)] $E_0$ is the optimal curve of its class with Manin constant $1$ (hypothesis of Lemma~\ref{lem:P});
+\item[(G2)] $w(E_0)=-1$ and $L'(E_0,1)\ne0$;
+\item[(G3)] $D<-4$ is a fundamental discriminant with $\gcd(D,2N)=1$, every prime dividing $N$ splitting in $K=\Q(\sqrt D)$;
+\item[(G4)] $L(E_0^D,1)\ne0$;
+\item[(G5)] (height normalisation) the canonical height $\hat h_K$ of \cite[Chapter~V, Theorem~(2.1)]{grosszagier1986} restricts on $E_0(\Q)$ to $2\theta\hat h$ with $\theta$ a constant independent of $E_0$ and $D$. The normalisation of \cite[Chapter~I, (4.1)--(4.3), p.~228 and (6.4), p.~230]{grosszagier1986} gives $\theta=1$ (its text at p.~228 was not transcribed: gap C1 of Section~\ref{sec:p2}); for odd $p$ only that $\theta$ is a power of $2$ is used.
+\end{description}
+Let $y_K\in E_0(K)$ be the Heegner point of that theorem for $\phi_{\mathrm{opt}}$, $G$ a generator of $E_0(\Q)/\mathrm{tors}$, $T=E_0(\Q)_{\mathrm{tors}}$, $I_K=[E_0(K)/E_0(K)_{\mathrm{tors}}:\Z y_K]$, $x_D=L(E_0^D,1)/\Omega_{E_0^D}$ and
+\[Q_D=\frac{L'(E_0,1)\,L(E_0^D,1)\sqrt{|D|}}{4A\,\hat h(G)},\qquad q_1=\frac{\sqrt{|D|}L(E_0^D,1)}{\Omega_2}.\]
+Then:
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item $D$ is odd, $D\equiv1\pmod 4$, squarefree, prime to $N$ and a square modulo $4N$, and $u_K=1$; so the setting of \cite[Chapter~V, Theorem~(2.1)]{grosszagier1986} holds for $(E_0,\phi_{\mathrm{opt}},K)$ with $c=1$.
+\item $y_K$ has infinite order, $\operatorname{rank}E_0(K)=1$ and $\operatorname{rank}E_0(\Q)=1$.
+\item There is $m\in\Q$ with $y_K=mG$ in $E_0(K)\otimes\Q$; $m\ne0$, $2m\in\Z$, and $I_K=e|m|$ with $e=[E_0(K)/\mathrm{tors}:\text{image of }E_0(\Q)]\in\{1,2\}$.
+\item $Q_D=\theta m^2$; for $\theta=1$, $Q_D=m^2$ with $2m\in\Z$ (so $Q_D$ need not be an integer, and $4Q_D=(2m)^2$ is the square of a positive integer).
+\item $q_1$ is a non-zero rational number, $g\,q_1\in\Z$ ($g$ as in Lemma~\ref{lem:R0}), and $x_D=q_1/n_\infty$.
+\item $\San(E_0)=\dfrac{2Q_D\,\#T^2}{q_1\prod_qc_q(E_0)}=\dfrac{2\theta m^2\#T^2}{n_\infty x_D\prod_qc_q(E_0)}$; in particular $\San(E_0)$ is a non-zero rational number.
+\item Let $p$ be an odd prime and $\theta$ a $p$-adic unit. Then $\ord_pI_K=\ord_pm$, $\ord_pQ_D=2\ord_pm$ and
+\[\ord_p\San(E_0)=2\ord_pm+2\ord_p\#T-\ord_px_D-\ord_p\prod_qc_q(E_0).\]
+\end{enumerate}
+\end{lemma}
+
+\begin{remark}\label{rem:gzpoint}
+\begin{enumerate}[label=(\arabic*),itemsep=1pt]
+\item The quantity called $J_D$ in the coverage is $Q_D$, and $\ord_pJ_D=2\ord_pI_K$ for odd $p$; it is $Q_D=m^2$ with $2m\in\Z$, not ``an integer'', and $I_K$ is an index in $E_0(K)$.
+\item If $G'=jG+t$ ($j\ne0$ an integer, $t$ torsion) is used in place of $G$, then $Q_D$ computed with $\hat h(G')$ equals $Q_D/j^2=(m/j)^2$. So for odd $p$ the value $\ord_pm$ is read correctly from $G'$ exactly when $p\nmid j$, that is, when $G'$ is not divisible by $p$ in $E_0(\Q)/\mathrm{tors}$; without it $\ord_p$ of the computed quantity is $2\ord_pm-2\ord_pj$.
+\item With $\theta=1$ and $G$ a generator, $4Q_D=k^2$ with $k=2|m|$ a positive integer; an interval $J\ni Q_D$ determines $k$ iff exactly one positive integer $k$ has $k^2/4\in J$. A test that only looks for integers $I$ with $I^2\in J$ is valid only if no odd $k$ has $k^2/4\in J$. For a non-generator $G'$ the possible values are $(k/j)^2/4$ and no pinning is possible without a bound on $j$.
+\item (a)--(f) are proved for every pair $(E_0,D)$ satisfying (G1)--(G5); (f) is an exact identity between real numbers, including the power of $2$, given $\theta$. (g) is proved for every odd $p$ under the single assumption that $\theta$ is a $p$-adic unit. Nothing at $p=2$ follows from (g).
+\item If $\theta$ were $1/2$ (source height equal to Silverman's), then $Q_D=m^2/2$. A single pair $(E_0,D)$ with a certified interval for $Q_D$ that contains an integer square and no number $k^2/8$, $k^2/2$ with $k$ odd would exclude $\theta\in\{1/2,2\}$. The validation on conductors below $1000$ is consistent with $\theta=1$, but its height enclosures are not certified; it is a consistency check, not a proof.
+\end{enumerate}
+\end{remark}
+
+\begin{lemma}[S2, $2$-descent and the $2$-part]\label{lem:S2}
+For $E/\Q$ let $t=\dim_{\F_2}E(\Q)[2]$, $C=\dim_{\F_2}\Sel_2(E/\Q)$, $R=\operatorname{rank}E(\Q)$, $S=\dim_{\F_2}\Sha(E/\Q)[2]$.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item There is an exact sequence $0\to E(\Q)/2E(\Q)\to\Sel_2(E/\Q)\to\Sha(E/\Q)[2]\to0$, and $\dim E(\Q)/2E(\Q)=R+t$; so $C=R+t+S$.
+\item If $C=t$, then $R=0$, $\Sha(E/\Q)[2]=0$ and $\Sha(E/\Q)[2^\infty]=0$.
+\item If $R$ is known and $C=R+t$, then $\Sha(E/\Q)[2^\infty]=0$.
+\item (rank $0$) Let $E_0$ satisfy the hypotheses of Lemma~\ref{lem:R0}, let $x$ be pinned by Lemma~\ref{lem:R0} and a certified interval to $n_0/(n_\infty M_0g)$ with $n_0\ne0$, and suppose $C(E_0)=t(E_0)$. Then $\ran(E_0)=0=\operatorname{rank}E_0(\Q)$, $\San(E_0)=x\#T^2/\prod_qc_q$ is an explicit non-zero rational number, $\Sha(E_0/\Q)[2^\infty]=0$, and $\mathrm{BSD}(E_0,2)$ holds iff $\ord_2\San(E_0)=0$, i.e. iff $\ord_2n_0+2\ord_2\#T=\ord_2(n_\infty M_0g)+\ord_2\prod_qc_q$. If so, $\mathrm{BSD}(E,2)$ holds for every curve $E$ isogenous to $E_0$.
+\item (variant) Suppose $R=0$, $C=t+s$ and $\dim_{\F_2}\Sha(E/\Q)[2]/2\Sha(E/\Q)[4]=s$. Then $\Sha(E/\Q)[2^\infty]\cong(\Z/2)^s$, and in the situation of (d) with $C=t+s$: $\mathrm{BSD}(E_0,2)$ holds iff $\ord_2\San(E_0)=s$.
+\end{enumerate}
+The input $C$ (and $s$ in (e)) is the output of \code{ellrank}, whose documented contract (D1)--(D4) is stated in the proof and in Section~\ref{sec:descent}; Lemma~\ref{lem:S2} itself is pure algebra.
+\end{lemma}
+
+\begin{lemma}[R1b, rank $1$, the $2$-part: conditional]\label{lem:R1b}
+Assume (G1)--(G4) of Lemma~\ref{lem:gz1} and
+\begin{description}[leftmargin=2.2em,itemsep=1pt]
+\item[(H1)] $\theta=1$ in (G5); \item[(H2)] $G$ generates $E_0(\Q)/\mathrm{tors}$;
+\item[(H3)] a certified interval $J_Q\ni Q_D$ (computed with $\hat h(G)$ for the point of (H2)) such that exactly one positive integer $k$ has $k^2/4\in J_Q$;
+\item[(H4)] a certified interval $J_q\ni q_1$ such that exactly one integer $j$ has $j/g\in J_q$ (then $j\ne0$ by (G4)).
+\end{description}
+Then $\San(E_0)=k^2g\,\#T^2/(2j\prod_qc_q(E_0))$ is an exact rational number and
+\[\ord_2\San(E_0)=2\ord_2k-1+\ord_2g-\ord_2j+2\ord_2\#T-\ord_2\prod_qc_q(E_0).\]
+If moreover $C(E_0)=1+t(E_0)$ (that is $r_2=1$, $s=0$ for \code{ellrank}), then $\Sha(E_0/\Q)[2^\infty]=0$ and $\mathrm{BSD}(E_0,2)$ holds iff $\ord_2\San(E_0)=0$; if $r_2=1$ and $s=\dim\Sha[2]/2\Sha[4]$ then $\#\Sha(E_0/\Q)[2^\infty]=2^s$ and $\mathrm{BSD}(E_0,2)$ holds iff $\ord_2\San(E_0)=s$.
+\end{lemma}
+Lemma~\ref{lem:R1b} is a correct deduction but closes no pair, because (H1)--(H4) are not available in certified form (Section~\ref{sec:p2}). It is stated so that the missing inputs are explicit and no partial form is mistaken for a proof of the $2$-part.
+
+\begin{lemma}[ISO, isogeny invariance]\label{lem:iso}
+Let $\phi:E\to E'$ be an isogeny over $\Q$ of degree $n$ and $p$ a prime; put $R(E)=L^{(r)}(E,1)\,\#E(\Q)_{\mathrm{tors}}^2/(r!\,\Omega_E\Reg(E)\prod_qc_q(E))$, $r=\ran(E)$ (so $\San(E)=R(E)$). (a) $\operatorname{rank}E(\Q)=\operatorname{rank}E'(\Q)$ and $\ran(E)=\ran(E')$. (b) $R(E)/\#\Sha(E/\Q)[\phi]=R(E')/\#\Sha(E'/\Q)[\hat\phi]$, both kernels finite; in particular $R(E)/R(E')\in\Q_{>0}$. (c) If $\Sha(E/\Q)[p^\infty]$ is finite, then $\Sha(E'/\Q)[p^\infty]$ is finite and $\#\Sha(E)[p^\infty]/\#\Sha(E')[p^\infty]=\#\Sha(E)[\phi][p^\infty]/\#\Sha(E')[\hat\phi][p^\infty]$. (d) If $\Sha(E/\Q)[p^\infty]$ is finite, $\mathrm{BSD}(E,p)$ holds iff $\mathrm{BSD}(E',p)$ holds. This is Theorem~\ref{thm:iso}.
+\end{lemma}
+
+\section{Algorithms and certification}\label{sec:alg}
+
+\subsection{Interval arithmetic for $L$-values}
+For $\Lambda^{(j)}(E,1)$ the script \file{scripts/lbcert.gp} uses
+\[\Lambda^{(j)}(E,1)=(1+w(-1)^j)\sum_{n\ge1}a_nI_j(nh),\quad h=\frac{2\pi}{\sqrt N},\quad I_j(x)=\int_1^\infty e^{-xt}(\log t)^j\,dt,\]
+with $|a_n|\le d(n)\sqrt n$, the bound $0\le I_j(x)\le j!\,e^{-x}/x^{j+1}$ for the tail, and an explicit series for $I_j$ on the retained range; every operation is carried out on intervals with rational endpoints on a dyadic grid, rounding outward. The relative width of the resulting intervals is about $10^{-8}$ or smaller for $j=0$. The same routine, applied to the twist of conductor $ND^2$, gives $\Lambda^{(j)}(E_0^D,1)$.
+
+\subsection{Interval periods}\label{sec:periods}
+The real period and the area $A=\Omega_1\operatorname{Im}\omega_2$ are computed by \file{scripts/s15_period.py}. For $f(x)=4x^3+b_2x^2+2b_4x+b_6$ of the minimal model, the real roots are bracketed by exact sign changes; then $\omega_1$ and $\operatorname{Im}\omega_2$ are expressed through the arithmetic--geometric mean of the square roots of root differences (two cases, $\Delta>0$ and $\Delta<0$), and the AGM is enclosed by the a priori bounds $b_n\le\mathrm{AGM}\le a_n$ carried through interval iterations. \emph{Source of the formulas.} For $\Delta>0$, with the real roots $e_1>e_2>e_3$ of $f$ (the reverse of the labelling in \cite{cremona1997}), $\Omega_1=\pi/\mathrm{AGM}(\sqrt{e_1-e_3},\sqrt{e_1-e_2})$ and $\operatorname{Im}\omega_2=\pi/\mathrm{AGM}(\sqrt{e_1-e_3},\sqrt{e_2-e_3})$: these are the two formulas (3.7.1) of \cite[Section~3.7, pp.~97--98]{cremona1997}, with the positive square roots fixed on p.~98. For $\Delta<0$, with $e$ the real root of $f$, $a=3e+b_2/4$ and $b=\sqrt{3e^2+b_2e/2+b_4/2}$, the real period is $\Omega_1=\omega_1=2\pi/\mathrm{AGM}(2\sqrt b,\sqrt{2b+a})$, which is the formula of p.~98, $\pi/\mathrm{AGM}(z,\bar z)$ with $z=\sqrt{e-e'}$ for a complex root $e'$, rewritten through the first AGM step $(z,\bar z)\mapsto(\operatorname{Re}z,|z|)$, where $|z|^2=b$ and $(\operatorname{Re}z)^2=(2b+a)/4$, and homogeneity. The lattice is rectangular, so $n_\infty=2$, when $\Delta>0$, and has one real component, $n_\infty=1$, when $\Delta<0$ (Lemma~\ref{lem:N}(a)); the periods are those of the differential $dx/(2y+a_1x+a_3)$. The imaginary period for $\Delta<0$ is not printed in the source; the script uses $\pi/\mathrm{AGM}(2\sqrt b,\sqrt{2b-a})$ for $\operatorname{Im}\omega_2$, and this has not been derived in writing (it follows by applying the formula of p.~98 to the twist by $-1$). It enters only through the covolume $A$ in rank-$1$ rows with $\Delta<0$, none of which is closed, and the identifier \hyp{C5} is not accepted for it.
+
+\emph{Enclosure by monotonicity.} For positive $a_0,b_0$ put $a_{n+1}=(a_n+b_n)/2$ and $b_{n+1}=\sqrt{a_nb_n}$. By the arithmetic--geometric mean inequality $a_1\ge b_1$ and then $a_{n+1}\le a_n$ and $b_{n+1}\ge b_n$ for $n\ge1$, so $b_n\le\mathrm{AGM}(a_0,b_0)\le a_n$ for every $n\ge1$ whatever the order of $a_0,b_0$. The script iterates the pair on intervals with outward rounding, so that the starting pair ranges over all pairs in the input intervals, and takes as enclosure the hull of the two sequences after $n=16$ steps; the AGM is monotone and continuous in each argument, hence the hull contains the AGM of every pair in the input intervals. The real roots of $f$ are bracketed by exact sign changes of the integer cubic, and in the case $\Delta>0$ the three brackets are checked to be disjoint, so that no root is missed. The enclosure is therefore a proof, not a comparison of two precisions. The values were also compared with PARI at high precision on a sample and with a direct numerical quadrature of $\int|\omega|$ over $E(\R)^0$ for nine curves of both signs of the discriminant (agreement to $40$ digits), which is evidence only.
+
+\subsection{Pinning of rational quantities}\label{sec:pin}
+\emph{Rank $0$.} By Lemma~\ref{lem:R0} the rational number $x$ lies in $\frac1{n_\infty M_0g}\Z$. The interval for $x$, computed from $\Lambda(E_0,1)$ and $\Omega_{E_0}$, has width below $1/(n_\infty M_0g)$ and contains exactly one such rational; the class is then \emph{pinned}, and $x$, $\San(E_0)$ and $v_{\mathrm{an}}$ are exact (given the lemma). The pinned value is compared with the value $n_0/\mathrm{den}$ of the independent table \file{data/sel10k/sel10k_2part.csv}.
+
+\emph{Rank $1$.} For each class with $w=-1$ and a database generator $G$ of $E_0(\Q)/\mathrm{tors}$ (rank one), the first Heegner discriminants $D<-4$ in order of increasing $|D|$ (at most five per class) with $\gcd(D,2N)=1$ and all $p\mid N$ split are used, with $L(E_0^D,1)\ne0$ certified by the interval of the twist. The script \file{scripts/s15_index.py} forms
+\[Q_D=\frac{\pi^2\Lambda'(E_0,1)\Lambda(E_0^D,1)}{N\sqrt{|D|}\,A\,\hat h(G)}\]
+as an interval and lists the positive integers $k$ with $k^2/4$ in it (Lemma~\ref{lem:gz1}(d): $Q_D=m^2$ with $2m\in\Z$, so $k=2|m|$); the class-and-discriminant is \emph{pinned} when there is exactly one. The test must range over $k^2/4$, not only over integer squares (Remark~\ref{rem:gzpoint}(3)). The normalisation agrees with that of Lemma~\ref{lem:gz1}. The same script forms $q_1=\pi\Lambda(E_0^D,1)\Omega_{E_0}/(\sqrt{|D|N}\,A)$ as an interval and pins it when exactly one integer $j$ has $j/g$ in it (Lemma~\ref{lem:gz1}(e) with $M_0=1$). For odd $p$, $\ord_pk=\ord_pI_K$ \emph{provided $G$ generates $E_0(\Q)/\mathrm{tors}$}; the pin identifies $Q_D$ only for a generator (Remark~\ref{rem:gzpoint}(2),(3)), so the flag \hyp{M4} stays on every row that uses a pinned $k$.
+
+\subsection{Heights and saturation}\label{sec:ht}
+PARI's \code{ellheight} proves no error bound, so the height of $G$ is enclosed by the doubling method: $\hat h(G)=4^{-9}\hat h(2^9G)$ and, for an integral Weierstrass equation with discriminant $\Delta$ and $j$-invariant $j$, the difference between the canonical and the na\"ive height is bounded using Gross and Silverman \cite[Proposition~3(6), p.~268]{grosssilverman1995}, which states, for a point $P\ne O$ of an elliptic curve over a number field given by a Weierstrass equation with integral coefficients, $|\hat h_{\mathrm{S}}(P)-\tfrac12h(x(P))|\le\tfrac16h(j)+\tfrac16h(\Delta)+1.07$, where $\hat h_{\mathrm S}$ is Silverman's canonical height and $h$ the absolute logarithmic Weil height. In the normalisation of \code{ellheight}, which is twice Silverman's (documented in the PARI manual entries \code{ellheight} and \code{ellheightmatrix}, and stated in this form by Bruin in his work on the same difference), the window is $|\hat h(P)-h(x(P))|\le\tfrac13h(j)+\tfrac13h(\Delta)+2.14$, with $h(x(P))=\log\max(|\mathrm{num}|,\mathrm{den})$ of $x(2^9G)$ and $h(\Delta)=\log|\Delta|$ of the integral model. We do not use any constant of Silverman's 1990 paper \cite{silverman1990}, whose text we did not access. The script \file{scripts/s15_index.gp} implements this window (the same constant on both sides, with $h(x)$, $h(j)$, $h(\Delta)$ as just defined). The bound was transcribed from the printed page, but the implementation has not been reviewed independently, and the coverage keeps the flag \hyp{M4s} on every row that reads a pinned $k$ until it has been. The numerical values lie inside every window. Saturation is established with \code{ellsaturation} for all primes below $200$; full saturation would require a proved lower bound for the canonical height of non-torsion points and is not implemented (flag \hyp{M4}). A pair $(\mathcal C,p)$ of rule C1 is therefore at best conditional, with flags \hyp{C1}, \hyp{M4}, \hyp{M4s}.
+
+\subsection{Descent}\label{sec:descent}
+$2$-descent is performed with \code{ellrank} after \code{ellrankinit}, with all class groups of the cubic fields used certified by \code{bnfcertify}. The output $[r_1,r_2,s,L]$ of \code{ellrank} satisfies, by the manual entry, $r_1\le\operatorname{rank}\le r_2$, where $C$ (the rank of the $2$-Selmer group), $T$ (the rank of the $2$-torsion) and the even rank $s$ of $\Sha[2]/2\Sha[4]$ are computed unconditionally and $r_2=C-T-s$; this is the output contract on which Lemma~\ref{lem:S2} rests (the manual entry is quoted in the notes to Simon's paper \cite{simon2002}, which describes the underlying complete $2$-descent in Sections~1.1--1.2 and 1.6 for curves without rational $2$-torsion; we do not assert that \code{ellrank} implements that paper). The function \code{bnfcertify} checks that a class group computed under the Generalized Riemann Hypothesis is correct unconditionally; which number fields \code{ellrank} uses internally was not verified, so the certificate is a safeguard on top of the documented contract, not a substitute for it. As to the method behind \code{bnfcertify}, the unconditional criterion of Belabas, Diaz y Diaz and Friedman for generation of the class group by prime ideals of small norm \cite[Corollary~5.2 of the preprint]{belabas2008} (we read the authors' preprint of December 2005, not the published text) is the kind of result involved, but we did not establish that it is what \code{bnfcertify} uses. Quantities $C$, $T$, $s$ are those defined in Lemma~\ref{lem:S2}. For rank $0$ no descent by $2$-isogeny is used.
+
+\subsection{Cross-checks}
+The database of all curves of conductor below $10^4$ (\file{data/bsd_verification.csv}) was compared with the independently computed invariants in Cremona's tables: rank, torsion, Tamagawa product, $\Sha_{\mathrm{an}}$ and the minimal Weierstrass coefficients agree exactly, and the real period and $L$-ratio agree to the working precision (\file{data/crosscheck_summary.json}).
+
+\subsection{Verification}\label{sec:verif}
+Two further checks were made on the data of the final run, in addition to the cross-checks above.
+
+\emph{Independent recomputation.} An independent recomputation with separate code was run on the data of an interim run, on a random sample of $66$ classes (twenty non-CM non-semistable closed classes, fifteen semistable closed classes, five CM classes, two classes for each exception code, and ten conditional classes). For the curve numbered $1$ of each class the minimal model, the conductor, the root number, the analytic rank, $L(E,1)/\Omega_E$ (recognised as a rational number with residual below $10^{-57}$ from $45$ digits), $\Omega_E$, the torsion order, every local Tamagawa number, $a_p$, the reduction type, the irreducibility of $E[p]$, the CM discriminant, $\ord_p\San$ at every listed prime, and the output $(r_1,r_2,s)$ of \code{ellrank} were recomputed and compared with the data files. In about $3030$ comparisons there was no mismatch, and every recomputed $\Sha_{\mathrm{an}}$ is an integer square. For each of the $49$ sampled curves with a P2r0 row, \code{bnfcertify} succeeded on every irreducible factor of degree at least two of the $2$-division polynomial, as recorded by \code{cubic_certified}. The recomputation checks the numerical content of the data, not the theorems behind the rules.
+
+\emph{Referee-style recheck of the closed classes.} Every class that was closed at the time of an earlier run of the same coverage script was rechecked pair by pair with separate code. For each class the required set of primes (primes dividing $N$, the numerator and denominator of $x$, the Tamagawa product, the torsion orders and the isogeny degrees of the class, together with $2$ and $3$) was recomputed from the minimal model and found to be contained in the set of primes having a row, and every such row was closed. For every row the hypotheses of its rule were tested again from the recomputed local data (for A1: $p$ odd, good ordinary or multiplicative, $E[p]$ irreducible, a prime $q\ne p$ of multiplicative reduction at which $E[p]$ is ramified; for B2: $p$ odd, good or multiplicative, $E[p]$ irreducible, $v_{\mathrm{an}}=0$; for P2r0: the same-curve condition, the pin, $r_1=r_2=s=0$, certified fields and $\ord_2\San=0$), the pinned $x$ was recomputed from the period and $L$-value intervals, and for every odd $p$ in Mazur's list a prime $\ell$ with the Frobenius certificate of Section~\ref{sec:inv} was found. No failure was found. That recheck produced the repairs that the final run incorporates (the status of a class is now computed from all its pair rows and not from the generic row alone; the closing test of rule B2 also tests the upper bound; the flag \hyp{CM} of Section~\ref{sec:cm}; the source of the period formulas, Section~\ref{sec:periods}). Rule P2r0e, and the classes whose conductor is congruent to $3$ modulo $4$, entered after that recheck; for them the guarantee is the independent recomputation above together with the lemma-level argument of Lemma~\ref{lem:S2}(e), and they have not been rechecked class by class.
+
+\subsection{Limits of the verification}\label{sec:limits}
+Every closed pair depends on the following, besides the cited theorems:
+\begin{itemize}[itemsep=1pt]
+\item that curve number $1$ in Cremona's tables is optimal and has Manin constant $1$ for $N<60000$: a computational theorem \cite[Appendix, Theorem~5.2]{agasheribetstein2006} (the code is not certified in the text);
+\item Mazur's list of prime degrees of rational isogenies (flag \hyp{M5a}: statement recorded from a secondary source) for the definition of $\mathrm{irr}(p)$;
+\item the correctness of the PARI/GP functions used for the discrete data (\code{ellglobalred}, \code{elllocalred}, \code{ellisomat}, \code{elltors}, \code{ellap}, \code{ellrank}, \code{bnfcertify});
+\item for rank-$1$ rows whose $q_1$ is not pinned (flag \hyp{Q1PIN}), the numerical value of $\ord_p\San(E_0)$ read from \file{data/bsd_verification.csv} (elsewhere $\ord_p\San$ comes from Lemma~\ref{lem:gz1}(g));
+\item the AGM formulas of Section~\ref{sec:periods} for the real period and, when $\Delta>0$, for the covolume of the period lattice, as printed in \cite[Section~3.7, pp.~97--98]{cremona1997} (every pinned period depends on them; the imaginary period for $\Delta<0$ is not printed there and is used only in rank-$1$ rows);
+\item the identifier \hyp{C5} (period formulas as printed in \cite{cremona1997}) and the CM statements of \cite{miller2011} at bad primes (flag \hyp{CM}; classes using them are not closed);
+\item the descent contract of Section~\ref{sec:descent} (the output of \code{ellrank} as documented) and the textbook facts SF1--SF6 of Appendix~\ref{app:lemmas};
+\item the statements of the cited theorems, in particular: Kolyvagin's Theorem~A and Cassels' paper were not accessed in their original, the journal versions of \cite{gjpst2009,miller2011,creutzmiller2012} and the published page of \cite[Theorem~14]{lawsonwuthrich2015} were not read, and Silverman's 1990 paper was not read and is not used for any constant.
+\end{itemize}
+
+\section{Results}\label{sec:tables}
+Tables~\ref{tab:rank}--\ref{tab:conductor} and Figures~\ref{fig:sha} and~\ref{fig:methods} summarise the verification. The tables are generated by \file{scripts/s15_paper_tables.py} from the coverage files of Section~\ref{sec:data}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Classes and curves of $\mathcal S$ by analytic rank.}\label{tab:rank}
+\gentable{table_rank}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Distribution of the order of $\Sha_{\mathrm{an}}$ in $\mathcal S$.}\label{tab:sha}
+\gentable{table_sha}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Closed, conditional and exceptional classes by conductor range.}\label{tab:conductor}
+\gentable{table_conductor}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\genfigure{fig_sha}{0.8\textwidth}
+\caption{Distribution of $\#\Sha_{\mathrm{an}}$ over the curves of $\mathcal S$.}\label{fig:sha}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\genfigure{fig_methods}{0.8\textwidth}
+\caption{Proportion of the pairs closed by each rule.}\label{fig:methods}
+\end{figure}
+
+\section{The exceptions}\label{sec:exc}
+An exception is a pair $(\mathcal C,p)$ for which no rule closes it by the end of the computation, or whose closing rule has a missing input. The full list is the file \file{data/s15/exceptions_list.csv}; Table~\ref{tab:exc} counts it by code. Each exception applies to every curve of the class, by Theorem~\ref{thm:iso}. The codes are listed below; Table~\ref{tab:exc} gives, for the final run, the number of pairs and classes of each code and the reason that the generating script records.
+
+\begin{center}\small
+\begin{longtable}{@{}p{1.8cm}p{12.5cm}@{}}
+\toprule
+code & obstruction\\\midrule
+\code{E-ADD0} & $r=0$, $p$ odd, additive reduction at $p$, and no certified Heegner index of the rank-$1$ twist is available (rule C1-0 not completed in the allotted time or not applicable)\\
+\code{E-IDX} & $\ord_pJ_D>0$ for every discriminant tried and no sharper rule exists; this includes $p$ dividing two or more Tamagawa numbers and multiplicative $p$ in rank $1$\\
+\code{E-LB} & $v_{\mathrm{an}}\ge2$ and the upper bound equals $v_{\mathrm{an}}$, but no lower bound for $\Sha[p]$ is available (an odd-$p$ descent would be needed)\\
+\code{E-TORS} & $E[p]$ is reducible with a rational $p$-torsion point in the class, or case (a) or (b) of \cite[Theorem~1]{lawsonwuthrich2015}; second isogeny descents of \cite{creutzmiller2012} are not implemented here\\
+\code{E-SS3} & $p=3$ good supersingular with $a_3=\pm3$, and neither B2 nor C1 closes the pair\\
+\code{E-NORAM} & $p$ ordinary, $\mathrm{ram}(p)=0$, and no rule of type B or C closes the pair\\
+\code{E-CM} & CM class, with $p=3$ and $F=\Q(\sqrt{-3})$, or $p$ bad or ramified and not closed by C1\\
+\code{E-P2} & the $2$-part is not established (Section~\ref{sec:p2}): every rank-$1$ class (reason \code{r1_open}: the exact $2$-adic value of $\San$ needs the inputs (H1)--(H4) of Section~\ref{sec:p2}, which are not available), and the rank-$0$ classes for which the criterion (1)--(5) of Section~\ref{sec:p2} fails (reasons \code{nodescent}, \code{nopin}, \code{curve_mismatch}, \code{zero_n}, \code{sel_gt}, \code{anomaly})\\
+\code{E-RANK} & the analytic rank of the class could not be certified by the interval computation (Section~\ref{sec:certrank}); no statement is made\\
+\code{E-INPUT} & a certified input is missing: the interval certificate for the twist, the Heegner index row, a time-out or an error of the script; the message is given in the data\\
+\code{E-REDUC} & $E[p]$ is reducible, no rational $p$-torsion occurs in the class, and no rule is available\\
+\code{anomaly} & $v_{\mathrm{an}}$ is odd, negative or exceeds the proved upper bound; the class is reported and stopped (this would contradict the conjecture or reveal an input error)\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\begin{table}[ht]
+\centering\small
+\caption{Exception pairs by code; for \texttt{E-P2} the reason recorded in the data is shown in brackets. The last row counts classes whose generic rule (all primes outside $P_{\mathcal C}$) lacks an input.}\label{tab:exc}
+\gentable{table_exceptions_summary}
+\end{table}
+The reasons of Table~\ref{tab:exc} are as follows. \code{E-ADD0}: rank $0$ and an odd prime of additive reduction, for which neither A1 nor B2 applies and no certified index of a rank-$1$ twist is available (rule C1-0 closes no pair). \code{E-CM}: a CM class with $p=3$ and field $\Q(\sqrt{-3})$, or a bad or ramified prime not closed by C1. \code{E-IDX}: the prime divides the Heegner index for every discriminant tried. \code{E-INPUT}: a required input is missing. \code{E-LB}: $\ord_p\San\ge2$ at an odd prime and no lower bound for $\Sha[p]$ is available; here the upper bound of rule B2 equals $\ord_p\San$, so the class is not in contradiction with the conjecture but a descent at an odd prime would be needed. \code{E-REDUC}: $E[p]$ is reducible without rational torsion and no rule applies. \code{E-TORS}: $E[p]$ is reducible and a curve of the class has a rational $p$-torsion point. \code{E-P2} (\code{r1_open}): a rank-$1$ class, for which the $2$-part is open (Section~\ref{sec:p2}).
+
+Two further reasons of \code{E-P2} concern rank-$0$ classes only. First, $14$ classes have no exact $2$-descent row in the descent table (reason \code{nodescent}): for them the output of \code{ellrank} with certified class groups is not available in the data, so Lemma~\ref{lem:S2} cannot be applied. Second, $3$ classes have a descent row for a curve different from curve number $1$ of the class (reason \code{curve_mismatch}; the classes are 5525c, 8320d and 9690i): the descent, period and $L$-value rows are then not for the same curve, and the condition (2) of rule P2r0 fails. In both cases no claim is made about the $2$-part of these classes.
+
+\section{Data and code availability}\label{sec:data}
+All data and scripts needed to reproduce every statement are in the repository that accompanies this paper; paths are relative to its root \file{bsd-research/}.
+\begin{itemize}[itemsep=1pt]
+\item Certified $L$-value intervals: \file{scripts/lbcert.gp}, \file{scripts/lbcert_run.sh}; output \file{data/lbcert/}.
+\item Interval periods, pinning and the certified index: \file{scripts/s15_period.py}, \file{scripts/s15_index.gp}, \file{scripts/s15_index.py}, \file{scripts/s15_index_run.sh}, \file{scripts/s15_index_merge.sh}; output \file{data/s15_inputs/}. Floating-point Heegner indices: \file{scripts/heegner_index.gp}, \file{scripts/heegner_index_run.sh}, \file{data/heegner_idx/}.
+\item $2$-descent: \file{scripts/sel10k_2part.gp}, \file{scripts/sel10k_2part.py}, \file{scripts/sel10k_cert.gp}; output \file{data/sel10k/}; the rank-$0$ closing rule P2r0: \file{scripts/s15_p2.py}, output \file{data/s15_inputs/p2_r0.csv}.
+\item Coverage by rule: \file{scripts/s15_coverage.py}; accepted identifiers: \file{data/s15_inputs/accepted_gaps.txt}; output \file{data/s15/} (shards \file{coverage_K.csv}, \file{generic_K.csv}, \file{exceptions_list.csv}).
+\item Database and cross-checks: \file{scripts/bsd_verify.py}, \file{scripts/crosscheck_cremona.py}; \file{data/bsd_verification.csv}, \file{data/crosscheck_summary.json}, \file{data/MANIFEST.sha256}.
+\item Tables and figures: \file{scripts/s15_paper_tables.py}; output \file{paper/generated/}.
+\end{itemize}
+The final data are rebuilt in this order: the descent closing rule (\file{scripts/s15_p2.py}, which writes \file{data/s15_inputs/p2_r0.csv}, now including rule P2r0e); the four shards of \file{scripts/s15_coverage.py}, whose outputs \file{data/s15/coverage_K.csv}, \file{generic_K.csv} and \file{exceptions_K.csv} ($K=0,\dots,3$, the residues of $N$ modulo $4$) are merged into \file{data/s15/exceptions_list.csv}; and \file{scripts/s15_paper_tables.py}, which writes the macros and tables of \file{paper/generated/}.
+
+\appendix
+\section{Proofs of the auxiliary lemmas}\label{app:lemmas}
+
+\subsection{Conventions and standard facts}\label{app:conv}
+$E/\Q$ is given by a global minimal equation $y^2+a_1xy+a_3y=x^3+a_2x^2+a_4x+a_6$ with integers $a_i$, conductor $N$, and $f$ is the weight-$2$ newform of level $N$ with $L(E,s)=L(f,s)$ (modularity \cite{bcdt2001}), $w(E)$ its root number. The invariant differential $\omega_E=dx/(2y+a_1x+a_3)$ of the global minimal equation is unique up to sign (SF1 below). $\Lambda_E=\{\int_\sigma\omega_E:\sigma\in H_1(E(\C),\Z)\}$, and $\xi:\C/\Lambda_E\to E(\C)$ is the uniformisation with $\xi^*\omega_E=dz$. Complex conjugation $\kappa$ on $E(\C)$ satisfies $\kappa^*\omega_E=\overline{\omega_E}$ because $\omega_E$ is defined over $\Q$, and preserves $H_1(E(\C),\Z)$; so $\overline{\Lambda_E}=\Lambda_E$ and $\xi$ intertwines $z\mapsto\bar z$ with $\kappa$. From $2\lambda=(\lambda+\bar\lambda)+(\lambda-\bar\lambda)$ we get $2\Lambda_E\subset(\Lambda_E\cap\R)\oplus(\Lambda_E\cap i\R)\subset\Lambda_E$, so $\Lambda_E\cap\R=\Z\Omega_1$ and $\Lambda_E\cap i\R=\Z i\Omega_2$ with $\Omega_1,\Omega_2>0$, and $\xi(\R/\Z\Omega_1)$, a compact connected one-dimensional subgroup of $E(\R)$, equals $E(\R)^0$. Since $|\omega_E|$ is translation invariant, $\Omega_E=\int_{E(\R)}|\omega_E|=n_\infty\Omega_1$. We write $\mathrm{area}(E)=A$ for the covolume of $\Lambda_E$. For $\ran(E)=r$ and $T=E(\Q)_{\mathrm{tors}}$, $\San(E)=L^{(r)}(E,1)\#T^2/(r!\,\Omega_E\Reg(E)\prod_qc_q)$; $\mathrm{BSD}(E,p)$ is as in the introduction.
+
+Standard facts used without proof (textbook statements; their chapter locators in \cite{silverman1986} were not re-verified for this paper):
+\begin{description}[leftmargin=2.6em,itemsep=1pt]
+\item[SF1] $\omega_E$ generates the module of invariant differentials of the N\'eron model of $E$ over $\Z$; it is the differential $\omega$ of \cite{agasheribetstein2006} and of \cite[Chapter~V, Section~2, p.~310]{grosszagier1986}.
+\item[SF2] Two Weierstrass equations of $E$ over $\Q$ differ by a change of variables with $u\in\Q^\times$ and $\Delta'=u^{-12}\Delta$; hence an integral equation with $0\le\ord_p\Delta<12$ is minimal at $p$.
+\item[SF3] A global minimal equation exists over $\Q$.
+\item[SF4] (N\'eron mapping property) a $\Q$-morphism between elliptic curves extends to the N\'eron models over $\Z$.
+\item[SF5] (Mordell--Weil) $E(F)$ is finitely generated for $F=\Q$ and for $F$ a number field, in particular for $F=K$ imaginary quadratic.
+\item[SF6] The Kummer sequence $0\to E[2]\to E\xrightarrow{2}E\to0$ and its long exact cohomology sequence over $\Q$ and over every $\Q_v$.
+\end{description}
+
+\subsection{Modular symbols and Manin's argument}\label{app:ms}
+Let $\pi:X_0(N)\to E$ be a covering over $\Q$ with $\pi(\infty)=0$ and $\pi^*\omega_E=c\cdot2\pi if(z)\,dz$, $c$ a non-zero integer. Put $G_f(z)=2\pi i\int_z^{i\infty}f(w)\,dw$ for $z$ in the upper half-plane, so $G_f'=-2\pi if$.
+
+\begin{lemma}\label{lem:ms}
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item For $r\in\Q$ the limit $I(r)=\lim_{y\to0^+}G_f(r+iy)$ exists and equals $2\pi i\int_r^{i\infty}f(w)\,dw$ along the vertical ray (absolutely convergent); $I(\infty)=0$.
+\item For $\gamma\in\Gamma_0(N)$, $\Pi(\gamma)=G_f(z)-G_f(\gamma z)$ is independent of $z$, $I(\gamma r)=I(r)-\Pi(\gamma)$ and $\Pi(\gamma)\in c^{-1}\Lambda_E$.
+\item $L(f,1)=-I(0)$. For $D<0$ an odd fundamental discriminant, $m=|D|$, $\varepsilon=(D/\cdot)$, $L_\varepsilon(f,s)=\sum\varepsilon(n)a_nn^{-s}$ is entire, real at $s=1$, and $\mathfrak g\,L_\varepsilon(f,1)=-\sum_{a\bmod m}\varepsilon(a)I(a/m)$, where $\mathfrak g=\sum_a\varepsilon(a)e^{2\pi ia/m}=\eta i\sqrt m$, $\eta=\pm1$.
+\item If $\gcd(D,N)=1$ then $L_\varepsilon(f,s)=L(E^D,s)$, and $L(E/K,s)=L(E,s)L(E^D,s)$ for $K=\Q(\sqrt D)$.
+\item (Manin) For every prime $p\equiv1\pmod N$ and every $r\in\Q$: $\#\tilde E(\F_p)\,I(r)=(p+1-a_p)I(r)\in c^{-1}\Lambda_E$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Write $r=a/c'$ in lowest terms and take $\delta=\begin{pmatrix}a&b\\c'&d\end{pmatrix}\in SL_2(\Z)$ with $\delta\infty=r$. The function $(f|\delta)(w)=(c'w+d)^{-2}f(\delta w)$ is invariant under $\Gamma(N)$ and, $f$ being a cusp form, has an expansion $\sum_{n\ge1}b_ne^{2\pi inw/N}$. From $\frac d{dw}G_f(\delta w)=-2\pi i(f|\delta)(w)$ we get $G_f(\delta w)=I(r)-N\sum_n(b_n/n)e^{2\pi inw/N}$ for a constant $I(r)$, and the sum tends to $0$ as $\operatorname{Im}w\to\infty$. For $z=r+iy$, $\operatorname{Im}\delta^{-1}z=1/(c'^2y)\to\infty$, so $I(r)=\lim_{y\to0^+}G_f(r+iy)$. Moreover $|f(r+iy)|\le Cc'^{-2}y^{-2}e^{-2\pi/(Nc'^2y)}$ for small $y$, which gives integrability and the formula.
+
+(b) $\frac d{dz}G_f(\gamma z)=-2\pi if(\gamma z)\gamma'(z)=-2\pi if(z)$ by weight-$2$ invariance, so $\Pi(\gamma)$ is constant. The matrix $\delta_{\gamma r}^{-1}\gamma\delta_r$ lies in $SL_2(\Z)$ and fixes $\infty$, so it is $\pm\begin{pmatrix}1&k\\0&1\end{pmatrix}$ and preserves imaginary parts; hence $G_f(\gamma(r+iy))\to I(\gamma r)$, while $G_f(\gamma(r+iy))=G_f(r+iy)-\Pi(\gamma)\to I(r)-\Pi(\gamma)$. Finally a path from $z$ to $\gamma z$ maps to a closed loop $\ell$ in $Y_0(N)(\C)$ and $c\,\Pi(\gamma)=\int_\ell\pi^*\omega_E=\int_{\pi\circ\ell}\omega_E\in\Lambda_E$.
+
+(c) For the trivial character, $L(f,1)=2\pi\int_0^\infty f(iy)\,dy$ (termwise integration for $\operatorname{Re}s>2$ and continuation, as below) and $I(0)=2\pi i\int_0^{i\infty}f(w)\,dw=-2\pi\int_0^\infty f(iy)\,dy=-L(f,1)$; this is the computation below with $m=1$ and no Gauss sum. Now let $\varepsilon$ be the primitive real character of conductor $m=|D|$; $\varepsilon(-1)=-1$. One has $\sum_a\varepsilon(a)e^{2\pi ian/m}=\varepsilon(n)\mathfrak g$ for all $n$ (for $\gcd(n,m)=1$ substitute $a\mapsto an^{-1}$; for $d=\gcd(n,m)>1$ and $m'=m/d$, primitivity gives $k\equiv1\pmod{m'}$, $\gcd(k,m)=1$, $\varepsilon(k)\ne1$, and multiplication by $k$ permutes each class mod $m'$, so each partial sum over a class vanishes). By Parseval $|\mathfrak g|^2=m$, and $\bar{\mathfrak g}=\varepsilon(-1)\mathfrak g=-\mathfrak g$, so $\mathfrak g^2=-m$ and $\mathfrak g=\eta i\sqrt m$. Hence $f_\varepsilon(z)=\sum\varepsilon(n)a_nq^n=\mathfrak g^{-1}\sum_a\varepsilon(a)f(z+a/m)$. By (a) each $f(iy+a/m)$ decays exponentially as $y\to0^+$, and trivially as $y\to\infty$, so $\int_0^\infty f_\varepsilon(iy)y^{s-1}dy$ is entire; for $\operatorname{Re}s>2$ it equals $(2\pi)^{-s}\Gamma(s)L_\varepsilon(f,s)$, which gives the continuation. At $s=1$, $L_\varepsilon(f,1)=2\pi\int_0^\infty f_\varepsilon(iy)\,dy=-2\pi i\int_0^{i\infty}f_\varepsilon(z)\,dz=-\mathfrak g^{-1}\sum_a\varepsilon(a)I(a/m)$, and $L_\varepsilon(f,1)\in\R$ because $f_\varepsilon(iy)$ is real.
+
+(d) The twist $E^D$ becomes isomorphic to $E$ over $\Q(\sqrt D)$ by $\psi$ with $\psi^\sigma=[\varepsilon(\sigma)]\circ\psi$, so $V_\ell E^D\cong V_\ell E\otimes\varepsilon$. For $p\nmid D$ the character is unramified, Frobenius is multiplied by $\varepsilon(p)$ and the Euler factor of $L(E^D,s)$ is $1-\varepsilon(p)a_pp^{-s}+\varepsilon(p)^2\mathbf 1_{p\nmid N}p^{1-2s}$ (inverted), which is that of $L_\varepsilon(f,s)$. For $p\mid D$ ($p$ odd, $p\nmid N$) the inertia invariants of $V_\ell E\otimes\varepsilon$ vanish and the factor is $1=$ the factor of $L_\varepsilon(f,s)$ ($\varepsilon(p)=0$). The identity $L(E/K,s)=L(E,s)L(E^D,s)$ is \cite[Chapter~V, Section~1, p.~309]{grosszagier1986}.
+
+(e) \emph{Hecke relation.} For $p\nmid N$, $a_pa_n=a_{np}+p\,a_{n/p}$ (with $a_{n/p}=0$ if $p\nmid n$), so $a_pf(z)=pf(pz)+\frac1p\sum_{j=0}^{p-1}f(\frac{z+j}p)$. Integrating from $z$ to $i\infty$ gives $a_pG_f(z)=G_f(pz)+\sum_jG_f(\frac{z+j}p)$; put $z=r+iy$, let $y\to0^+$ (all arguments approach their limits vertically) and use (a): $a_pI(r)=I(pr)+\sum_{j=0}^{p-1}I(\frac{r+j}p)$. \emph{Cusp equivalence.} If $(a',c')\equiv(a,c)\pmod N$ are primitive integer vectors, some $\gamma\in\Gamma(N)$ sends $(a,c)^T$ to $(a',c')^T$: take $\sigma\in SL_2(\Z)$ with first column $(a,c)$, put $(x,y)^T=\sigma^{-1}(a',c')^T$ (primitive, $\equiv(1,0)$), choose $(u_0,v_0)$ with $xv_0-yu_0=1$ (then $v_0\equiv1$), set $u=u_0+tx$, $v=v_0+ty$ with $t\equiv-u_0\pmod N$, so $\gamma'=\begin{pmatrix}x&u\\y&v\end{pmatrix}\in\Gamma(N)$, and $\gamma=\sigma\gamma'\sigma^{-1}\in\Gamma(N)$ works. \emph{Each of the $p+1$ cusps $pr$, $(r+j)/p$ is $\Gamma_0(N)$-equivalent to $r$.} Write $r=a/c'$, $T=\begin{pmatrix}1&1\\0&1\end{pmatrix}\in\Gamma_0(N)$, $p\equiv1\pmod N$. The cusp $(r+j)/p$ has vector $(a+jc',pc')$ with $\gcd=\gcd(a+jc',p)\in\{1,p\}$. If it is $1$, $T^{-j}(a+jc',pc')^T=(a+jc'(1-p),pc')\equiv(a,c')$. If it is $p$, the vector is $((a+jc')/p,c')$ with $(a+jc')/p\equiv a+jc'\pmod N$, and $T^{-j}$ of it is $\equiv(a,c')$. The cusp $pr$ has vector $(pa,c')\equiv(a,c')$ or $(a,c'/p)$ with $c'/p\equiv c'$. By the cusp equivalence lemma each of these cusps is $\gamma_\beta r$ with $\gamma_\beta\in\Gamma_0(N)$. By (b), $a_pI(r)=(p+1)I(r)-\sum_\beta\Pi(\gamma_\beta)$, so $(p+1-a_p)I(r)\in c^{-1}\Lambda_E$, and $p+1-a_p=\#\tilde E(\F_p)$ since $p\nmid N$.
+\end{proof}
+\emph{Attribution.} Part (e) is the argument behind Manin's theorems on parabolic points: \cite[Theorem~3.3 (p.~33) and Theorem~3.5 (pp.~34--35)]{manin1972} give, for a Hecke eigenform and $m$ a prime $\ell\nmid N$ with $\ell\equiv1\pmod{\gcd(\delta,N/\delta)}$ (in particular $\ell\equiv1\pmod N$), that $(\ell+1-c_\ell)$ times the integral from $\alpha$ to $i\infty$ is a sum of periods over integral homology classes. Manin's text does not mention the Manin constant $c$; the lemma is proved above in full, so no statement of \cite{manin1972} is used beyond this attribution.
+
+\subsection{Lemma~\ref{lem:N}}
+(a) For $\lambda\in\Lambda_0$, $\lambda-\bar\lambda=2i\operatorname{Im}\lambda\in\Lambda_0\cap i\R=\Z i\Omega_2$, so $\operatorname{Im}\Lambda_0$ is a subgroup of $(\Omega_2/2)\Z$ containing $\Omega_2\Z$. A point $\xi(z)$ is real iff $\bar z-z\in\Lambda_0$, iff $2\operatorname{Im}z\in\Omega_2\Z$; as $i\Omega_2\in\Lambda_0$, $E_0(\R)$ is the image of $\R$ together with $\R+i\Omega_2/2$, and the image of $\R$ is $E_0(\R)^0$. So $n_\infty=1$ iff $\operatorname{Im}\Lambda_0=(\Omega_2/2)\Z$. If $\operatorname{Im}\Lambda_0=\Omega_2\Z$, every $\lambda$ differs from an element of $\Lambda_0\cap\R=\Z\Omega_1$ by a multiple of $i\Omega_2$, so $\Lambda_0=\Z\Omega_1+\Z i\Omega_2$, $\iota=1$, $n_\infty=2$. If $\operatorname{Im}\Lambda_0=(\Omega_2/2)\Z$ take $\lambda_0\in\Lambda_0$ with $\operatorname{Im}\lambda_0=\Omega_2/2$; $2\operatorname{Re}\lambda_0=\lambda_0+\bar\lambda_0\in\Z\Omega_1$, and $\operatorname{Re}\lambda_0\in\Z\Omega_1$ would put $i\Omega_2/2$ in $\Lambda_0\cap i\R$, which is false; so we may take $\lambda_0=(\Omega_1+i\Omega_2)/2$, every $\lambda$ becomes real after subtracting a multiple of $\lambda_0$, $\Lambda_0=\Z\Omega_1+\Z\lambda_0$, and $i\Omega_2=2\lambda_0-\Omega_1$ gives $\iota=2$, $n_\infty=1$. (b) The covolume of $\Z\Omega_1+\Z i\Omega_2$ is $\Omega_1\Omega_2$ and the index is $\iota$; use (a) and $\Omega_{E_0}=n_\infty\Omega_1$. (c) Under $\xi$, $\omega_{E_0}=dz$ and $|dz\wedge d\bar z|=2\,dx\,dy$, so $\|\omega_{E_0}\|^2=2A$. (This normalisation of $\|\omega\|^2$ is the one of the source: \cite[Chapter~I, (6.5)]{grosszagier1986} defines $\|\omega_f\|^2$ as the integral of $\omega_f\wedge i\overline{\omega_f}$, and \cite[Chapter~V, p.~310]{grosszagier1986} prints $\|\omega\|^2=c^2\|\omega_f\|^2/\deg\pi$; pulling back along $\pi$ shows that the integrand of \cite[Chapter~V, Theorem~(2.1)]{grosszagier1986} is $i\omega\wedge\bar\omega=2\,dx\,dy$.) (d) is (b) rewritten. $\square$
+
+Consequently certified enclosures of $\Omega_{E_0}$ and $A$ give a certified enclosure of $\Omega_2$ by (d), and $\Omega_1=\Omega_{E_0}/n_\infty$; the lemmas below need from the period computation only correct enclosures of these two numbers and the exact value of $n_\infty$ (the correctness of the AGM formulas of \file{scripts/s15_period.py} is an input of that script; Section~\ref{sec:limits}).
+
+\subsection{Lemma~\ref{lem:P}}
+By SF4, $\psi$ extends to a morphism of N\'eron models over $\Z$, and by SF1 the invariant differentials of these models are $\Z\omega_{E_{\mathrm{opt}}}$ and $\Z\omega_{E_0}$. Hence $\psi^*\omega_{E_0}=a\,\omega_{E_{\mathrm{opt}}}$ with $a\in\Z$, and $a\ne0$ since $\psi$ is separable. The same holds for the dual isogeny: $\hat\psi^*\omega_{E_{\mathrm{opt}}}=b\,\omega_{E_0}$, $b\in\Z$. As $\hat\psi\psi=[n]$ and $[n]^*\omega=n\omega$, $ab=n$. Then $\pi_0(\infty)=\psi(0)=0$ and $\pi_0^*\omega_{E_0}=\phi_{\mathrm{opt}}^*(a\omega_{E_{\mathrm{opt}}})=ac_{\mathrm{opt}}\,2\pi if\,dz$, so $c_0=\pm a$ divides $n$. $\square$
+
+\emph{Origin of the hypotheses.} $c_{\mathrm{opt}}=\pm1$ is \cite[Theorem~2.6, p.~619]{agasheribetstein2006} (optimal curves of conductor at most $130000$ have Manin constant $1$), whose proof for $N<60000$ is \cite[Theorem~5.2 of the Appendix, p.~633]{agasheribetstein2006}, a computer verification. The same theorem says that for $N<60000$ the optimal curve of each class is curve number $1$ of Cremona's tables, with the single exception $990$h. So for $5000\le N<10000$ and $E_0=$ curve $1$ we have $E_0=E_{\mathrm{opt}}$, $n=1$, $c_0=\pm1$. For another curve of the class, $\psi$ is an isogeny of degree $M_{i,1}$ from the list returned by \code{ellisomat}, where $E_i$ is the member isomorphic to curve $1$ (an exact comparison of $a$-invariants); then $n\mid M_0$. Completeness of the list is not used, only that the optimal curve occurs in it, which is checked.
+
+\subsection{Lemma~\ref{lem:R0}}
+Apply Lemma~\ref{lem:ms}(e) to $\pi_0$ of Lemma~\ref{lem:P} (so $c=c_0$): for each prime $p\in S$, $(p+1-a_p)I(0)\in c_0^{-1}\Lambda_0$; $g$ is an integral combination of these numbers, so $g\,I(0)\in c_0^{-1}\Lambda_0$. By Lemma~\ref{lem:ms}(c) (the trivial character, with the identity $L(f,1)=-I(0)$ computed there), $I(0)=-L(E_0,1)$ is real, so $c_0g\,L(E_0,1)\in\Lambda_0\cap\R=\Z\Omega_1$. As $c_0\mid n\mid M_0$, $M_0g\,L(E_0,1)/\Omega_1\in\Z$. With $\Omega_{E_0}=n_\infty\Omega_1$, $x=n_0/(n_\infty M_0g)$. The last statements are immediate, since $x$ itself has this form. $\square$
+
+\emph{Remarks.} Any set $S$ works; the scripts use the first $20$ primes $\equiv1\pmod N$. The numbers $M_0,g,n_\infty$ are exact integer computations, and the lemma uses neither the value of $L(E_0,1)$ nor the rank. The argument is Manin's \cite[Theorems~3.3 and~3.5]{manin1972}, proved in full in Lemma~\ref{lem:ms}.
+
+\subsection{Lemma~\ref{lem:R1a}}
+Let $\varepsilon=(D/\cdot)$. By Lemma~\ref{lem:ms}(d) (which needs only $D$ odd fundamental and $\gcd(D,N)=1$), $L(E_0^D,s)=L_\varepsilon(f,s)$. By Lemma~\ref{lem:ms}(c), $X:=\sum_a\varepsilon(a)I(a/|D|)=-\eta i\sqrt{|D|}\,L(E_0^D,1)$ is purely imaginary. By Lemma~\ref{lem:ms}(e) for $\pi_0$ and each $p\in S$ and all $a$, $(p+1-a_p)I(a/|D|)\in c_0^{-1}\Lambda_0$; hence $gX\in c_0^{-1}\Lambda_0$ and, being purely imaginary, $c_0gX\in\Lambda_0\cap i\R=\Z i\Omega_2$. Therefore $c_0g\sqrt{|D|}L(E_0^D,1)/\Omega_2\in\Z$ and $c_0\mid M_0$. $\square$ By Lemma~\ref{lem:T}(e), $q_1=n_\infty L(E_0^D,1)/\Omega_{E_0^D}$, so this is Lemma~\ref{lem:R0} for the twist with an explicit denominator that does not require the Manin constant of the twist.
+
+\subsection{Lemma~\ref{lem:T}}
+(a) $D\equiv1\pmod 4$ gives $D^2\equiv1\pmod 8$ and $D^3\equiv1\pmod 4$, so $a_2',a_4',a_6'$ are integers. Then $b_2'=a_1^2+4a_2'=Db_2$, $b_4'=2a_4'+a_1a_3=D^2b_4$, $b_6'=a_3^2+4a_6'=D^3b_6$, $b_8'=(b_2'b_6'-b_4'^2)/4=D^4b_8$; $c_4=b_2^2-24b_4$ and $\Delta=-b_2^2b_8-8b_4^3-27b_6^2+9b_2b_4b_6$ are weighted-homogeneous of weights $4$ and $12$ in $b_k$ of weight $k$, and $b_k'=D^{k/2}b_k$.
+(b) $W_D$ is $(2Y+a_1X+a_3)^2=4X^3+b_2'X^2+2b_4'X+b_6'$ and $E_0$ is $(2y+a_1x+a_3)^2=4x^3+b_2x^2+2b_4x+b_6$. With $X=Dx$ the right-hand side of $W_D$ is $D^3$ times that of $E_0$, so $\varphi$ is well defined and invertible and fixes the point at infinity. Conjugation changes the sign of $2y+a_1x+a_3$, i.e. it is negation on $E_0$. Finally $\varphi^*(dx/(2y+a_1x+a_3))=(dX/D)\,(D\sqrt D)/(2Y+a_1X+a_3)$.
+(c) Let $p$ be a prime. If $p\mid D$ then $p$ is odd and $p\nmid N$, so $E_0$ has good reduction at $p$, $p\nmid\Delta$ and $\ord_p\Delta(W_D)=6<12$: $W_D$ is minimal at $p$ by SF2. If $p\nmid D$: let $W'$ be a global minimal equation of $E_0^D$ (SF3) and apply the construction of (a), (b) to $W'$ and $D$. The result $W''$ is an integral equation with $\Delta(W'')=D^6\Delta_{\min}(E_0^D)$, a model of the twist of $E_0^D$ by $\Q(\sqrt D)$, which is isomorphic to $E_0$ over $\Q$ (the composite of the two isomorphisms over $\Q(\sqrt D)$ commutes with $\sigma$). By SF2, $\ord_p\Delta_{\min}(E_0)\le\ord_p\Delta(W'')=\ord_p\Delta_{\min}(E_0^D)\le\ord_p\Delta(W_D)=\ord_p\Delta_{\min}(E_0)$, so equality holds throughout and $W_D$ is minimal at $p$. The invariant differential of a global minimal equation is unique up to sign.
+(d) $\varphi$ induces an isomorphism on $H_1(\cdot,\Z)$, and $\int_\gamma\omega_{W_D}=D^{-1/2}\int_{\varphi(\gamma)}\omega_{E_0}$.
+(e) With $\sqrt D=\pm i\sqrt{|D|}$, $\lambda/(i\sqrt{|D|})\in\Lambda_{E_0^D}$ is real iff $\lambda$ is purely imaginary and purely imaginary iff $\lambda$ is real. Multiplication by $1/(i\sqrt{|D|})$ is a similarity exchanging the axes, so the index $\iota$ of Lemma~\ref{lem:N} is the same for both lattices and $n_\infty(E_0^D)=n_\infty(E_0)$ by Lemma~\ref{lem:N}(a). The remaining identities follow from Lemma~\ref{lem:N}(b),(c). $\square$
+
+This is the assertion of \cite[Chapter~V, p.~312]{grosszagier1986} (``Passage to Theorem~(7.3)''): $\omega'=\omega/\sqrt{|D|}$ is the N\'eron differential of the twist and $\|\omega\|^2/|D|^{1/2}=[E(\R):E(\R)^0]\,\Omega\Omega'$ with $\Omega=\Omega_1$, $\Omega'=\Omega_2/\sqrt{|D|}$. The source states it without proof and for a model that is in general not minimal; here it is derived for $D\equiv1\pmod 4$ squarefree and prime to $N$.
+
+\subsection{Lemma~\ref{lem:gz1}}
+(a) A fundamental discriminant prime to $2$ is $\equiv1\pmod 4$ and squarefree. Let $p^k\,\|\,4N$. If $p$ is odd, $p$ splits in $K$, so $D$ is a non-zero square mod $p$, hence mod $p^k$ (Hensel). If $p=2$ and $N$ is even, $2$ splits, so $D\equiv1\pmod 8$ and is a square mod $2^k$ for every $k$. If $p=2$ and $N$ is odd, $k=2$ and $D\equiv1\pmod 4$. By the Chinese remainder theorem $D$ is a square mod $4N$. $D<-4$ gives $\mathcal O_K^\times=\{\pm1\}$, $u_K=1$. By (G1), $\phi_{\mathrm{opt}}^*\omega_{E_0}=\pm2\pi if\,dz$; replacing $\omega_{E_0}$ by its negative, $c=1$.
+
+(b) By \cite[Chapter~V, Theorem~(2.1), p.~311]{grosszagier1986} with $c=1$, $u_K=1$, $L(E_0/K,s)=L(E_0,s)L(E_0^D,s)$ (Lemma~\ref{lem:ms}(d)) and $L(E_0,1)=0$,
+\[(\ast)\qquad L'(E_0,1)L(E_0^D,1)=\|\omega_{E_0}\|^2\,\hat h_K(y_K)/\sqrt{|D|}.\]
+The left side is non-zero by (G2), (G4), so $\hat h_K(y_K)\ne0$ and $y_K$ has infinite order. By \cite[Theorem~1.3(1), p.~236]{gross1991} (Kolyvagin), $\operatorname{rank}E_0(K)=1$, and by \cite[Theorem~4.4]{miller2011}, $\operatorname{rank}E_0(\Q)=\ran(E_0)=1$.
+
+(c) $V=E_0(K)/E_0(K)_{\mathrm{tors}}$ is finitely generated (SF5 over $K$), hence free of rank $1$, with generator $G_K$. Complex conjugation $\sigma$ acts on $V$ by $\pm1$; the image of $G$ in $V$ is non-zero and fixed by $\sigma$, so $\sigma$ acts trivially. Write $G=eG_K$ in $V$ with $e\ge1$. Then $G_K+\sigma(G_K)$ lies in $E_0(\Q)=\Z G+T$, so in $V$, $2G_K=aG=aeG_K$ for an integer $a$; thus $ae=2$ and $e\in\{1,2\}$, and since $\Z G+T$ maps onto $\Z eG_K$, $e$ is the index of the image of $E_0(\Q)$ in $V$. Write $y_K=k'G_K$ in $V$, $k'\in\Z\setminus\{0\}$ by (b). Then $y_K=(k'/e)G$ in $E_0(K)\otimes\Q$; $m=k'/e$, $2m=k'(2/e)\in\Z$, $I_K=|k'|=e|m|$.
+
+(d) The canonical height is a quadratic form on $E_0(K)\otimes\Q$, so $\hat h_K(y_K)=m^2\hat h_K(G)=2\theta m^2\hat h(G)$ by (G5). By Lemma~\ref{lem:N}(c), $\|\omega_{E_0}\|^2=2A$. Inserting into $(\ast)$: $L'(E_0,1)L(E_0^D,1)\sqrt{|D|}=4\theta m^2A\hat h(G)$, i.e. $Q_D=\theta m^2$.
+
+(e) $q_1\ne0$ by (G4). By Lemma~\ref{lem:R1a} with $E_0=E_{\mathrm{opt}}$, $M_0=1$ (allowed by (G1)), $gq_1\in\Z$. By Lemma~\ref{lem:T}(e), $\Omega_{E_0^D}=n_\infty\Omega_2/\sqrt{|D|}$, so $x_D=\sqrt{|D|}L(E_0^D,1)/(n_\infty\Omega_2)=q_1/n_\infty$.
+
+(f) By Lemma~\ref{lem:N}(b), $4A=2\Omega_{E_0}\Omega_2$, so from the definition of $Q_D$,
+\[\frac{L'(E_0,1)}{\Omega_{E_0}\hat h(G)}=\frac{4A\,Q_D}{\sqrt{|D|}L(E_0^D,1)\Omega_{E_0}}=\frac{2\Omega_2Q_D}{\sqrt{|D|}L(E_0^D,1)}=\frac{2Q_D}{q_1}.\]
+Multiply by $\#T^2/\prod c_q$ and use $\Reg(E_0)=\hat h(G)$, $r=1$, (d) and (e).
+
+(g) For odd $p$: $\ord_pI_K=\ord_p(e|m|)=\ord_pm$ by (c); $\ord_pQ_D=2\ord_pm$ by (d); and in (f) the factors $2$, $n_\infty$ and $\theta$ are $p$-adic units. $\square$
+
+\emph{Scope.} Lemma~\ref{lem:gz1} assumes $w(E_0)=-1$ (G2). It says nothing about the rank-$0$ variant used by rule C1-0, where the Heegner point lies in the minus eigenspace and comes from $E_0^D(\Q)$; that variant is not proved here (flag \hyp{C10}). The remarks after the statement follow from (c), (d) by the substitution $G'=jG+t$, $\hat h(G')=j^2\hat h(G)$.
+
+\subsection{Lemma~\ref{lem:S2} and the descent contract}
+(a) By SF6, for $F=\Q$ and $F=\Q_v$ there is an exact sequence $0\to E(F)/2E(F)\to H^1(F,E[2])\to H^1(F,E)[2]\to0$ (the resulting global sequence is also in \cite[Section~1.6, pp.~12--13]{simon2002}). A class of $H^1(\Q,E[2])$ lies in $\Sel_2$ iff its image in $H^1(\Q,E)[2]$ is locally trivial everywhere, i.e. lies in $\Sha[2]$. So $\Sel_2$ is the preimage of $\Sha[2]$; it contains the image of $E(\Q)/2E(\Q)$, which is the kernel of $H^1(\Q,E[2])\to H^1(\Q,E)$, and maps onto $\Sha[2]$ since $H^1(\Q,E[2])\to H^1(\Q,E)[2]$ is onto. By SF5, $E(\Q)\cong\Z^R\oplus T$, and $\dim(\Z^R\oplus T)/2=R+\dim T[2]=R+t$.
+(b), (c) By (a), $S=C-R-t$. In (b), $C=t$ forces $R+S=0$. In (c), $S=0$ directly. An abelian group $B$ with $B[2]=0$ has $B[2^k]=0$ for all $k$ (if $2^kb=0$, $k\ge1$, then $2^{k-1}b\in B[2]$).
+(d) $n_0\ne0$ gives $L(E_0,1)\ne0$, so $\ran(E_0)=0$; $\operatorname{rank}E_0(\Q)=0$ by (b). With $r=0$ and $\Reg=1$, $\San(E_0)=x\#T^2/\prod c_q$ is rational and non-zero by Lemma~\ref{lem:R0}. By (b), $\Sha(E_0/\Q)[2^\infty]=0$, of order $1$. So the four conditions of $\mathrm{BSD}(E_0,2)$ hold iff $\ord_2\San(E_0)=0$. The transfer to every curve of the class is Lemma~\ref{lem:iso} (part (a) for rank and analytic rank, part (d) for the $2$-part).
+(e) By (a), $S=C-R-t=s$. The subgroup $2\Sha[4]$ of $\Sha[2]$ has quotient of dimension $s=\dim\Sha[2]$, so $2\Sha[4]=0$, i.e. $\Sha[4]=\Sha[2]$. If $2^ka=0$ with $k\ge2$ then $2^{k-2}a\in\Sha[4]=\Sha[2]$, so $2^{k-1}a=0$; by induction $\Sha[2^\infty]=\Sha[2]\cong(\Z/2)^s$ (this also excludes a divisible part). The rest is as in (d), with $\#\Sha(E_0/\Q)[2^\infty]=2^s$. $\square$
+
+\emph{What is assumed about the descent computation.} The input $C$ (and $s$) comes from PARI/GP, and the following is assumed, not proved.
+\begin{description}[leftmargin=2.2em,itemsep=1pt]
+\item[(D1)] The manual entry for \code{ellrank} says that the function ``computes the $2$-descent and the $2$-part of the Cassels pairings''. The mathematical description of a complete $2$-descent through the \'etale algebra of the $2$-division polynomial is \cite[Sections~1.1--1.2 (Propositions~1.1--1.4) and Section~1.6]{simon2002}, for curves without rational $2$-torsion. The manual does not say that \code{ellrank} implements that paper and this is not asserted.
+\item[(D2)] Output contract (manual entry of \code{ellrank}, as quoted in the notes to \cite{simon2002}): the output is $[r_1,r_2,s,L]$ with $r_1\le\operatorname{rank}\le r_2$; the algorithm computes unconditionally the rank $C$ of the $2$-Selmer group, the rank $T$ of the $2$-torsion subgroup and the (even) rank $s$ of $\Sha[2]/2\Sha[4]$, and $r_2=C-T-s$, with $s\le S$ and $C=T+R+S$. In the notation of Lemma~\ref{lem:S2}, $T=t$; thus $C=t$ iff $r_2=0$ and $s=0$ (cases (b),(d)); $r_2=0$ with $s$ arbitrary gives $R=0$ and $C=t+s$ (case (e)); and $r_2=R$ with $R$ known gives $S=s$.
+\item[(D3)] Unconditionality. The manual states that $C$, $T$, $s$ are computed unconditionally. In addition, the script \file{scripts/sel10k_2part.gp} (function \code{s2_curve}) calls \code{ellrankinit}, runs \code{bnfcertify} on every degree-$3$ number field returned by it, records \code{cubic_certified}${}=1$ iff every answer is $1$, and then calls \code{ellrank} on the same data. By the manual entry, \code{bnfcertify} ``checks whether \dots\ it is possible to remove the assumption of the Generalized Riemann Hypothesis'' and is correct iff the answer is $1$. Which number fields \code{ellrank} uses internally is not verified here; the certificate is a safeguard on top of the documented statement. The method behind \code{bnfcertify} is not established from the literature read (see the remark on \cite{belabas2008} in Section~\ref{sec:descent}).
+\item[(D4)] Correctness of the implementation (PARI/GP version~2.19.1) of \code{ellrank}, \code{ellrankinit}, \code{bnfcertify}, \code{elltors}, \code{ellglobalred}, \code{ellap}, \code{ellisomat}: an assumption of every computer-assisted step of this paper.
+\end{description}
+The script does not use descent by $2$-isogeny: it calls only \code{ellrankinit}, \code{bnfcertify} and \code{ellrank} (full $2$-descent, also for curves with a rational $2$-torsion point, where the cubic factor does not occur and the certificate is vacuous). The rows of the descent table for a different model than curve $1$ are excluded by condition (2) of Section~\ref{sec:p2}.
+
+\subsection{Lemma~\ref{lem:R1b}}
+By Lemma~\ref{lem:gz1}(d) with (H1), $4Q_D=(2m)^2$ with $2|m|$ a positive integer; by (H3), $2|m|=k$ and $Q_D=k^2/4$. By Lemma~\ref{lem:gz1}(e), $q_1\in\frac1g\Z$, so $q_1=j/g$ by (H4). By Lemma~\ref{lem:gz1}(f), $\San(E_0)=2Q_D\#T^2/(q_1\prod c_q)=k^2g\#T^2/(2j\prod c_q)$. The descent statements are Lemma~\ref{lem:S2}(c) and the argument of Lemma~\ref{lem:S2}(e) with $R=1$ ($\operatorname{rank}E_0(\Q)=1$ by Lemma~\ref{lem:gz1}(b)). $\square$ The lemma needs no bound on the denominator of $\San$ beyond Lemma~\ref{lem:R1a} and no Manin constant of the twist; (H4) also needs the certified area $A$ of $E_0$ for $\Omega_2$ (Lemma~\ref{lem:N}(d)).
+
+\emph{Why no rank-$1$ class is closed at $2$.} (H1): the value $\theta=1$ rests on the normalisation of the height in \cite[Chapter~I, (4.1)--(4.3), p.~228]{grosszagier1986}, the text of which is not transcribed in our notes; at an odd prime it suffices that $\theta$ is a power of $2$, at $p=2$ the exact value is needed. (H2): the index scripts prove only that the index of the point used is prime to every prime below $200$, and by Remark~\ref{rem:gzpoint}(3) pinning is impossible without a bound on the index $j$; a bound needs a proved lower bound for $\hat h$ on non-torsion points and a certified upper bound for $\hat h(G')$. (H3): \code{ellheight} carries no error bound and the window used is flagged \hyp{M4s}; also the pinning test must range over $k^2/4$. (H4): certified intervals for $L'(E_0,1)$ and $L(E_0^D,1)$ exist only where the certified-index run has produced them. Until these are supplied and refereed every rank-$1$ class keeps the code \code{E-P2} at $p=2$.
+
+\subsection{Lemma~\ref{lem:iso}}
+The proof is Cassels' argument in the form of Tate as written in \cite[Chapter~I, Theorem~7.3 and its proof]{milne2006adt}; part (d) is \cite[Chapter~I, Remark~7.4]{milne2006adt}, stated there without separate proof. Here the deduction is carried out for elliptic curves over $\Q$ and $p$-primary parts. For a homomorphism $h$ with finite kernel and cokernel put $z(h)=\#\ker h/\#\operatorname{coker}h$. The non-elementary inputs are the following results of \cite{milne2006adt}, all for $K=\Q$ (every isogeny qualifies): \textbf{(M1)} \cite[Lemma~7.1]{milne2006adt}: $L_S(s,E)=L_S(s,E')$ for $S$ finite containing the archimedean places and the bad primes, and if one of $\Sha(E),\Sha(E')$ is finite so is the other, and the kernel of $\Sha(\phi)$ is finite; \textbf{(M2)} \cite[Lemma~7.2]{milne2006adt}: multiplicativity and the exact-sequence property of $z$; \textbf{(M3)} \cite[proof of Theorem~7.3, pp.~97--100]{milne2006adt}: with $\omega_{E'}$ a non-zero invariant differential and $\omega_E=\phi^*\omega_{E'}$, for every place $z(\phi(\Q_v))=\mu_v(E,\omega_E)/\mu_v(E',\omega_{E'})$, and (formula (7.3.1)) $\prod_{v\in S}z(\phi(\Q_v))=(\#\ker\Sha(\hat\phi)/\#\ker\Sha(\phi))\cdot z(\phi(\Q))/z(\hat\phi(\Q))$ for $S$ finite containing the archimedean places, the bad primes, the primes dividing $\deg\phi$ and those where $\omega_E$ or $\omega_{E'}$ does not reduce to a non-zero differential (the derivation of (7.3.1) does not use finiteness of $\Sha$); \textbf{(M4)} \cite[Theorem~6.13(a), Corollary~6.6, Proposition~6.9]{milne2006adt}: the kernels of the Cassels--Tate pairing on $\Sha(E)[p^\infty]$ are its divisible subgroups; \textbf{(M5)} \cite[Remark~6.10(a)]{milne2006adt}: $\langle\phi(a),b\rangle=\langle a,\hat\phi(b)\rangle$, by functoriality of the local pairings (a one-line justification in the source, used again without comment in the proof of Theorem~7.3). Elementary facts from \cite{silverman1986} are used in the same way as SF1--SF6.
+
+\emph{Step 0.} The identification $E\cong\mathrm{Pic}^0(E)$ intertwines $\hat\phi$ with the pull-back $\phi^*$, so the dual isogeny of abelian varieties is $\hat\phi$, and (M3), (M4), (M5) apply with $\phi^t=\hat\phi$.
+
+\emph{Step 1 (ranks, (a)).} $\hat\phi\phi=[n]$ and $\phi\hat\phi=[n]$, so $\phi:E(\Q)\to E'(\Q)$ has finite kernel and its image contains $nE'(\Q)$, hence finite cokernel; so the ranks are equal. Take $S$ as in (M3), also containing the primes dividing the numerator or denominator of the rational constant $u$ of Step 3. By (M1), $L_S(E,s)=L_S(E',s)$. For a finite prime $\ell$ the inverse Euler factor at $s=1$ equals $N_\ell(E)/\ell>0$, where $N_\ell$ is the number of points of the non-singular locus of the reduction, so near $s=1$, $L(E,s)$ and $L_S(E,s)$ differ by a holomorphic non-vanishing factor, and likewise for $E'$. Hence $\ran(E)=\ran(E')=r$, and with $\Lambda_S=\lim_{s\to1}L_S(E,s)/(s-1)^r$, $L^{(r)}(E,1)/r!=\Lambda_S\prod_{\ell\in S}\ell/N_\ell(E)$ and the same for $E'$.
+
+\emph{Step 2 (torsion and regulator).} Let $F=E(\Q)/T$, $F'=E'(\Q)/T'$. $\phi$ maps $T$ into $T'$ and induces an injection $F\to F'$ of index $k$; likewise $\hat\phi:F'\to F$ of index $\hat k$, and $\hat k\,k=n^{R}$. By (M2), $z(\phi(\Q))=(\#T/\#T')/k$ and $z(\hat\phi(\Q))=(\#T'/\#T)/\hat k$. For heights: $x'\circ\phi$ is a $[-1]$-invariant rational function on $E$, so $x'\circ\phi=\rho(x)$ with $\rho\in\Q(t)$ of degree $n$, and $h_{x'}(\phi(P))=n\,h_x(P)+O(1)$ (\cite[Chapter~VIII, Theorem~5.6]{silverman1986}); using $\phi([2^N]P)=[2^N]\phi(P)$ and the definition of $\hat h$ we get $\hat h'(\phi(P))=n\hat h(P)$ and $\langle\phi P,\phi Q\rangle'=n\langle P,Q\rangle$. A basis of $F$ is sent to a basis of a sublattice of index $k$ in $F'$, so $k^2\Reg(E')=n^R\Reg(E)$, i.e. $\Reg(E')/\Reg(E)=\hat k/k$ and $z(\phi(\Q))/z(\hat\phi(\Q))=(\#T/\#T')^2\Reg(E')/\Reg(E)$.
+
+\emph{Step 3 (local points).} $\phi^*\omega_{E'}=u\,\omega_E$ with $u\in\Q^\times$. By (M3), $z(\phi(\Q_v))=|u|_v\mu_v(E,\omega_E)/\mu_v(E',\omega_{E'})$. For $v=\infty$, $\mu_\infty(E,\omega_E)=\Omega_E$. For $v=\ell$ finite, $\mu_\ell(E,\omega_E)=c_\ell(E)N_\ell(E)/\ell$: the measure $|\omega_E|_\ell\mu_\ell$ is translation invariant, $E_1(\Q_\ell)$ is open of index $c_\ell(E)N_\ell(E)$ in $E(\Q_\ell)$, and in the formal-group chart $z$ on $E_1(\Q_\ell)\cong\ell\Z_\ell$ one has $\omega_E=(1+\sum_{i\ge1}b_iz^i)dz$ with $b_i\in\Z_\ell$, so $|\omega_E|_\ell\mu_\ell=d\mu_\ell(z)$ and the measure of $E_1(\Q_\ell)$ is $1/\ell$. Multiplying over $v\in S$ and using the product formula, $|u|_\ell=1$ for $\ell\notin S$ and $c_\ell=1$ for good $\ell$:
+\[\prod_{v\in S}z(\phi(\Q_v))=\frac{\Omega_E\prod_\ell c_\ell(E)\prod_{\ell\in S}N_\ell(E)}{\Omega_{E'}\prod_\ell c_\ell(E')\prod_{\ell\in S}N_\ell(E')}.\]
+
+\emph{Step 4 ((b)).} Insert Steps 2, 3 into (M3): the quantity
+\[X(E,\phi)=\frac{\Omega_E\Reg(E)\prod_\ell c_\ell(E)\,\#\Sha(E)[\phi]\prod_{\ell\in S}N_\ell(E)}{\#T^2}\]
+satisfies $X(E,\phi)=X(E',\hat\phi)$. By Step 1, $R(E)=\Lambda_S\prod_{\ell\in S}\ell\cdot\#\Sha(E)[\phi]/X(E,\phi)$, and symmetrically for $E'$; hence $R(E)/\#\Sha(E)[\phi]=R(E')/\#\Sha(E')[\hat\phi]$.
+
+\emph{Step 5 (finiteness).} $\hat\phi_*:\Sha(E')[p^\infty]\to\Sha(E)[p^\infty]$ has kernel inside $\Sha(E')[\hat\phi]$, finite by (M1); so if $\Sha(E)[p^\infty]$ is finite, so is $\Sha(E')[p^\infty]$.
+
+\emph{Step 6 ((c)).} Let $G_0=\Sha(E)[p^\infty]$, $G_0'=\Sha(E')[p^\infty]$, finite. A finite divisible group is $0$, so by (M4) the Cassels--Tate pairings identify each of them with its Pontryagin dual. By (M5), $\phi|_{G_0}$ is dual to $\hat\phi|_{G_0'}$; so $\operatorname{coker}(\phi|_{G_0})$ is dual to $\ker(\hat\phi|_{G_0'})=\Sha(E')[\hat\phi][p^\infty]$ while $\ker(\phi|_{G_0})=\Sha(E)[\phi][p^\infty]$, and counting gives (c).
+
+\emph{Step 7 ((d)).} If $\Sha(E)[p^\infty]$ is finite so is $\Sha(E')[p^\infty]$, and by (b) $R(E)\in\Q^\times$ iff $R(E')\in\Q^\times$. Taking $\ord_p$ in (b) and (c): $\ord_pR(E)-\ord_pR(E')=\ord_p\#\Sha(E)[\phi]-\ord_p\#\Sha(E')[\hat\phi]=\ord_p\#\Sha(E)[p^\infty]-\ord_p\#\Sha(E')[p^\infty]$, so $\ord_pR(E)=\ord_p\#\Sha(E)[p^\infty]$ iff the same holds for $E'$. Together with (a) (equality of ranks and of analytic ranks) this is $\mathrm{BSD}(E,p)\iff\mathrm{BSD}(E',p)$. $\square$
+
+Status: complete modulo the cited results. The only non-elementary inputs are (M3) (formula (7.3.1)), (M4) and (M5); the reading that the derivation of (7.3.1) does not use the finiteness of $\Sha$ is ours (it involves only the kernels $\ker\Sha(\phi)$, $\ker\Sha(\hat\phi)$, which are finite by (M1)).
+
+\bibliographystyle{bsdpaper}
+\bibliography{../bib/refs}
+
+\end{document}

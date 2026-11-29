@@ -1,0 +1,7 @@
+  ***   syntax error, unexpected end of file, expecting ',': 
+  ***   ...4,[0,0,0,-12,-112],[2,3]],
+  ***                               ^-
+... skipping file 'verify.gp'
+  ***   at top-level: ...hk(S[i]),e,print("ERR|",S[i][1],"|",e)))
+  ***                                             ^---------------
+  ***   incorrect type in _[_] OCcompo1 [not a vector] (t_POL).

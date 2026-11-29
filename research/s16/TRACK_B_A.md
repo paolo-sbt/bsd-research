@@ -1,0 +1,113 @@
+# Track B, target (a): the Mazur-Tate element at a good prime level on curves of rank 2
+
+Status: numerical test of a published conjecture in a normalisation fixed here (KNOWN-CONJECTURE-TEST).
+Nothing in this file is proved, except the two elementary remarks marked "(checked)" which are verified
+by exact computation on every item. The primary text of Mazur-Tate 1987 was NOT accessed
+(`research/lit/mazurtate1987.md`); the formula tested below is our reconstruction of the leading-term
+conjecture (form of source B there: "#Sha * R_S * J_S") and is attributed to that paper only provisionally.
+
+## 1. Statements
+
+Setting. E/Q optimal of rank 2 and conductor N (minimal model, a-invariants from
+`data/external/ecdata/allbsd.*`), P_1, P_2 a basis of E(Q) modulo torsion. l a prime not dividing N,
+a_l the trace of Frobenius, n_l = l + 1 - a_l = #E(F_l). q >= 5 a prime with q^k exactly dividing l - 1.
+g_l = `znprimroot(l)`, log_l the discrete logarithm in base g_l, read modulo q^k.
+mu(a/l) = `mseval(M,xpm,[a/l,oo])` with `[M,xpm] = msfromell(E,1)` (plus symbol; rational numbers).
+c_inf = number of connected components of E(R) (2 if the discriminant is positive, 1 otherwise).
+S(E) = Sha_an(E) * Tam(E) / #E(Q)_tors^2 (last column, Tamagawa product and torsion order of `allbsd.*`).
+
+Normalisation of the symbol (checked on the rank-0 curves 11a1, 14a1, 15a1, 17a1): mu(0) = - L(E,1)/omega_1
+with omega_1 = `E.omega[1]`, i.e. mu = - c_inf * x where x is the symbol normalised by the full real
+period Omega = integral over E(R) of |omega| = c_inf * omega_1 (so that x(0) = L(E,1)/Omega, the
+quantity equal to S(E) under the Birch-Swinnerton-Dyer formula in rank 0).
+
+Sums: t_j(l) = sum over 1 <= a <= (l-1)/2 of mu(a/l) * binomial(log_l(a), j), j = 0, 1, 2, in Z/q^k
+(well defined for q >= 5 when the mu(a/l) are q-integral: log_l is defined modulo (l-1)/2 on
+(Z/l)^*/{+-1}, and binomial(x + (l-1)/2, 2) = binomial(x, 2) modulo q^k). In terms of the element
+theta_l = sum_a mu(a/l) [a] of the group ring of G_l = (Z/l)^*/{+-1}, with sigma the class of g_l:
+t_0 is the augmentation, and theta_l in I^2 implies t_0 = t_1 = 0; for theta_l in I^2, t_2 is the
+coefficient of (sigma - 1)^2 in I^2/I^3 = Z/((l-1)/2), reduced modulo q^k.
+
+Tame height. For R in E(Q) reducing to O modulo l and to a nonsingular point modulo every bad prime,
+write R = (alpha/D^2, beta/D^3) in lowest terms and put lambda_l(R) = log_l(alpha/beta mod l) in Z/q^k
+(l divides D, so alpha, beta are units at l; the sign of beta does not matter since log_l(-1) = (l-1)/2
+is 0 modulo q^k). For any P in E(Q): let c >= 1 be minimal with cP nonsingular modulo every bad prime,
+o the order of cP in E(F_l); if q does not divide c*o,
+  h_l(P) := (c o)^-2 * lambda_l(o c P) in Z/q^k.
+(c divides the exponent of the component groups, o divides n_l; so h_l is defined on all of E(Q) as soon
+as q does not divide Tam(E) * n_l.) Put
+  H_11 = 2 h_l(P_1), H_22 = 2 h_l(P_2), H_12 = h_l(P_1+P_2) - h_l(P_1) - h_l(P_2), det H = H_11 H_22 - H_12^2.
+Heuristic origin (not a proof, not used): alpha/beta is the unit part at l of t(R)/D with t = -x/y, the
+analogue of sigma(R)/D in the p-adic height; lambda_l is the Mazur-Tate canonical height attached to the
+idele class character cutting out Q(zeta_l)^+, on the subgroup where the tame splitting exists.
+
+**G0 (gate).** h_l is a quadratic function: h_l(P_1+P_2) + h_l(P_1-P_2) = 2 h_l(P_1) + 2 h_l(P_2) in Z/q^k.
+(Four independent computations per item; expected to be a theorem, derivable from
+D(R+R') D(R-R') = D(R)^2 D(R')^2 (x(R) - x(R')) and the formal group; not written out here.)
+
+**A1 (order of vanishing; restated conjecture, part 1).** If q does not divide #E(Q)_tors:
+t_0(l) = 0 and t_1(l) = 0 in Z/q^k. (t_0 = (a_l - 2) mu(0)/2 = 0 exactly, since L(E,1) = 0: only t_1 is a test.)
+
+**A2 as stated in `research/TRACK_B.md`** (no factor n_l): t_2 = kappa * S(E) * det H with one kappa in
+{+-1, +-2, +-1/2, +-4, +-1/4} for all (E, l, q). **REFUTED** (Section 4): the local factor lost in the
+secondary source is not constant.
+
+**A2' (leading term; the precise statement tested).** Hypotheses: l prime not dividing N; q >= 5,
+q^k exactly dividing l - 1, q not dividing N * n_l * Tam(E) * Sha_an(E) * #E(Q)_tors. Then
+  2 t_2(l) = c_inf * n_l * S(E) * det H   in Z/q^k.
+Equivalently, for the symbol x = -mu/c_inf normalised by the full real period:
+  sum_{1<=a<=(l-1)/2} x(a/l) binomial(log_l a, 2) = - (1/2) n_l * Sha_an * Tam / tors^2 * det H.
+This has the same shape as the rank-0 identity (a theorem given the Birch-Swinnerton-Dyer formula in
+rank 0, from the Hecke relation sum_{a=1}^{l-1} x(a/l) = (a_l - 2) x(0)):
+  sum_{1<=a<=(l-1)/2} (x(a/l) - x(0)) = - (1/2) n_l * x(0),
+so the "local factor" at a good prime l is n_l = #E(F_l) in both ranks, and the constant is -1/2.
+In the language of the secondary source B: R_S * J_S corresponds to n_l * Tam/tors^2 * det H, with the
+regulator taken on E(Q) x E(Q) by extending the pairing with denominators prime to q.
+
+## 2. Relation to earlier numerical work (what is new)
+
+- Llerena-Cordova (arXiv 2412.17703v2; read in the HTML version for this step): theta elements of prime
+  level p where p DIVIDES N with split multiplicative reduction (425,713 pairs (E,p), N <= 50,000
+  complete, partial up to 90,134). Tested there: the restated Conjecture 5 at M = p (no failure), the
+  multiplicative form of Conjecture 6 at M = p (886 failing pairs, all with a prime of the relevant set
+  dividing #E(Q)_tors; repaired by inverting #E(Q)_tors), and a weak order statement for rank > 0
+  (367 failing pairs, same repair). No regulator, no height pairing, no #E(F_p), no prime of good
+  reduction, and no leading term in rank >= 1 occur in that paper.
+- This file: primes l of GOOD reduction, rank 2, the value in I^2/I^3 against a regulator. Disjoint cases;
+  no contradiction is possible: our hypotheses already include q not dividing #E(Q)_tors (the repair found
+  there), and none of the failures there concerns a good prime.
+- Mazur-Tate 1987, Section 3.2 (own numerics) and Portillo-Bobadilla (variant of the order conjecture):
+  cited by the above, not read; range unknown. We found no published test of the leading term at order 2.
+  "New" is therefore provisional and concerns the test only, not the conjecture.
+
+## 3. Method
+
+Scripts: `experiments/s16_b_a/mt2.gp` (computation, PARI/GP, exact arithmetic), `run_range.sh`, `shard.sh`
+(one process per block of 200 conductors), `analyse.py` (verdicts, `data/s16_b_a/items.csv`,
+`curves.csv`, `summary.json`). Raw lines: `data/s16_b_a/raw/r_*.txt`, pilot `g0_pilot.txt`,
+validation `validate_389a_433a.txt`.
+
+1. Inputs verified per curve: torsion order and Tamagawa product recomputed and compared with the table;
+   basis from `ellrank` + `ellsaturation(E,G,200)`, accepted only if the regulator agrees with column 10
+   of `allbsd.*` to relative error < 10^-10 (this excludes any index > 1).
+2. Points: P_1, P_2, P_1+P_2, P_1-P_2; for each the minimal c with cP nonsingular at all bad primes
+   (singularity tested on the partial derivatives of the minimal equation), cP computed exactly.
+3. alpha/beta of o*(cP) modulo l without computing the point: for Q = cP = (A/d^2, B/d^3) nonsingular
+   everywhere, o*Q = (phi_o/(d psi_o)^2, omega_o/(d psi_o)^3) in lowest terms, with the division
+   polynomials evaluated at Q and cleared of denominators; modulo l, psi_o = 0 and
+   alpha/beta = -2 psi_2 psi_{o-1} psi_{o+1} / (psi_{o+2} psi_{o-1}^2 - psi_{o-2} psi_{o+1}^2),
+   the psi_k (k <= o+2) from the doubling recurrences modulo l. Cases o = 1 (l | d) and o = 2: exact point.
+   Cross-check: whenever o <= 12 (pilot: o <= 40 or 60) the point o*Q is also computed exactly and the
+   two values of alpha/beta mod l compared (up to sign); a disagreement prints an XBAD line.
+4. t_j: exact rational sums of the symbols, reduced modulo q^k; an item whose sums have a denominator
+   divisible by q is recorded with status "den" and not tested.
+5. Sample: all rank-2 classes with N < 10^4 (1969), every prime 7 <= l < 600 not dividing N with
+   l = 1 modulo some q in {5, 7, 11, 13}; one item per (E, l, q). Items violating a hypothesis are kept
+   in `items.csv` with flags (N: q | N, T: q | torsion, C: q | Tam, S: q | Sha_an, L: q | n_l) and
+   reported as controls when the heights are defined.
+6. Calibration, frozen before the main run: on the first 50 items with nonzero right-hand side for each
+   sign of the discriminant (curves 389a1, 433a1 and the pilot range N < 720), exactly one constant fits
+   every item once the factor n_l is included: kappa = 1 for c_inf = 2 and kappa = 1/2 for c_inf = 1 with
+   the symbol of `msfromell`, i.e. the single constant -1/2 for the symbol normalised by the full real
+   period. (For q = 5 the constants -4 and -1/4 coincide with 1 modulo 5; they fail for q > 5.)
+

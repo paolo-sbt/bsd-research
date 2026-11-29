@@ -1,0 +1,274 @@
+{
+ "files": [
+  "data/s16_b_d/validate_small.txt"
+ ],
+ "shards_finished": [
+  "END|600|2000"
+ ],
+ "curves_with_basis": 32,
+ "gp_python_mismatches": [],
+ "main": {
+  "5": {
+   "items": 25,
+   "items_k4_usable": 11,
+   "pairs": 263,
+   "nonzero_det_pairs": 193,
+   "d0_checks": 126,
+   "d0_fail": 0,
+   "d1_checks": 263,
+   "d1_fail": 0,
+   "quadruples": 37,
+   "quad_fail": 0,
+   "items_with_quad_fail": 0,
+   "qr_quadruples": 37,
+   "qr_fail": 0,
+   "model_fail": 0,
+   "explicit_checks": 193,
+   "explicit_fail": 0,
+   "explicit_log10p": -134.9,
+   "scrambled_control": {
+    "d1_fail": 84,
+    "quadruples": 37,
+    "quad_fail": 32,
+    "model_fail": 10
+   },
+   "independent_constraints_log10p": -47.563
+  },
+  "7": {
+   "items": 12,
+   "items_k4_usable": 4,
+   "pairs": 93,
+   "nonzero_det_pairs": 80,
+   "d0_checks": 53,
+   "d0_fail": 0,
+   "d1_checks": 93,
+   "d1_fail": 0,
+   "quadruples": 10,
+   "quad_fail": 0,
+   "items_with_quad_fail": 0,
+   "qr_quadruples": 10,
+   "qr_fail": 0,
+   "model_fail": 0,
+   "explicit_checks": 80,
+   "explicit_fail": 0,
+   "explicit_log10p": -67.61,
+   "scrambled_control": {
+    "d1_fail": 24,
+    "quadruples": 10,
+    "quad_fail": 9,
+    "model_fail": 4
+   },
+   "independent_constraints_log10p": -21.01
+  },
+  "11": {
+   "items": 1,
+   "items_k4_usable": 1,
+   "pairs": 6,
+   "nonzero_det_pairs": 6,
+   "d0_checks": 4,
+   "d0_fail": 0,
+   "d1_checks": 6,
+   "d1_fail": 0,
+   "quadruples": 1,
+   "quad_fail": 0,
+   "items_with_quad_fail": 0,
+   "qr_quadruples": 1,
+   "qr_fail": 0,
+   "model_fail": 0,
+   "explicit_checks": 6,
+   "explicit_fail": 0,
+   "explicit_log10p": -6.25,
+   "scrambled_control": {
+    "d1_fail": 0,
+    "quadruples": 1,
+    "quad_fail": 1,
+    "model_fail": 1
+   },
+   "independent_constraints_log10p": -2.0
+  }
+ },
+ "main_all": {
+  "items": 38,
+  "items_k4_usable": 16,
+  "pairs": 362,
+  "nonzero_det_pairs": 279,
+  "d0_checks": 183,
+  "d0_fail": 0,
+  "d1_checks": 362,
+  "d1_fail": 0,
+  "quadruples": 48,
+  "quad_fail": 0,
+  "items_with_quad_fail": 0,
+  "qr_quadruples": 48,
+  "qr_fail": 0,
+  "model_fail": 0,
+  "explicit_checks": 279,
+  "explicit_fail": 0,
+  "explicit_log10p": -208.76,
+  "scrambled_control": {
+   "d1_fail": 108,
+   "quadruples": 48,
+   "quad_fail": 42,
+   "model_fail": 15
+  },
+  "independent_constraints_log10p": -70.573
+ },
+ "controls": {
+  "5": {
+   "items": 1,
+   "items_k4_usable": 0,
+   "pairs": 6,
+   "nonzero_det_pairs": 5,
+   "d0_checks": 4,
+   "d0_fail": 0,
+   "d1_checks": 6,
+   "d1_fail": 5,
+   "quadruples": 0,
+   "quad_fail": 0,
+   "items_with_quad_fail": 0,
+   "qr_quadruples": 0,
+   "qr_fail": 0,
+   "model_fail": 0,
+   "explicit_checks": 5,
+   "explicit_fail": 0,
+   "explicit_log10p": -3.49,
+   "scrambled_control": {
+    "d1_fail": 5,
+    "quadruples": 0,
+    "quad_fail": 0,
+    "model_fail": 0
+   },
+   "independent_constraints_log10p": 0.0
+  },
+  "7": {
+   "items": 0,
+   "items_k4_usable": 0,
+   "pairs": 0,
+   "nonzero_det_pairs": 0,
+   "d0_checks": 0,
+   "d0_fail": 0,
+   "d1_checks": 0,
+   "d1_fail": 0,
+   "quadruples": 0,
+   "quad_fail": 0,
+   "items_with_quad_fail": 0,
+   "qr_quadruples": 0,
+   "qr_fail": 0,
+   "model_fail": 0,
+   "explicit_checks": 0,
+   "explicit_fail": 0,
+   "explicit_log10p": 0,
+   "scrambled_control": {
+    "d1_fail": 0,
+    "quadruples": 0,
+    "quad_fail": 0,
+    "model_fail": 0
+   },
+   "independent_constraints_log10p": 0
+  },
+  "11": {
+   "items": 0,
+   "items_k4_usable": 0,
+   "pairs": 0,
+   "nonzero_det_pairs": 0,
+   "d0_checks": 0,
+   "d0_fail": 0,
+   "d1_checks": 0,
+   "d1_fail": 0,
+   "quadruples": 0,
+   "quad_fail": 0,
+   "items_with_quad_fail": 0,
+   "qr_quadruples": 0,
+   "qr_fail": 0,
+   "model_fail": 0,
+   "explicit_checks": 0,
+   "explicit_fail": 0,
+   "explicit_log10p": 0,
+   "scrambled_control": {
+    "d1_fail": 0,
+    "quadruples": 0,
+    "quad_fail": 0,
+    "model_fail": 0
+   },
+   "independent_constraints_log10p": 0
+  }
+ },
+ "controls_all": {
+  "items": 1,
+  "items_k4_usable": 0,
+  "pairs": 6,
+  "nonzero_det_pairs": 5,
+  "d0_checks": 4,
+  "d0_fail": 0,
+  "d1_checks": 6,
+  "d1_fail": 5,
+  "quadruples": 0,
+  "quad_fail": 0,
+  "items_with_quad_fail": 0,
+  "qr_quadruples": 0,
+  "qr_fail": 0,
+  "model_fail": 0,
+  "explicit_checks": 5,
+  "explicit_fail": 0,
+  "explicit_log10p": -3.49,
+  "scrambled_control": {
+   "d1_fail": 5,
+   "quadruples": 0,
+   "quad_fail": 0,
+   "model_fail": 0
+  },
+  "independent_constraints_log10p": 0.0
+ },
+ "control_flags": {
+  "C": {
+   "items": 1,
+   "items_k4_usable": 0,
+   "pairs": 6,
+   "nonzero_det_pairs": 5,
+   "d0_checks": 4,
+   "d0_fail": 0,
+   "d1_checks": 6,
+   "d1_fail": 5,
+   "quadruples": 0,
+   "quad_fail": 0,
+   "items_with_quad_fail": 0,
+   "qr_quadruples": 0,
+   "qr_fail": 0,
+   "model_fail": 0,
+   "explicit_checks": 5,
+   "explicit_fail": 0,
+   "explicit_log10p": -3.49,
+   "scrambled_control": {
+    "d1_fail": 5,
+    "quadruples": 0,
+    "quad_fail": 0,
+    "model_fail": 0
+   },
+   "independent_constraints_log10p": 0.0
+  }
+ },
+ "not_tested": {
+  "5|drop:k<4": 4,
+  "5|skip:q": 2,
+  "7|drop:k<4": 15,
+  "7|skip:q": 5,
+  "11|drop:k<4": 28,
+  "11|skip:q": 3,
+  "13|drop:k<4": 31,
+  "13|skip:q": 1
+ },
+ "failing_items": [
+  {
+   "N": 1141,
+   "cls": "a",
+   "q": 5,
+   "flags": "C",
+   "primes": "71 311 461 971",
+   "bad": "[]",
+   "d0fail": 0,
+   "d1fail": 5,
+   "model": 1,
+   "explicit_bad": "[]"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "output": "data/sel2bound/bound_all.csv",
+ "classes_in_scope": 38042,
+ "rows": 38042,
+ "scope": "all classes of data/bsd_verification.csv",
+ "shard": null,
+ "scope_r_an_ge_2_certified": 1970,
+ "scope_r_an_ge_2_rows": 1970,
+ "by_status": {
+  "certified": 38042
+ },
+ "by_k": {
+  "1": 38042
+ },
+ "by_bound": {
+  "2": 18419,
+  "3": 19623
+ },
+ "iso_ok_all": true,
+ "root_all_equal_all": true,
+ "root_agrees_csv_all": true,
+ "not_certified": [],
+ "ncubic_used": 25195,
+ "seconds_last_run": 70.6,
+ "gp_version": "[2, 19, 1]"
+}

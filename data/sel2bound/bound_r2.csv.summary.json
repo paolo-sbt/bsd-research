@@ -1,0 +1,26 @@
+{
+ "output": "data/sel2bound/bound_r2.csv",
+ "classes_in_scope": 1970,
+ "rows": 1970,
+ "scope": "numerical r_an >= 2 in data/bsd_verification.csv",
+ "shard": null,
+ "scope_r_an_ge_2_certified": 1970,
+ "scope_r_an_ge_2_rows": 1970,
+ "by_status": {
+  "certified": 1970
+ },
+ "by_k": {
+  "1": 1970
+ },
+ "by_bound": {
+  "2": 1969,
+  "3": 1
+ },
+ "iso_ok_all": true,
+ "root_all_equal_all": true,
+ "root_agrees_csv_all": true,
+ "not_certified": [],
+ "ncubic_used": 1694,
+ "seconds_last_run": 4.8,
+ "gp_version": "[2, 19, 1]"
+}

@@ -1,0 +1,7 @@
+# Gap ids accepted as resolved by the coordinator, one per line.
+# A conditional row whose unresolved gaps are all listed here is written as closed.
+# Rule P2 never closes except through P2r0 (gap S2LEM).
+M2  # REFEREE_LEMMAS.md, Effect per gap id (M2); repair R-SAME in s15_period.py, s15_p2.py, s15_coverage.py
+S2LEM  # REFEREE_LEMMAS.md, Effect per gap id (S2LEM); repairs R-SAME and R-N0 in s15_p2.py
+GZ1  # REFEREE_LEMMAS.md, Effect per gap id (GZ1); repairs R-VAN and R-R0 in s15_coverage.py, s15_index.py
+C5  # REFEREE_C5.md: ACCEPT for Omega (w1, n_inf) both signs of disc and area for disc > 0; NOT for Im w2/area when disc < 0 (rank-1 rows only; gap C5A to be attached there)

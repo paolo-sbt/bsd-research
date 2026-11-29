@@ -1,0 +1,94 @@
+{
+ "tiers": {
+  "1": {
+   "by_type_at_required_precision": {},
+   "check2": {},
+   "computed": 0,
+   "cpu_s": 0,
+   "curves": 0,
+   "fail": 0,
+   "lines": 0,
+   "max_N": null,
+   "max_digits_ok": null,
+   "min_digits_ok": null,
+   "need_digits": 30.0,
+   "ok": 0,
+   "ok_at_required_precision": 0,
+   "primes": [],
+   "r_p": {},
+   "status": {},
+   "val_R": {}
+  },
+  "2": {
+   "by_type_at_required_precision": {
+    "anom": 3,
+    "ord": 3
+   },
+   "check2": {
+    "c=1": 6
+   },
+   "computed": 6,
+   "cpu_s": 20,
+   "curves": 2,
+   "fail": 0,
+   "lines": 6,
+   "max_N": 433,
+   "max_digits_ok": 11.9,
+   "min_digits_ok": 11.0,
+   "need_digits": 10.0,
+   "ok": 6,
+   "ok_at_required_precision": 6,
+   "primes": [
+    3,
+    5,
+    7
+   ],
+   "r_p": {
+    "anom:2": 3,
+    "ord:2": 3
+   },
+   "status": {
+    "OK": 6
+   },
+   "val_R": {
+    "0": 3,
+    "2": 3
+   }
+  },
+  "3": {
+   "by_type_at_required_precision": {
+    "anom": 3,
+    "ord": 1
+   },
+   "check2": {
+    "c=1": 4
+   },
+   "computed": 4,
+   "cpu_s": 61,
+   "curves": 2,
+   "fail": 0,
+   "lines": 4,
+   "max_N": 433,
+   "max_digits_ok": 21.0,
+   "min_digits_ok": 20.5,
+   "need_digits": 20.0,
+   "ok": 4,
+   "ok_at_required_precision": 4,
+   "primes": [
+    3,
+    5
+   ],
+   "r_p": {
+    "anom:2": 3,
+    "ord:2": 1
+   },
+   "status": {
+    "OK": 4
+   },
+   "val_R": {
+    "0": 3,
+    "2": 1
+   }
+  }
+ }
+}
