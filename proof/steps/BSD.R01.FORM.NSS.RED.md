@@ -1,0 +1,5 @@
+# Keller-Yin: p-part of BSD at good Eisenstein primes, r_an <= 1 (kelleryin2024 Theorem 4.2.1)
+
+The following is [kelleryin2024, Theorem 4.2.1] (= Theorem C of the introduction; arXiv:2402.12781v2, Section 4.2, text read). Let E/Q be an elliptic curve and p > 2 a prime of good reduction for E. Assume that E admits a cyclic p-isogeny with kernel C = F_p(phi) for a character phi: G_Q -> F_p^x, and that r_an(E) is 0 or 1. Then ord_p( L*(E/Q,1) / (Omega_E Reg_{E/Q}) ) = ord_p( Tam(E/Q) #Sha(E/Q)[p^inf] / (#E(Q)_tors)^2 ), where L*(E/Q,1) is the leading Taylor coefficient of L(E/Q,s) at s = 1, Tam(E/Q) = prod_l c_l(E) and Omega_E, Reg_{E/Q} are the real period and the regulator in the notation of the source. (Source status: preprint, v2 of 30 Oct 2024, no journal reference. Review point: the text read does not restate the definition of Omega_E; the citation review must confirm it is the Neron period of E, as in cgs2025 and cgls2022 on which the proof rests, or differs from it by a factor in {1, 2}.)
+
+Source: kelleryin2024: Theorem 4.2.1

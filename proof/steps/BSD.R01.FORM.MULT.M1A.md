@@ -1,0 +1,5 @@
+# Rank 1, p > 3 multiplicative, nonsplit ramified q != p, E(Q_p)[p] = 0 (castella2024erratum, Theorem A')
+
+Let E/Q be an elliptic curve of conductor N with multiplicative reduction at p > 3. Assume that E[p] is irreducible as a G_Q-module, E has nonsplit multiplicative reduction at some prime q != p where E[p] is ramified, and E(Q_p)[p] = 0. If ord_{s=1} L(E,s) = 1, then ord_p( L'(E,1) / (Reg(E/Q) Omega_E) ) = ord_p( #Sha(E/Q) prod_{l | N} c_l(E/Q) ), where Reg(E/Q) is the discriminant of the Neron-Tate height pairing on E(Q) (x) R, Omega_E is the Neron period of E, Sha(E/Q) is the Tate-Shafarevich group of E, and c_l(E/Q) is the Tamagawa number of E at the prime l. No semistability hypothesis. Source: castella2024erratum, Theorem A' (Section 1 of the erratum PDF; it replaces Theorem A of castella2018 when p || N and is used as Theorem 3.1 of castella2024). Review points: refereed status of the erratum unknown; the erratum's remark that E(Q_p)[p] = 0 is equivalent to condition (b) of skinnerzhang2014 at split p is not used.
+
+Source: castella2024erratum: Theorem A'

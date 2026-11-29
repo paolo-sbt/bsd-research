@@ -3,8 +3,8 @@
 every curve with Cremona's allbsd file (independent eclib computation), per-block summary.
 
 Usage: python3 scripts/cond_block.py NMIN NMAX OUTDIR      (repository root)
-Writes OUTDIR/nNNNNNN_NNNNNN.csv.gz (all rows) and .json (counts, anomalies); both only at the end,
-so an interrupted block is recomputed. The block must lie inside one 10000-wide allbsd file.
+Writes OUTDIR/nNNNNNN_NNNNNN.csv.gz (all rows) and .json (counts, anomalies); both only at the end
+(each written as .part and moved into place), so an interrupted block is recomputed; stale .part files are overwritten. The block must lie inside one 10000-wide allbsd file.
 """
 import csv, gzip, io, json, os, re, subprocess, sys, collections
 nmin, nmax, out = int(sys.argv[1]), int(sys.argv[2]), sys.argv[3]
@@ -64,8 +64,9 @@ summ = {"nmin": nmin, "nmax": nmax, "curves": len(rows), "curves_allbsd": len(th
         "disagreements": bad, "max_rel_diff": maxrel, "undetermined": undetermined,
         "sha_not_square": nonsquare,
         "child_stderr": child_err[-4000:]}
-with open(raw, "rb") as fi, gzip.open(base + ".csv.gz", "wb") as fo:
+with open(raw, "rb") as fi, gzip.open(base + ".csv.gz.part", "wb") as fo:
     fo.write(fi.read())
+os.replace(base + ".csv.gz.part", base + ".csv.gz")
 os.remove(raw)
 json.dump(summ, open(base + ".json.part", "w"))
 os.replace(base + ".json.part", base + ".json")
