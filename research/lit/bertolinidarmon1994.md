@@ -1,0 +1,24 @@
+# bertolinidarmon1994 -- M. Bertolini, H. Darmon: Derived heights and generalized Mazur-Tate regulators
+
+## Bibliographic data and access
+- M. Bertolini, H. Darmon. Derived heights and generalized Mazur-Tate regulators. Duke Math. J. 76 (1994), no. 1, 75-111 (data from the Project Euclid listing). Companion: Derived p-adic heights, Amer. J. Math. 117 (1995), 1-38 (per the author's publication page; text of that paper not read).
+- Read: the author's posted copy (typeset 9 Sept 2007; sections numbered as below; the journal page numbers are not shown in the copy and were not matched). Text extracted from the PDF by decompressing its text streams; some symbols (rho for the order of vanishing, tilde, star) were reconstructed from context.
+
+## Introduction (as read)
+For E over a number field K and L/K abelian with group G, the Mazur-Tate pairing <,>_MT : E_L(K) x E(K) -> G = I/I^2 (E_L(K): points of E(K) that are local norms from E(L)). With integral bases P_1..P_r of E_L(K) and Q_1..Q_r of E(K), det(<P_i,Q_j>_MT) lies in I^r/I^{r+1}; this is Lambda_MT, the Mazur-Tate regulator. The paper defines, under conditions, a lift Lambda~ in I^r, depending on choices, whose order of vanishing rho and image Lambda in I^rho/I^{rho+1} are independent of the choices: the generalized Mazur-Tate regulator. It equals Lambda_MT when the latter is nonzero.
+
+## Assumptions (Section 2.3)
+Assumption 2.11: (1) p does not divide 2 #E/E^0; (2) E/K has good reduction at all places above p; (3) the image of Gal(Kbar/K) in Aut(E_p) contains a Cartan subgroup. Assumption 2.15 ("crucial"): the local norm maps norm_v : E(L_v) -> E(K_v) are surjective for all v. Proposition 2.16 (Mazur, [Ma] section 4): if v ramified in L/K has residue characteristic p' and E ordinary at v, then 2.15 holds iff p does not divide Pi(E,L/K) = prod_{v ramified} #E(K(v)) (K(v) the residue field). Quote: "When the local norm maps fail to be surjective, the Mazur-Tate height may fail to be defined on the full Mordell-Weil group E(K), and the theory of derived heights and generalized regulators becomes considerably more complicated."
+=> For K = Q, L inside Q(mu_l)^+ with q | l - 1 and q | #E(F_l) (the primes of research/s16/TRACK_B_D.md), Assumption 2.15 FAILS (Proposition 2.16 with v = l and K(v) = F_l). The theory of this paper is therefore stated for the complementary range q not dividing #E(F_l).
+
+## Section 4 (Mazur-Tate conjectures)
+- Definition 4.1 (Galois L-function), Conjecture 4.2 (rationality and integrality), Conjecture 4.3 (Vanishing conjecture): nu in I^r, r = rank E(K). Conjecture 4.4 (Refined vanishing): nu in I^rho, rho = order of vanishing of the generalized regulator. Only the vanishing order is conjectured in general; "We will content ourselves with such a precise statement only in certain special cases".
+- Section 4.2 (K = Q, f squarefree prime to N): Theorem 4.5 (Birch, Manin): there is nu_f in Z[G_f] such that chi(nu_f) is g_chi tau(chi) L_f(E/Q, chi twisted by a symbol damaged in the text, 1) divided by (or times) a period term written "2 m_1" in the damaged text layer (compare with the printed paper); g_chi = f/cond(chi), tau(chi) = sum_{a=1}^f chi(a) exp(2 pi i a/f) ("slightly modified" Gauss sum), L_f the L-function with Euler factors at primes dividing f removed; "The reader must be warned that the element defined on page 716 of [MT2] is not quite the same as our element nu_f".
+- Conjecture 4.6 (G a p-group, L/Q satisfying Section 2.3 relative to p, regulator Lambda in R = Z/p^m[G] well defined modulo R*_1, J_f := prod_{v} m_v prod_{v | f} #E(F_v)): nu = J_f Lambda (mod R*_1). Remark: p does not divide m_v and, by Prop. 2.16, p does not divide #E(F_v) for v | f, so J_f is a p-adic unit; "when [surjectivity of local norms] is not satisfied, one expects to have some extra vanishing caused by the presence of 'bad' Euler factors"; the authors isolate degeneracies of the Mazur-Tate height and avoid the cases where #E(F_v) contributes extra vanishing. Remark 2: Conjecture 4.6 implies the conjecture of [MT2].
+- Conjecture 4.7 (G = Z/p, Sel = Sel_p(E/Q), derived heights <,>_k on Sel^(k), rho_p = sum_k dim Sel^(k)): nu vanishes to order exactly rho_p; if rho_p >= p then nu = 0, if rho_p < p then nu in I^rho_p - I^{rho_p+1}. Theorem 4.8: if Sha_p(E/Q) = 0 then Conjecture 4.7 follows from the BSD conjecture over L and Q.
+
+## What this text does not contain
+No rank-2 identity with two auxiliary primes, no formula for the tame height in terms of Tate pairings of reductions, no treatment of the case q | #E(F_l). Section 3.5 (derived heights for cyclic groups) and Sections 4.3.x (quadratic fields) were not transcribed (they concern a single cyclic extension of degree p, or Heegner points).
+
+## Not accessed
+Journal pagination; Derived p-adic heights (AJM 1995).

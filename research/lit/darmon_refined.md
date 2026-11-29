@@ -19,3 +19,13 @@
 
 ## Not accessed
 The original Inventiones paper (its exact numbering of conjectures, hypotheses, numerical section, the complete statement with J_S and the regularised determinant), [D1], [D2], [D3]; the 2025-2026 preprints listed in a web search (a recent arXiv paper reported to prove the order of vanishing part: the identifier returned was not verified and its text was not read).
+
+## Addendum (primary text now read): H. Darmon, Invent. Math. 110 (1992), author's posted copy
+- Source: the author's posted PDF of "A refined conjecture of Mazur-Tate type for Heegner points" (typeset 9 Sept 2007; sections 1-5; the Inventiones page numbers are not shown in the copy). Text extracted from the PDF text streams; symbols partly damaged. This supersedes the "primary text not accessed" remark above for Section 2 only; Sections 3-5 (proofs) were not read.
+- Setting: S = l_1 ... l_t squarefree prime to ND; regularised Heegner points beta_S = sum_{T | S} mu(T) alpha(T); theta'_0(E,S) := A(E,S) tensor_{Z[Gamma_S]} A^omega(E,S) in E(K_S)^{tensor 2} tensor Z[Gamma_S].
+- Conjecture 2.1 (order of vanishing): theta'_0(E,S) lies in E(K_S)^{tensor 2} tensor I^{r-1}, r = rank E(K).
+- Theorem 2.2 (Gross-Zagier) for S = 1.
+- Pairing and regulator (Section 2.1): E_S(K) = ker( E(K) -> sum_{v | S} E(k_v) + sum_v E/E^0(K_v) ), J_S = order of the cokernel of this map; [MT1],[MT2] height pairing <,>_S : E(K) x E_S(K) -> I/I^2; partial regulators R_ij = determinant of the ij-th minor of (<P_i,Q_j>_S); R_S = sum (-1)^{i+j} P_i tensor Q_j tensor R_ij; for non-free E(K) normalised as in [MT1] p. 735.
+- Conjecture 2.3 (assume tau^{-1} in Z, tau = #E(K)_tor): (1) theta'_0 in E(K_S)^{tensor 2} tensor I^{r-1}; (2) its leading coefficient lies in the image of t : E(K)^{tensor 2} tensor I^{r-1}/I^r -> E(K_S)^{tensor 2} tensor I^{r-1}/I^r; (3) leading coefficient = t( c(phi)^2 u^2 #Sha(E/K) J_S R_S ). Remark 1 there: for r = 1, S = 1, J_1 R_1 = m^2 tau^{-2} P tensor P.
+- Theorem 2.4 (main result): if S is a product of primes inert in K, theta'_0(E,S) lies in E(K_S)^{tensor 2} tensor I^{2 rho}, rho = max(r^+,r^-) - 1 (r^+ != r^-), hence part 1 of Conjecture 2.3 up to the gap 2 rho >= r - 1. Remark 3 of Section 2.1 notes that no proof of the original Mazur-Tate conjecture was known and that Kato's Euler system "seems to shed light".
+- Relevance: this is the Heegner-point (imaginary quadratic, odd-order) analogue; it contains no statement on modular symbols over Q in rank 2 and no formula for <,>_S in terms of Tate pairings of reductions. The factor J_S (order of the cokernel of E(K) in the product of the E(k_v), v | S) is the term that becomes divisible by q when q | #E(F_l); the text does not discuss that case.

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Track B (f): summary of the rank-1 table (F1) and recognition of the constant (F3).
-usage: python3 analyze1.py t1.txt [ncalib]   (run inside research/experiments/TRACK_B/f)"""
+usage: python3 analyze1.py NCALIB file1 [file2 ...]   (run inside research/experiments/TRACK_B/f)"""
 import sys, math
 from fractions import Fraction
 from collections import defaultdict
-fn = sys.argv[1]; ncal = int(sys.argv[2]) if len(sys.argv) > 2 else 100
+ncal = int(sys.argv[1]); fns = sys.argv[2:]; fn = fns[0]
 inp = {}
 for line in open('in_rank1.txt'):
     v = eval(line)
@@ -15,15 +15,18 @@ def disc(a):
     b8 = a1*a1*a6+4*a2*a6-a1*a3*a4+a2*a3*a3-a4*a4
     return -b2*b2*b8-8*b4**3-27*b6*b6+9*b2*b4*b6
 S = {}; order = []; items = defaultdict(list); warn = []
-for line in open(fn):
+for line in (l for f in fns for l in open(f)):
     t = line.split()
     if not t: continue
     if t[0] == 'S':
         k = (int(t[1]), t[2]); q = int(t[3])
+        if inp[k][4] % q == 0: t[4] = 'hyp_tors'
         S[(k, q)] = dict(st=t[4], nit=int(t[5]), nnz=int(t[6]), nz=int(t[7]), nbad=int(t[8]), c=int(t[9]))
         if k not in order: order.append(k)
     elif t[0] == 'I':
         items[((int(t[1]), t[2]), int(t[3]))].append(t[4:])
+    elif t[0] == 'C' and 'NOBASIS' not in line:
+        for q in (5, 7, 11, 13, 17, 19, 23): items.pop(((int(t[1]), t[2]), q), None)   # a class computed twice: keep the last run
     elif t[0] in 'WX' or 'NOBASIS' in line:
         warn.append(line.strip())
 # F1 counts
@@ -39,6 +42,8 @@ for (k, q), s in S.items():
 print("status pairs nonzero_items zero_ok bad_items bad_pairs")
 for s, a in sorted(st.items()): print(s, *a)
 print("F1 evidence: -log10(chance) over ok pairs = %.1f ; F0 items (q^2 | l-1) in ok pairs: %d" % (logp, f0[0]))
+n_cls = len(order); usable = sum(1 for s in S.values() if s['st'] == 'ok' and s['nnz'] >= 2)
+print("classes: %d ; ok pairs with >= 2 nonzero items: %d ; ok pairs with no admissible prime: %d" % (n_cls, usable, sum(1 for s in S.values() if s['st'] == 'ok' and s['nit'] == 0)))
 print("warnings:", len(warn)); [print("  ", w) for w in warn[:20]]
 # F3: reconstruct C from residues
 def crt(res):
@@ -76,3 +81,20 @@ print("F3 evidence after calibration: -log10(chance) = %.1f" % logp3)
 with open(fn.replace('.txt', '_constants.tsv'), 'w') as f:
     f.write("N\tclass\tdisc_sign\ttors\ttam\tsha\tresidues(q:c1)\trecognised_C1\tcandidate\tmatch\n")
     for r in rows: f.write("%d\t%s\t%d\t%d\t%d\t%d\t%s\t%s\t%s\t%d\n" % (r[1][0], r[1][1], r[2], r[3], r[4], r[5], ",".join("%d:%d" % x for x in r[6]), r[7], r[8], r[9]))
+# controls: behaviour of the pairs violating one hypothesis
+ctl = defaultdict(lambda: defaultdict(int))
+for (k, q), s in S.items():
+    if s['st'] == 'ok': continue
+    v = inp[k]; tors, tam, sha = v[4], v[5], round(v[7]); sg = 1 if disc(v[2]) > 0 else -1
+    a = ctl[s['st']]; a['pairs'] += 1
+    its = items[(k, q)]
+    alld0 = all(it[2] == '0' for it in its); a['all_delta_zero'] += alld0
+    a['constant_ratio(>=2 nonzero)'] += (s['nbad'] == 0 and s['nnz'] >= 2)
+    a['nonconstant_or_zero_mismatch'] += (s['nbad'] > 0)
+    if tors % q:
+        cand = Fraction(sha*tam, tors*tors)*(1 if sg > 0 else Fraction(1, 2))
+        cq = (cand.numerator*pow(cand.denominator, -1, q)) % q
+        if s['c'] >= 0 and s['nbad'] == 0: a['c1_equals_candidate'] += (s['c'] == cq); a['c1_differs'] += (s['c'] != cq)
+        if cq == 0: a['candidate_is_0_mod_q'] += 1; a['candidate_0_and_all_delta_zero'] += alld0
+print("controls (pairs violating one hypothesis):")
+for s, a in sorted(ctl.items()): print("  ", s, dict(a))

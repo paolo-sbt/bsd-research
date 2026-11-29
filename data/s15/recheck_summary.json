@@ -1,0 +1,21 @@
+{
+ "N_mod4": {
+  "0": 1693,
+  "1": 372,
+  "2": 1373,
+  "3": 446
+ },
+ "classes": 3884,
+ "codes": {},
+ "cubic": {
+  "1": 3884
+ },
+ "disagree": 0,
+ "frob_gap_classes": 0,
+ "missing": 0,
+ "p2rule": {
+  "P2r0": 3740,
+  "P2r0e": 144
+ },
+ "rows_checked": 15879
+}

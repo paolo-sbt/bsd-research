@@ -1,0 +1,15 @@
+status pairs(E,q) usable(>=3 nonzero) primes prime_pairs nonzero zero_ok bad_items bad(E,q) D0_fail D1_fail D2_quads D2_fail cov_fail rhsB_mismatch F0_primes
+hyp_N 63 59 372 714 579 135 0 0 0 0 103 0 0 0 61
+hyp_N_partial 2 2 12 19 16 3 0 0 0 0 1 0 0 0 2
+hyp_surj 1 0 6 15 0 15 0 0 0 0 0 0 0 0 0
+hyp_tam 14 0 84 160 0 38 122 13 0 122 24 0 0 0 18
+ok 461 414 2654 4843 3996 847 0 0 0 0 973 0 0 0 408
+ok_partial 5 3 28 22 18 4 0 0 0 0 0 0 0 0 3
+F2 evidence: -log10(chance) over ok pairs (E,q) = 2443.7
+warnings: 0
+F3 (r=2) table: (sign disc, recognised C_2/(Sha*Tam/tors^2), candidate -Sha*Tam/tors^2*(1 or 1/2) matches all residues) -> curves
+   (-1, '-1/2', True) 15
+   (-1, 'n/a(<3 q)', True) 126
+   (1, '-1', True) 11
+   (1, 'n/a(<3 q)', True) 91
+calibration (first 30 classes): residues 98 ; after freezing (classes 31+): classes 206, residues 339, failing classes 0, -log10(chance) = 261.6

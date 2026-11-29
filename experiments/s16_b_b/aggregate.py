@@ -4,7 +4,7 @@ data/s16_b_b/items.csv (best line per (label, p, tier)) and data/s16_b_b/summary
 and print the tables used in research/s16/TRACK_B_B.md. Run from experiments/s16_b_b."""
 import glob, json, os, collections, math
 D = "../../data/s16_b_b"
-TIER = {"t1": 1, "t3": 3, "t2l": 2, "t2h0": 2, "t2h1": 2, "val_direct_t2": 2, "val_direct_t3": 3, "val_direct_t1": 1}
+TIER = {"t1": 1, "t1b": 1, "t3": 3, "t2l": 2, "t2m": 2, "t2s": 2, "t2s2": 2, "t2h0": 2, "t2h1": 2, "val_direct_t2": 2, "val_direct_t3": 3, "val_direct_t1": 1}
 NEED = {1: 30.0, 3: 20.0, 2: 10.0}
 COLS = ["label", "N", "p", "type", "n", "r_p", "val_R", "prec_B", "rho", "sha_an", "agree_k", "agree_digits",
         "status", "B", "R", "ms", "check2"]
@@ -23,12 +23,27 @@ for f in sorted(glob.glob(D + "/*.txt")):
         if o is None or (r["status"] == "OK" and (o["status"] != "OK" or r["agree_digits"] > o["agree_digits"])) \
            or (o["status"] != "OK" and o["status"] != "FAIL" and r["status"] == "FAIL"):
             best[k] = r
+# items where ellpadicbsd does not return Sha_an but the explicit form (recheck.gp, full precision) gives c = 1
+import re
+RX = {}
+if os.path.exists(D + "/norm_recheck.txt"):
+    for l in open(D + "/norm_recheck.txt"):
+        t = l.strip().split(";")
+        if t[0] != "R2": continue
+        m = re.match(r"explicit=\w+:([^:]+):k=(\d+)(?::detH/R=(.*))?$", t[-1])
+        if m: RX[(t[1], int(t[2]), int(t[5].split("=")[1]))] = (m.group(1), int(m.group(2)), m.group(3) or "1")
+for k, r in best.items():
+    r["bsd_const"] = "1"
+    if r["status"] == "FAIL" and k in RX and RX[k][0] in ("1", "1,1") and RX[k][2] == "1" and (r["rho"] in ("2", "4", "1/2") or r["type"] == "ss"):
+        r["status"] = "OK"; r["bsd_const"] = r["rho"] if r["type"] != "ss" else "not a scalar"; r["agree_k"] = RX[k][1]
+        r["agree_digits"] = round(RX[k][1] * math.log10(int(r["p"])), 1)
+        r["check2"] = r["type"] + ":" + RX[k][0] + ":k=%d" % RX[k][1] + (":detH/R=1" if r["type"] != "ss" else "")
 rows = sorted(best.values(), key=lambda r: (r["tier"], int(r["N"]), r["label"], int(r["p"])))
 with open(D + "/items.csv", "w") as g:
-    g.write(",".join(["tier"] + COLS[:13] + ["ms", "check2", "src"]) + "\n")
+    g.write(",".join(["tier"] + COLS[:13] + ["ms", "check2", "src", "ellpadicbsd_const"]) + "\n")
     for r in rows:
-        g.write(",".join(str(x) for x in [r["tier"]] + [r[c] if c != "agree_digits" else "%.1f" % r[c] for c in COLS[:13]]
-                         + [r["ms"], r["check2"].replace(",", " "), r["src"]]) + "\n")
+        g.write(",".join(str(x).replace(",", "|") for x in [r["tier"]] + [r[c] if c != "agree_digits" else "%.1f" % r[c] for c in COLS[:13]]
+                         + [r["ms"], r["check2"].replace(",", " "), r["src"], r["bsd_const"]]) + "\n")
 S = {"tiers": {}}
 for tier in (1, 3, 2):
     rr = [r for r in rows if r["tier"] == tier]
@@ -54,6 +69,7 @@ for tier in (1, 3, 2):
                         "val_R": dict(collections.Counter(r["val_R"] for r in ok)),
                         "r_p": dict(collections.Counter(r["type"] + ":" + r["r_p"] for r in comp)),
                         "check2": dict(c2),
+                        "ok_only_in_explicit_form": sorted(r["label"] + "@" + r["p"] + ":ellpadicbsd/R_p=" + r["bsd_const"] for r in ok if r["bsd_const"] != "1"),
                         "cpu_s": round(sum(int(r["ms"]) for r in rr) / 1000.)}
     print("tier", tier, json.dumps(S["tiers"][tier]))
     for r in comp:

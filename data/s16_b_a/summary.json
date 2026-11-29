@@ -1,0 +1,130 @@
+{
+ "files": 15,
+ "curves": {
+  "ok": 243
+ },
+ "curves_completed": 243,
+ "counts": {
+  "items": 14200,
+  "A1_tested": 14200,
+  "G0_tested": 11752,
+  "A2_tested": 10418,
+  "A2_rhs_nonzero": 9129,
+  "A2_rhs_unit": 8993,
+  "A2_rhs_nonzero_sg+1": 3857,
+  "A2n_pass_rhs_nonzero": 9129,
+  "log10_chance_x1000": 8863220,
+  "A2_as_stated_fail_rhs_nonzero(k=1)": 7625,
+  "height_undefined(q|c*o)": 2448,
+  "A2_rhs_nonzero_sg-1": 5272,
+  "A2_outside_hyp": 1334,
+  "control_N_tested": 1317,
+  "control_N_rhs_nonzero": 1155,
+  "control_L_tested": 17,
+  "control_L_rhs_nonzero": 14
+ },
+ "kappa_hits_as_stated(no n_l)": {
+  "sg+1:1": 595,
+  "sg+1:-4": 601,
+  "sg+1:-1/4": 550,
+  "sg+1:1/2": 524,
+  "sg+1:-2": 524,
+  "sg+1:4": 574,
+  "sg+1:2": 619,
+  "sg+1:-1/2": 670,
+  "sg+1:-1": 581,
+  "sg+1:1/4": 541,
+  "sg-1:-2": 737,
+  "sg-1:1/2": 772,
+  "sg-1:-1/4": 950,
+  "sg-1:1": 909,
+  "sg-1:1/4": 763,
+  "sg-1:2": 818,
+  "sg-1:-4": 862,
+  "sg-1:-1/2": 761,
+  "sg-1:-1": 744,
+  "sg-1:4": 798
+ },
+ "kappa_hits_with_n_l": {
+  "sg+1:1": 3857,
+  "sg+1:-4": 1113,
+  "sg+1:-1/4": 1113,
+  "sg-1:-2": 1584,
+  "sg-1:1/2": 5272,
+  "sg-1:4": 1236
+ },
+ "calibration_first_50_by_sign_of_disc": {
+  "1": {
+   "1": 50,
+   "-1": 0,
+   "2": 0,
+   "-2": 0,
+   "1/2": 0,
+   "-1/2": 0,
+   "4": 0,
+   "-4": 14,
+   "1/4": 0,
+   "-1/4": 14
+  },
+  "-1": {
+   "1": 0,
+   "-1": 0,
+   "2": 0,
+   "-2": 16,
+   "1/2": 50,
+   "-1/2": 0,
+   "4": 8,
+   "-4": 0,
+   "1/4": 0,
+   "-1/4": 0
+  }
+ },
+ "by_modulus": {
+  "q11^1": {
+   "tested": 1818,
+   "rhs_nonzero": 1650,
+   "pass_rhs_nonzero": 1650,
+   "as_stated_kappa1_fail": 1501
+  },
+  "q13^1": {
+   "tested": 1878,
+   "rhs_nonzero": 1745,
+   "pass_rhs_nonzero": 1745,
+   "as_stated_kappa1_fail": 1602
+  },
+  "q5^1": {
+   "tested": 3246,
+   "rhs_nonzero": 2630,
+   "pass_rhs_nonzero": 2630,
+   "as_stated_kappa1_fail": 1870
+  },
+  "q5^2": {
+   "tested": 453,
+   "rhs_nonzero": 431,
+   "pass_rhs_nonzero": 431,
+   "as_stated_kappa1_fail": 394
+  },
+  "q5^3": {
+   "tested": 156,
+   "rhs_nonzero": 156,
+   "pass_rhs_nonzero": 156,
+   "as_stated_kappa1_fail": 147
+  },
+  "q7^1": {
+   "tested": 2499,
+   "rhs_nonzero": 2154,
+   "pass_rhs_nonzero": 2154,
+   "as_stated_kappa1_fail": 1773
+  },
+  "q7^2": {
+   "tested": 368,
+   "rhs_nonzero": 363,
+   "pass_rhs_nonzero": 363,
+   "as_stated_kappa1_fail": 338
+  }
+ },
+ "curves_with_nonzero_item": 243,
+ "evidence_log10_chance": -8863.22,
+ "n_fail": {},
+ "failures": {}
+}

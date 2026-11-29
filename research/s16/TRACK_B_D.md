@@ -136,3 +136,111 @@ shape of the tame height is not taken from a dossier file.
   the pilot of `research/TRACK_B.md`; q = 7 with the primes 113, 673, 1429, 2423 and raised
   cost bounds: one quadruple, satisfied), 433a1 (q = 5 and 7), and the classes up to 1324a
   (`data/s16_b_d/validate_*.txt`).
+
+## 6. Results
+
+Sample actually run (request R40): the rank-2 classes with 389 <= N < 5020 (590 classes; every
+basis accepted, largest relative regulator error 10^-15; no `den` item; one class, 4662b,
+overflowed the 1 GB stack in the queued run and was rerun alone with 4 GB,
+`data/s16_b_d/out_4662b_redo.txt`). The
+ranges with larger conductor were queued and did not complete before the deadline; see
+Section 8. "Main" = items (E,q) satisfying H(E,q); an item is a pair (E,q) with k >= 4
+admissible primes inside the cost bounds.
+
+| q | items (E,q), k >= 4 | items with a full quadruple | pairs | pairs det != 0 | D0 checks / fail | D1 checks / fail | D2 quadruples / fail | D2 model fail | D2 log10 chance | D2* checks / fail | D2* log10 chance |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 5 | 392 | 218 | 4221 | 3414 | 1999 / 0 | 4221 / 0 | 826 / 0 | 0 | -895.9 | 3365 / 0 | -2352.0 |
+| 7 | 177 | 82 | 1260 | 1078 | 756 / 0 | 1260 / 0 | 167 / 0 | 0 | -270.8 | 1062 / 0 | -897.5 |
+| 11 | 23 | 15 | 142 | 134 | 93 / 0 | 142 / 0 | 19 / 0 | 0 | -41.0 | 134 / 0 | -139.6 |
+| 13 | 3 | 3 | 18 | 18 | 12 / 0 | 18 / 0 | 3 / 0 | 0 | -6.5 | 18 / 0 | -20.1 |
+| all (main) | 595 | 318 | 5641 | 4644 | 2860 / 0 | 5641 / 0 | 1015 / 0 | 0 | -1214.1 | 4579 / 0 | -3409.1 |
+| control: q divides Tam | 26 | 14 | 259 | 208 | 128 / 0 | 259 / 208 | 50 / 50 | 0 | 0.0 | 208 / 0 | -149.0 |
+| control: surjectivity not established | 2 | 0 | 20 | 0 | 10 / 0 | 20 / 0 | 0 / 0 | 0 | 0.0 | 0 / 0 | -0.0 |
+
+Not tested: dropped for k < 4: q = 5: 65, q = 7: 321, q = 11: 516, q = 13: 548 pairs (E,q); skipped because q | N: 108, 89, 51, 39.
+The D2* columns exclude the calibration classes (N < 600). Chance values are log10 of the product of chance probabilities.
+
+- Identities checked (main sample): D0 2860 sums, all zero; D1 5641 pairs, no exception
+  (delta = 0 exactly on the 997 pairs with det = 0); D2 1015 quadruples (two equalities
+  each), no violation; D2 as a model on the graph of nonzero pairs: solvable in 595 of
+  595 items; D2* 4579 pairs with det != 0 outside the calibration range, no failure.
+- Number of independent checks. D2: the sum over the items of -log10(chance probability)
+  is -1214 (independent constraints on the Delta's beyond the free parameters, each of
+  probability 1/(q-1) or 1/2). D2*: 4579 independent checks of probability 1/q each,
+  product 10^-3409. D1: the 997 vanishing pairs are 997 checks of probability 1/q.
+- Negative control (same deltas, phi-vectors shifted cyclically by one prime inside each
+  item; this changes every Delta by a square, so it probes only part of the identity):
+  D1 then fails in 1538 of 5641 pairs, 881 of 1015 quadruples are violated and the model is unsolvable in 285 of 595 items. The test therefore discriminates.
+- Agreement of the two implementations (gp flags against the independent Python
+  recomputation): no mismatch.
+- Failures in the main sample: none. Consequently the kill rule of `research/TRACK_B.md` was
+  not triggered and no recheck of a failing item was needed.
+
+Controls (hypothesis violated; reported separately, not part of any verdict):
+- q | Tam (26 items, 208 pairs with det != 0): delta = 0 for every pair, so D1 fails as
+  stated (delta = 0 although det != 0) in all 208 pairs, and the quadruple identities are
+  void (Delta = 0). This is exactly what D2* predicts, since its constant is divisible by
+  Tam: D2* holds in 208 of 208 pairs. The hypothesis "q does not divide Tam" is therefore
+  necessary for D1 and D2 and unnecessary for D2* in this sample.
+- surjectivity not established (2 items, all with q = 5): every determinant is 0 and every
+  delta is 0 (D1 holds trivially, D2 void).
+- q | Sha_an, q | tors: no such pair (E,q) occurred in the range (Sha_an = 1 for these
+  classes). The 30 controls "one hypothesis at a time" requested by the plan are therefore
+  only partly realised: 26 + 2 items, two of the four hypotheses.
+- Pairs (E,q) with q | N were skipped (287 pairs), not run as controls.
+
+Relation with target (f) of `research/TRACK_B.md` (added during this step): with G_l any
+point such that T_l = (n_l/q) G_l, the quantity u_l of (f) equals t(T_l)/(n_l/q) (bilinearity
+of the Tate pairing; G_l = (n_l/q)^-1 T_l modulo q E(F_l)). So D2* is "lambda(l) = u_l" (F2)
+together with the constant c = -(comp/2) Sha_an Tam/tors^2 (a candidate of the form asked in
+F3), and the tables of this step confirm lambda(l) = u_l on all 4579 pairs (plus the
+calibration classes) at no extra symbol cost. The alternative lambda(l) = t(T_l) without the
+factor n_l/q is not constant (constant in 6 of 591 of the items only).
+
+## 7. Acceptance criterion and verdict
+
+Criterion (`research/TRACK_B.md`, target (d)): D0 and D1 without exception, D2 without a
+violated quadruple, over at least 500 pairs (E,q) with >= 4 usable primes each; product of
+the chance probabilities over independent constraints below 10^-30.
+- D0, D1: no exception (main sample). D2: no violated quadruple.
+- Count: 595 pairs (E,q) with k >= 4 admissible primes inside the cost bounds; of these
+  318 contain at least one quadruple with six nonzero determinants (the others still
+  constrain D2 through the model on their graph, and all of them test D1 and D2*).
+  The threshold of 500 pairs is met with the first count (the count used in the test design of the plan: "drop q for that curve if fewer than 4 exist"); with the stricter second count it is not met (318 < 500). Both numbers are given so that the reader can apply either reading.
+- Evidence: 10^-1214 for D2 alone, far below 10^-30.
+Verdict: D0 CONSISTENT, D1 CONSISTENT, D2 CONSISTENT (criterion met in the first reading of the count, see above), D2* CONSISTENT (stated here, tested on
+the same data; not part of the criterion fixed in advance).
+
+## 8. Limitations
+
+- Coverage: conductors 389 <= N < 5020 only (590 of the 1969 rank-2 classes below 10^4); nothing
+  above 10^4. The queue gave this request one worker for part of the afternoon.
+- q = 5 and 7 carry almost all the evidence; q = 11 and 13 contribute few items because four
+  admissible primes with products below 10^6 are rare.
+- Only the first admissible primes (l < 3000, products <= 10^6) are used; no claim for large l.
+- Surjectivity for q = 5, 7, 11 rests on a criterion not recorded in the dossier for these
+  q (Section 1); the optimal curve is identified by the table's convention; Sha_an is the
+  analytic order from the table, not a proved order.
+- The symbol values come from one implementation (`msfromell`/`mseval`); the independent
+  recomputation covers everything downstream of the residues, not the symbols themselves.
+  Target (f) recomputes delta on a subsample with its own code.
+- The primes with q^2 | l-1 and the points reducing to the origin modulo l are included
+  without separate statistics.
+- No proof, and no claim of novelty beyond Section 4: D2 and D2* look like an explicit case
+  of the Mazur-Tate leading-term conjecture; the primary texts were not accessed.
+- Literature gaps to request: the three-item surjectivity criterion for q = 5, 7, 11 (Serre,
+  primary text); the formula for the tame height pairing at a prime l with q | n_l; the items
+  of the literature request of target (d).
+
+## 9. Files
+
+- `experiments/s16_b_d/d2_test.gp`, `run_range.sh`, `analyse.py`, `d3_explore.py`.
+- `data/s16_b_d/input_rank2_N1e4.txt` (the 1969 classes: N, class, a-invariants, torsion, Tam,
+  regulator, Sha_an); `out_*.txt` (raw lines: one `C` line per class with the basis, one `R`
+  line per (class, q) with primes, phi values with t(T_l), D0 residues, the list
+  [i, j, delta, det], counts); `validate_*.txt` (direct validation runs, not counted);
+  `items.csv`, `summary.json` (written by `analyse.py`), `d3_explore.json`.
+- The seven ranges 5020 <= N < 10^4 of request R40 remain queued at low priority; if they run,
+  their `out_*.txt` files appear in the same directory and `python3 experiments/s16_b_d/analyse.py`
+  (from the repository directory) regenerates the summary. The numbers of this report do not
+  include them.

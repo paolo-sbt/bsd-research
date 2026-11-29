@@ -1,0 +1,15 @@
+  ***   Warning: new stack size = 512000000 (488.281 Mbytes).
+HYP 5077a1 5 N=5077 tors=1 tam=1 sha=1 qfree=1 surj=1 regrelerr=7.235609857004719499 E-17 basis=[[1, -1], [2, -1], [0, -3]]
+PRIME 5077a1 5 l=71 n=80 g=7 phi=[1, 2, 1] u=3
+E0S 5077a1 5 l=71 sum=45 modq=0
+PRIME 5077a1 5 l=401 n=420 g=3 phi=[2, 4, 4] u=4
+E0S 5077a1 5 l=401 sum=-10 modq=0
+PRIME 5077a1 5 l=631 n=585 g=3 phi=[2, 2, 2] u=3
+E0S 5077a1 5 l=631 sum=-60 modq=0
+PRIME 5077a1 5 l=641 n=660 g=3 phi=[0, 2, 1] u=2
+E0S 5077a1 5 l=641 sum=10 modq=0
+PRIME 5077a1 5 l=691 n=690 g=3 phi=[1, 1, 2] u=2
+E0S 5077a1 5 l=691 sum=-25 modq=0
+REFPAIR 5077a1 5 71 401 modq=0
+REFTRI 5077a1 5 71 401 631 modq=1 ms=81418
+SETUP 5077a1 5 L=[71, 401, 631, 641, 691] D=1 classes=5078

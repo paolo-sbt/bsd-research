@@ -559,7 +559,7 @@ def heegner_rule(I, hgrow, p, d, out, v_an, cm, kr, c10=False):
         return out
     cert = I["c10"] if c10 else I["ixc"]            # [(D, I, sat_below, sat_index, q1)] pinned intervals; ub = ord_p J_D = 2 ord_p I
     if hgrow is None and not cert:
-        out.update(code="E-INPUT", note="no certified index (data/s15_inputs) and R30 row missing", level="open")
+        out.update(code="E-INPUT", note="no certified index (data/s15_inputs) and Heegner index row missing", level="open")
         return out
     best, src, bestq = None, "", None
     gzv = set()
@@ -583,7 +583,7 @@ def heegner_rule(I, hgrow, p, d, out, v_an, cm, kr, c10=False):
             if int(D) % p != 0 and int(Iv) > 0:
                 o = 2 * val(int(Iv), p)
                 best = o if best is None else min(best, o)
-        src = "R30 float index"
+        src = "floating-point Heegner index"
     if best is None:
         out.update(code="E-INPUT", note="no discriminant D with p not dividing D and a certified index", level="open")
         return out
@@ -710,7 +710,7 @@ def generic_row(I, hgrow, P):
         if r == 0:
             return "CM0", [], "", "closed"
         if hgrow is None:
-            return "CM1s|CM1i", [], "R30 row missing", "E-INPUT"
+            return "CM1s|CM1i", [], "Heegner index row missing", "E-INPUT"
         return "CM1s|CM1i", cg("CM1i"), "", "conditional"
     if r == 0:
         if I["x"] is None:
@@ -718,7 +718,7 @@ def generic_row(I, hgrow, P):
         g = cg("B2")
         return "B2", g, "", "closed" if not g else "conditional"
     if hgrow is None:
-        return "C1", GAPS["C1"], "R30 row missing (J_D, x_D)", "E-INPUT"
+        return "C1", GAPS["C1"], "Heegner index row missing (J_D, x_D)", "E-INPUT"
     g = cg("C1")
     if not any(t[4] for t in (I.get("ixc") or [])):
         g.append("Q1PIN")

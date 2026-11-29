@@ -24,7 +24,7 @@ delta2(M,xpm,l1,l2,T1,T2)=
 run2(infile,i0,i1,qlist,outfile,tmax=45,thard=100,K=5,CAP=10^6,L=20000)=
 { my(V=readvec(infile),t0=getwalltime(),el,X,N,E,r,G,ms,M,xpm,q,st,A,n,l,nl,gT,El,Gl,Tl,P1,P2,Q1,Q2,
      gg,TT,uu,ph,d0,dl,dt,d,dd,rhs,rhsB,rat,c,np,nnz,nz,nbad,nq,qf,d0f,d1f,b11,b12,b22,bc,done=i0-1,part,D);
-  el()=(getwalltime()-t0)/1000.;
+  el=(()->(getwalltime()-t0)/1000.);
   for(i=i0,min(i1,#V),
     if(el()>tmax, break);
     X=V[i]; N=X[1]; E=ellinit(X[3]);
@@ -77,7 +77,7 @@ run2(infile,i0,i1,qlist,outfile,tmax=45,thard=100,K=5,CAP=10^6,L=20000)=
         write(outfile,"P ",N," ",X[2]," ",q," ",A[k1][1]," ",A[k2][1]," ",d," ",dd," ",rat," ",rhsB)));
       \\ D2 parameter-free identities on quadruples with six computed pairs and nonzero determinants
       nq=0; qf=0;
-      D=(a,b)->Mod(dl[a,b],q)/dt[a,b]^2;
+      D=((a,b)->Mod(dl[a,b],q)/dt[a,b]^2);
       forsubset([n,4],s,
         my(a=s[1],b=s[2],cc=s[3],e=s[4],okq=1);
         foreach([[a,b],[cc,e],[a,cc],[b,e],[a,e],[b,cc]],pr, if(dl[pr[1],pr[2]]<0||dt[pr[1],pr[2]]==0, okq=0));

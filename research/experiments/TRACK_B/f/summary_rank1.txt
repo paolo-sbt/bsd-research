@@ -1,0 +1,30 @@
+status pairs nonzero_items zero_ok bad_items bad_pairs
+hyp_N 2017 20568 3169 0 0
+hyp_surj 152 169 263 0 0
+hyp_tam 502 0 944 4999 499
+hyp_tors 18 121 22 151 18
+ok 8755 91123 11621 0 0
+F1 evidence: -log10(chance) over ok pairs = 73736.8 ; F0 items (q^2 | l-1) in ok pairs: 12659
+classes: 2861 ; ok pairs with >= 2 nonzero items: 8755 ; ok pairs with no admissible prime: 0
+warnings: 0
+F3 table: (sign disc, recognised C/(Sha*Tam/tors^2), frozen candidate matches all residues, set) -> curves
+   (-1, '-1/1428', True, 'test') 1
+   (-1, '1/2', True, 'calib') 55
+   (-1, '1/2', True, 'test') 1340
+   (-1, '19/2040', True, 'test') 1
+   (-1, 'n/a', True, 'calib') 10
+   (-1, 'n/a', True, 'test') 519
+   (1, '-1/714', True, 'test') 5
+   (1, '1', True, 'calib') 31
+   (1, '1', True, 'test') 710
+   (1, '1/456', True, 'test') 1
+   (1, '19/1020', True, 'test') 1
+   (1, 'n/a', True, 'calib') 4
+   (1, 'n/a', True, 'test') 183
+frozen candidate C_1 = Sha*Tam/tors^2 * (1 if disc>0 else 1/2): residues tested after calibration: 8419 ; curves failing: 0
+F3 evidence after calibration: -log10(chance) = 7978.8
+controls (pairs violating one hypothesis):
+   hyp_N {'pairs': 2017, 'all_delta_zero': 24, 'constant_ratio(>=2 nonzero)': 1993, 'nonconstant_or_zero_mismatch': 0, 'c1_equals_candidate': 1993, 'c1_differs': 0}
+   hyp_surj {'pairs': 152, 'all_delta_zero': 136, 'constant_ratio(>=2 nonzero)': 16, 'nonconstant_or_zero_mismatch': 0, 'c1_equals_candidate': 16, 'c1_differs': 0}
+   hyp_tam {'pairs': 502, 'all_delta_zero': 502, 'constant_ratio(>=2 nonzero)': 0, 'nonconstant_or_zero_mismatch': 499, 'candidate_is_0_mod_q': 502, 'candidate_0_and_all_delta_zero': 502}
+   hyp_tors {'pairs': 18, 'all_delta_zero': 2, 'constant_ratio(>=2 nonzero)': 0, 'nonconstant_or_zero_mismatch': 18}

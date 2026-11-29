@@ -1,0 +1,5 @@
+RUN 5077a1 q=5 primes=[71, 401, 631, 641, 691] phi=[[1, 2, 1], [2, 4, 4], [2, 2, 2], [0, 2, 1], [1, 1, 2]] u=[3, 4, 3, 2, 2] nonzero_det=10/10 relations=10 violated=0 indep=5 log10p=-3.01 bad_ratios=[] Delta/uuu=[1] TIME gp=0.6 sum=26.7
+RUN 5077a1 q=7 primes=[113, 211, 463, 673, 743] phi=[[3, 6, 1], [6, 0, 5], [4, 5, 2], [0, 5, 3], [6, 6, 5]] u=[5, 3, 2, 1, 3] nonzero_det=10/10 relations=10 violated=0 indep=5 log10p=-3.89 bad_ratios=[] Delta/uuu=[1] TIME gp=0.8 sum=21.8
+TOTAL {'pairs_eq': 2, 'e0s': 10, 'e0s_bad': 0, 'e0p': 20, 'e0p_bad': 0, 'e1': 20, 'e1_bad': 0, 'e1_zero': 0, 'rel': 20, 'rel_bad': 0, 'xc': 2, 'xc_bad': 0, 'par': 14, 'par_bad': 0, 'drop': 0, 'fail': 0, 'e3_const': 2, 'e3_tested': 2}
+EVIDENCE log10(chance probability, clean pairs only) = -6.90
+ANOMALIES 0

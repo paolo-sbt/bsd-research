@@ -1,0 +1,115 @@
+DROP 5077a1_q11.out DROP 5077a1 11 triple product 18184804133 above M_max; primes [419, 1871, 2333, 2663, 2927]
+RUN 5077a1 q=5 primes=[71, 401, 631, 641, 691] phi=[[1, 2, 1], [2, 4, 4], [2, 2, 2], [0, 2, 1], [1, 1, 2]] u=[3, 4, 3, 2, 2] nonzero_det=10/10 relations=10 violated=0 indep=5 log10p=-3.01 bad_ratios=[] Delta/uuu=[1] TIME gp=0.7 sum=30.4
+RUN 5077a1 q=7 primes=[113, 211, 463, 673, 743] phi=[[3, 6, 1], [6, 0, 5], [4, 5, 2], [0, 5, 3], [6, 6, 5]] u=[5, 3, 2, 1, 3] nonzero_det=10/10 relations=10 violated=0 indep=5 log10p=-3.89 bad_ratios=[] Delta/uuu=[1] TIME gp=0.6 sum=23.2
+DROP 11197a1_q11.out DROP 11197a1 11 triple product 29454277117 above M_max; primes [991, 1321, 2531, 2971, 3917]
+RUN 11197a1 q=5 primes=[241, 271, 641, 701, 881] phi=[[4, 0, 3], [3, 2, 3], [4, 0, 1], [0, 1, 1], [4, 2, 4]] u=[1, 2, 1, 4, 4] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-2.41 bad_ratios=[] Delta/uuu=[1] TIME gp=3.7 sum=56.0
+RUN 11197a1 q=7 primes=[211, 239, 659, 883, 1303] phi=[[3, 6, 2], [0, 2, 0], [3, 3, 3], [6, 1, 6], [1, 5, 4]] u=[1, 5, 2, 4, 6] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-3.11 bad_ratios=[] Delta/uuu=[1] TIME gp=2.1 sum=64.5
+DROP 11642a1_q11.out DROP 11642a1 11 triple product 208646905721 above M_max; primes [991, 2531, 2707, 5743, 13421]
+RUN 11642a1 q=5 primes=[31, 311, 331, 401, 521] phi=[[2, 4, 2], [4, 1, 2], [2, 2, 0], [3, 3, 4], [3, 4, 0]] u=[2, 3, 3, 4, 3] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-2.41 bad_ratios=[] Delta/uuu=[2] TIME gp=4.6 sum=6.3
+DROP 11642a1_q7.out DROP 11642a1 7 triple product 141284478749 above M_max; primes [491, 3739, 4397, 5503, 5839]
+DROP 12279a1_q11.out DROP 12279a1 11 triple product 5039223971 above M_max; primes [419, 661, 881, 2113, 2707]
+RUN 12279a1 q=5 primes=[151, 181, 311, 1151, 1321] phi=[[1, 4, 3], [3, 2, 3], [3, 3, 0], [1, 4, 4], [0, 1, 3]] u=[2, 1, 1, 2, 1] nonzero_det=8/10 relations=5 violated=0 indep=3 log10p=-1.81 bad_ratios=[] Delta/uuu=[2] TIME gp=4.7 sum=34.2
+RUN 12279a1 q=7 primes=[43, 127, 379, 463, 1009] phi=[[6, 6, 3], [4, 0, 5], [6, 3, 2], [1, 0, 2], [4, 0, 4]] u=[3, 2, 6, 3, 5] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-3.11 bad_ratios=[] Delta/uuu=[2] TIME gp=4.3 sum=9.9
+DROP 13766a1_q11.out DROP 13766a1 11 triple product 145881417991 above M_max; primes [463, 617, 3323, 4951, 8867]
+RUN 13766a1 q=5 primes=[11, 191, 521, 811, 991] phi=[[3, 1, 0], [1, 1, 0], [0, 2, 0], [4, 4, 0], [4, 2, 4]] u=[1, 3, 3, 1, 3] nonzero_det=5/10 relations=1 violated=0 indep=1 log10p=-0.60 bad_ratios=[] Delta/uuu=[1] TIME gp=8.1 sum=18.9
+RUN 13766a1 q=7 primes=[197, 211, 1051, 1289, 1303] phi=[[3, 2, 6], [4, 2, 5], [4, 6, 3], [0, 3, 5], [0, 6, 5]] u=[4, 3, 2, 3, 4] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-3.11 bad_ratios=[] Delta/uuu=[1] TIME gp=9.4 sum=108.7
+DROP 16811a1_q11.out DROP 16811a1 11 triple product 808110045733 above M_max; primes [2861, 3301, 8647, 9439, 9901]
+RUN 16811a1 q=5 primes=[31, 71, 241, 271, 431] phi=[[4, 0, 0], [4, 0, 4], [2, 2, 3], [1, 3, 2], [1, 1, 2]] u=[1, 2, 4, 1, 3] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-2.41 bad_ratios=[] Delta/uuu=[3] TIME gp=4.6 sum=1.4
+RUN 16811a1 q=7 primes=[127, 239, 449, 673, 1289] phi=[[2, 5, 0], [4, 3, 3], [3, 6, 0], [5, 3, 1], [2, 2, 3]] u=[2, 2, 1, 4, 4] nonzero_det=10/10 relations=10 violated=0 indep=5 log10p=-3.89 bad_ratios=[] Delta/uuu=[4] TIME gp=5.4 sum=34.5
+DROP 18097b1_q11.out DROP 18097b1 11 triple product 9535489349 above M_max; primes [617, 881, 1783, 2113, 2531]
+RUN 18097b1 q=5 primes=[191, 271, 491, 641, 701] phi=[[4, 4, 4], [3, 3, 3], [4, 1, 1], [2, 0, 0], [4, 1, 0]] u=[1, 2, 2, 3, 4] nonzero_det=5/10 relations=1 violated=0 indep=1 log10p=-0.60 bad_ratios=[] Delta/uuu=[1] TIME gp=6.4 sum=21.7
+RUN 18097b1 q=7 primes=[43, 71, 197, 379, 673] phi=[[2, 6, 0], [2, 1, 2], [1, 2, 3], [5, 4, 3], [2, 3, 1]] u=[5, 3, 1, 6, 2] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-3.11 bad_ratios=[] Delta/uuu=[1] TIME gp=5.6 sum=2.8
+DROP 18562c1_q11.out DROP 18562c1 11 triple product 23672203237 above M_max; primes [23, 2333, 2663, 2927, 3037]
+RUN 18562c1 q=5 primes=[41, 271, 281, 461, 571] phi=[[4, 2, 3], [2, 1, 2], [4, 1, 0], [3, 4, 0], [2, 1, 2]] u=[2, 2, 2, 2, 4] nonzero_det=5/10 relations=1 violated=0 indep=1 log10p=-0.60 bad_ratios=[] Delta/uuu=[2] TIME gp=15.1 sum=6.1
+RUN 18562c1 q=7 primes=[127, 239, 337, 463, 491] phi=[[5, 6, 0], [6, 2, 2], [1, 4, 1], [2, 5, 3], [2, 0, 5]] u=[3, 4, 2, 5, 6] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-3.11 bad_ratios=[] Delta/uuu=[2] TIME gp=15.3 sum=8.5
+DROP 18745a1_q11.out DROP 18745a1 11 triple product 13407448583 above M_max; primes [353, 683, 1783, 2531, 2971]
+DROP 18745a1_q5.out DROP 18745a1 5 hypothesis fails (qfree=0, surj=1)
+RUN 18745a1 q=7 primes=[113, 239, 281, 547, 757] phi=[[5, 6, 6], [1, 1, 1], [0, 2, 1], [2, 3, 1], [2, 3, 2]] u=[3, 2, 4, 3, 6] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-3.11 bad_ratios=[] Delta/uuu=[2] TIME gp=12.7 sum=11.5
+DROP 20888a1_q11.out DROP 20888a1 11 conductor not squarefree (table index not implemented)
+DROP 20888a1_q5.out DROP 20888a1 5 conductor not squarefree (table index not implemented)
+DROP 20888a1_q7.out DROP 20888a1 7 conductor not squarefree (table index not implemented)
+DROP 21443a1_q11.out DROP 21443a1 11 triple product 2582847763 above M_max; primes [23, 419, 617, 1409, 2971]
+RUN 21443a1 q=5 primes=[31, 61, 191, 331, 541] phi=[[3, 2, 0], [0, 1, 2], [4, 3, 4], [4, 1, 0], [3, 3, 2]] u=[4, 1, 2, 2, 1] nonzero_det=0/10 relations=0 violated=0 indep=0 log10p=0.00 bad_ratios=[] Delta/uuu=[] TIME gp=8.1 sum=1.5
+RUN 21443a1 q=7 primes=[127, 211, 379, 421, 631] phi=[[2, 6, 4], [4, 4, 0], [5, 6, 4], [5, 5, 4], [5, 3, 0]] u=[4, 6, 3, 4, 1] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-3.11 bad_ratios=[] Delta/uuu=[4] TIME gp=9.1 sum=10.0
+DROP 21858a1_q11.out DROP 21858a1 11 triple product 20553775903 above M_max; primes [89, 991, 2267, 2861, 3169]
+FAIL 21858a1_q5.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 21858a1 5 gp error (see GPERR lines)
+FAIL 21858a1_q7.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 21858a1 7 gp error (see GPERR lines)
+RUN 22481a1 q=11 primes=[89, 199, 661, 991, 1321] phi=[[2, 6, 5], [3, 8, 4], [9, 10, 9], [3, 0, 10], [10, 0, 9]] u=[6, 8, 6, 1, 1] nonzero_det=10/10 relations=10 violated=0 indep=5 log10p=-5.00 bad_ratios=[] Delta/uuu=[6] TIME gp=11.0 sum=62.6
+RUN 22481a1 q=5 primes=[241, 401, 641, 751, 991] phi=[[0, 4, 3], [1, 0, 2], [3, 3, 4], [0, 0, 3], [4, 4, 4]] u=[3, 4, 2, 4, 3] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-2.41 bad_ratios=[] Delta/uuu=[3] TIME gp=12.0 sum=52.8
+DROP 22481a1_q7.out DROP 22481a1 7 triple product 2909135419 above M_max; primes [113, 547, 827, 1051, 3347]
+DROP 22696a1_q11.out DROP 22696a1 11 conductor not squarefree (table index not implemented)
+DROP 22696a1_q5.out DROP 22696a1 5 conductor not squarefree (table index not implemented)
+DROP 22696a1_q7.out DROP 22696a1 7 conductor not squarefree (table index not implemented)
+DROP 24301a1_q11.out DROP 24301a1 11 triple product 13096668619 above M_max; primes [419, 617, 2069, 2377, 2663]
+RUN 24301a1 q=5 primes=[61, 331, 421, 461, 631] phi=[[0, 2, 0], [4, 2, 1], [0, 1, 2], [3, 2, 2], [4, 4, 0]] u=[3, 1, 1, 2, 2] nonzero_det=8/10 relations=5 violated=0 indep=3 log10p=-1.81 bad_ratios=[] Delta/uuu=[3] TIME gp=15.1 sum=10.9
+RUN 24301a1 q=7 primes=[71, 337, 463, 757, 1163] phi=[[6, 2, 5], [1, 5, 4], [4, 2, 6], [3, 5, 3], [0, 6, 3]] u=[1, 2, 6, 2, 3] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-3.11 bad_ratios=[] Delta/uuu=[4] TIME gp=14.7 sum=32.8
+DROP 24546a1_q11.out DROP 24546a1 11 triple product 14224148401 above M_max; primes [23, 199, 1871, 2399, 3169]
+FAIL 24546a1_q5.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 24546a1 5 gp error (see GPERR lines)
+FAIL 24546a1_q7.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 24546a1 7 gp error (see GPERR lines)
+DROP 24646b1_q11.out DROP 24646b1 11 triple product 105439498121 above M_max; primes [1453, 2267, 3851, 4643, 5897]
+FAIL 24646b1_q5.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 24646b1 5 gp error (see GPERR lines)
+DROP 24646b1_q7.out DROP 24646b1 7 triple product 11758640027 above M_max; primes [421, 547, 1471, 2731, 2927]
+DROP 25071a1_q11.out DROP 25071a1 11 triple product 231670939589 above M_max; primes [199, 5501, 5897, 6073, 6469]
+FAIL 25071a1_q5.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 25071a1 5 gp error (see GPERR lines)
+DROP 25071a1_q7.out DROP 25071a1 7 triple product 3366811561 above M_max; primes [113, 673, 1373, 1471, 1667]
+DROP 25383a1_q11.out DROP 25383a1 11 triple product 89716281029 above M_max; primes [2179, 2663, 3851, 4357, 5347]
+DROP 25383a1_q5.out DROP 25383a1 5 triple product 2947635401 above M_max; primes [661, 1091, 1381, 1451, 1471]
+FAIL 25383a1_q7.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 25383a1 7 gp error (see GPERR lines)
+DROP 25451a1_q11.out DROP 25451a1 11 triple product 82127728013 above M_max; primes [1453, 2707, 3389, 4423, 5479]
+FAIL 25451a1_q5.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 25451a1 5 gp error (see GPERR lines)
+FAIL 25451a1_q7.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 25451a1 7 gp error (see GPERR lines)
+DROP 25751a1_q11.out DROP 25751a1 11 hypothesis fails (qfree=0, surj=1)
+RUN 25751a1 q=5 primes=[41, 331, 421, 461, 641] phi=[[0, 3, 1], [2, 0, 3], [2, 4, 3], [0, 3, 3], [2, 2, 4]] u=[3, 1, 1, 2, 1] nonzero_det=9/10 relations=7 violated=0 indep=4 log10p=-2.41 bad_ratios=[] Delta/uuu=[1] TIME gp=14.8 sum=10.3
+DROP 25751a1_q7.out DROP 25751a1 7 triple product 4013709547 above M_max; primes [421, 1009, 1163, 1723, 2003]
+DROP 26171a1_q11.out DROP 26171a1 11 triple product 67350009211 above M_max; primes [727, 2531, 3301, 4049, 5039]
+FAIL 26171a1_q5.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 26171a1 5 gp error (see GPERR lines)
+FAIL 26171a1_q7.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 26171a1 7 gp error (see GPERR lines)
+DROP 26198a1_q11.out DROP 26198a1 11 triple product 7794914051 above M_max; primes [397, 661, 1783, 2069, 2113]
+FAIL 26198a1_q5.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 26198a1 5 gp error (see GPERR lines)
+FAIL 26198a1_q7.out GPERR   *** msfromell: the PARI stack overflows !; FAIL 26198a1 7 gp error (see GPERR lines)
+DROP 26284a1_q11.out DROP 26284a1 11 conductor not squarefree (table index not implemented)
+DROP 26284a1_q5.out DROP 26284a1 5 conductor not squarefree (table index not implemented)
+DROP 26284a1_q7.out DROP 26284a1 7 conductor not squarefree (table index not implemented)
+RUN 26743a1 q=11 primes=[67, 199, 397, 661, 2311] phi=[[3, 6, 1], [9, 8, 3], [2, 8, 2], [10, 4, 5], [7, 3, 1]] u=[1, 4, 6, 1, 1] nonzero_det=10/10 relations=10 violated=0 indep=5 log10p=-5.00 bad_ratios=[] Delta/uuu=[6] TIME gp=14.2 sum=42.8
+RUN 26743a1 q=5 primes=[31, 331, 461, 521, 571] phi=[[0, 3, 2], [1, 3, 3], [3, 3, 4], [1, 4, 1], [0, 2, 3]] u=[1, 4, 3, 3, 4] nonzero_det=7/10 relations=3 violated=0 indep=2 log10p=-1.20 bad_ratios=[] Delta/uuu=[3] TIME gp=13.7 sum=10.3
+DROP 26743a1_q7.out DROP 26743a1 7 triple product 3420887387 above M_max; primes [337, 1163, 1429, 1499, 1597]
+DROP 27448d1_q11.out DROP 27448d1 11 conductor not squarefree (table index not implemented)
+DROP 27448d1_q5.out DROP 27448d1 5 conductor not squarefree (table index not implemented)
+DROP 27448d1_q7.out DROP 27448d1 7 conductor not squarefree (table index not implemented)
+DROP 27584bd1_q11.out DROP 27584bd1 11 conductor not squarefree (table index not implemented)
+DROP 27584bd1_q5.out DROP 27584bd1 5 conductor not squarefree (table index not implemented)
+DROP 27584bd1_q7.out DROP 27584bd1 7 conductor not squarefree (table index not implemented)
+DROP 27747c1_q11.out DROP 27747c1 11 conductor not squarefree (table index not implemented)
+DROP 27747c1_q5.out DROP 27747c1 5 conductor not squarefree (table index not implemented)
+DROP 27747c1_q7.out DROP 27747c1 7 conductor not squarefree (table index not implemented)
+DROP 27808a1_q11.out DROP 27808a1 11 conductor not squarefree (table index not implemented)
+DROP 27808a1_q5.out DROP 27808a1 5 conductor not squarefree (table index not implemented)
+DROP 27808a1_q7.out DROP 27808a1 7 conductor not squarefree (table index not implemented)
+DROP 28042b1_q7.out DROP 28042b1 7 hypothesis fails (qfree=0, surj=1)
+DROP 30064c1_q11.out DROP 30064c1 11 conductor not squarefree (table index not implemented)
+DROP 30064c1_q5.out DROP 30064c1 5 conductor not squarefree (table index not implemented)
+DROP 30064c1_q7.out DROP 30064c1 7 conductor not squarefree (table index not implemented)
+DROP 30148b1_q11.out DROP 30148b1 11 conductor not squarefree (table index not implemented)
+DROP 30148b1_q5.out DROP 30148b1 5 conductor not squarefree (table index not implemented)
+DROP 30148b1_q7.out DROP 30148b1 7 conductor not squarefree (table index not implemented)
+DROP 30376a1_q11.out DROP 30376a1 11 conductor not squarefree (table index not implemented)
+DROP 30376a1_q5.out DROP 30376a1 5 conductor not squarefree (table index not implemented)
+DROP 30376a1_q7.out DROP 30376a1 7 conductor not squarefree (table index not implemented)
+DROP 30767d1_q11.out DROP 30767d1 11 hypothesis fails (qfree=0, surj=1)
+DROP 30815a1_q5.out DROP 30815a1 5 hypothesis fails (qfree=0, surj=1)
+TOTAL {'pairs_eq': 25, 'e0s': 125, 'e0s_bad': 0, 'e0p': 250, 'e0p_bad': 0, 'e1': 250, 'e1_bad': 0, 'e1_zero': 45, 'rel': 157, 'rel_bad': 0, 'xc': 25, 'xc_bad': 0, 'par': 175, 'par_bad': 0, 'drop': 61, 'fail': 13, 'e3_const': 24, 'e3_tested': 24}
+EVIDENCE log10(chance probability, clean pairs only) = -64.36
+ANOMALIES 13
+  21858a1_q5.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 21858a1 5 gp error (see GPERR lines)
+  21858a1_q7.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 21858a1 7 gp error (see GPERR lines)
+  24546a1_q5.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 24546a1 5 gp error (see GPERR lines)
+  24546a1_q7.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 24546a1 7 gp error (see GPERR lines)
+  24646b1_q5.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 24646b1 5 gp error (see GPERR lines)
+  25071a1_q5.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 25071a1 5 gp error (see GPERR lines)
+  25383a1_q7.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 25383a1 7 gp error (see GPERR lines)
+  25451a1_q5.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 25451a1 5 gp error (see GPERR lines)
+  25451a1_q7.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 25451a1 7 gp error (see GPERR lines)
+  26171a1_q5.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 26171a1 5 gp error (see GPERR lines)
+  26171a1_q7.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 26171a1 7 gp error (see GPERR lines)
+  26198a1_q5.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 26198a1 5 gp error (see GPERR lines)
+  26198a1_q7.out: GPERR   *** msfromell: the PARI stack overflows !; FAIL 26198a1 7 gp error (see GPERR lines)

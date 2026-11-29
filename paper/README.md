@@ -21,8 +21,12 @@ The numbers, tables and figures come from `generated/`:
 
 Each missing table or figure is replaced by a visible placeholder so that the paper always builds.
 
-## Pending items
+The count macros of `generated/counts.tex` are used for the counts of the computation (closed, conditional and exception classes, curves and pairs). A few numbers are written directly in `main.tex`: the counts of the independent recomputation and of the recheck of all closed classes (Section 6.7), the counts of rule A4 and CM1s in the introduction, and all numbers of Section 9 (rank-two tests), which come from the reports and data files of that section (`data/s16_b_*`, `research/experiments/TRACK_B/`).
 
-Every open input is marked in `main.tex` by a comment `% PENDING:` and every place where an appendix proof will be inserted by `% TODO-LEMMAS`. List them with:
+## Open items
 
-    grep -n "PENDING\|TODO-LEMMAS" bsd-research/paper/main.tex
+Remaining open inputs are marked in `main.tex` by a comment `% PENDING:`; list them with:
+
+    grep -n "PENDING" bsd-research/paper/main.tex
+
+The bibliography style `bsdpaper.bst` prints the `eprint` field as an arXiv identifier and does not print the `note` field.

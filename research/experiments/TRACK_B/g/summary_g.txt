@@ -1,0 +1,272 @@
+class sha tors tam comp q status items nonzero zero_ok bad c1 cand_with cand_without verdict
+196794cd 25 1 4 2 5 hyp_sha 6 0 0 6 -1 0 4 P2_ok(delta=0 on 6 items, B!=0 on 6)
+196794cd 25 1 4 2 7 ok 6 6 0 0 2 2 4 WITH
+196794cd 25 1 4 2 11 ok 2 2 0 0 1 1 4 WITH
+196794cd 25 1 4 2 13 hyp_N 3 2 1 0 9 9 4 control(hyp_N) const with
+270928k 25 1 40 1 5 hyp_sha 6 0 1 5 -1 0 0 P2_ok(delta=0 on 6 items, B!=0 on 5)
+270928k 25 1 40 1 7 hyp_N 6 4 2 0 3 3 6 control(hyp_N) const with
+270928k 25 1 40 1 11 ok 4 3 1 0 5 5 9 WITH
+270928k 25 1 40 1 13 ok 1 1 0 0 6 6 7 WITH
+271774a 25 1 1 1 5 hyp_sha 6 0 2 4 -1 0 3 P2_ok(delta=0 on 6 items, B!=0 on 4)
+271774a 25 1 1 1 7 ok 6 3 3 0 2 2 4 WITH
+271774a 25 1 1 1 11 ok 0 0 0 0 -1 7 6 no_item
+271774a 25 1 1 1 13 ok 1 0 1 0 -1 6 7 all_zero
+26743b 4 1 3 1 5 ok 6 4 2 0 1 1 4 WITH
+26743b 4 1 3 1 7 ok 6 6 0 0 6 6 5 WITH
+26743b 4 1 3 1 11 ok 6 5 1 0 6 6 7 WITH
+26743b 4 1 3 1 13 ok 4 3 1 0 6 6 8 WITH
+27262b 4 1 3 2 5 ok 6 3 3 0 2 2 3 WITH
+27262b 4 1 3 2 7 ok 6 5 1 0 5 5 3 WITH
+27262b 4 1 3 2 11 ok 2 2 0 0 1 1 3 WITH
+27262b 4 1 3 2 13 ok 6 6 0 0 12 12 3 WITH
+46462a 9 1 2 1 5 ok 6 6 0 0 4 4 1 WITH
+46462a 9 1 2 1 7 ok 6 6 0 0 2 2 1 WITH
+46462a 9 1 2 1 11 ok 3 3 0 0 9 9 1 WITH
+46462a 9 1 2 1 13 hyp_N 5 5 0 0 9 9 1 control(hyp_N) const with
+76784e 16 1 4 1 5 hyp_surj 6 0 6 0 -1 2 2 control(hyp_surj) const
+76784e 16 1 4 1 7 ok 6 6 0 0 4 4 2 WITH
+76784e 16 1 4 1 11 ok 3 3 0 0 10 10 2 WITH
+76784e 16 1 4 1 13 ok 2 2 0 0 6 6 2 WITH
+377600dn 25 1 2 1 5 hyp_sha 6 0 0 6 -1 0 1 P2_ok(delta=0 on 6 items, B!=0 on 6)
+377600dn 25 1 2 1 7 ok 3 3 0 0 4 4 1 WITH
+377600dn 25 1 2 1 11 ok 0 0 0 0 -1 3 1 no_item
+377600dn 25 1 2 1 13 ok 2 2 0 0 12 12 1 WITH
+384208l 25 1 8 1 5 hyp_sha 4 0 0 4 -1 0 4 P2_ok(delta=0 on 4 items, B!=0 on 4)
+384208l 25 1 8 1 7 ok 3 2 1 0 2 2 4 WITH
+384208l 25 1 8 1 11 hyp_N 1 1 0 0 1 1 4 control(hyp_N) const with
+384208l 25 1 8 1 13 ok 1 1 0 0 9 9 4 WITH
+139634k 16 1 42 1 5 ok 6 5 1 0 1 1 1 indistinguishable match
+139634k 16 1 42 1 7 hyp_tam 2 0 0 2 -1 0 0 control(hyp_tam) nonconst
+139634k 16 1 42 1 11 hyp_N 2 2 0 0 6 6 10 control(hyp_N) const with
+139634k 16 1 42 1 13 ok 2 2 0 0 11 11 8 WITH
+157059c 16 1 3 1 5 ok 6 4 2 0 4 4 4 indistinguishable match
+157059c 16 1 3 1 7 hyp_N 6 5 1 0 3 3 5 control(hyp_N) const with
+157059c 16 1 3 1 11 ok 4 4 0 0 2 2 7 WITH
+157059c 16 1 3 1 13 ok 1 1 0 0 11 11 8 WITH
+183120ce 16 2 1 2 5 hyp_N 6 6 0 0 4 4 4 control(hyp_N) const with
+183120ce 16 2 1 2 7 hyp_N 6 6 0 0 4 4 2 control(hyp_N) const with
+183120ce 16 2 1 2 11 ok 2 2 0 0 4 4 3 WITH
+183120ce 16 2 1 2 13 ok 2 2 0 0 4 4 10 WITH
+200165m 16 1 20 1 5 hyp_tam 6 0 0 6 -1 0 0 control(hyp_tam) nonconst
+200165m 16 1 20 1 7 hyp_N 2 1 1 0 6 6 3 control(hyp_N) const with
+200165m 16 1 20 1 11 ok 3 3 0 0 6 6 10 WITH
+200165m 16 1 20 1 13 ok 0 0 0 0 -1 4 10 no_item
+201550bh 16 1 8 1 5 hyp_N 6 4 2 0 4 4 4 control(hyp_N) const with
+201550bh 16 1 8 1 7 ok 2 1 1 0 1 1 4 WITH
+201550bh 16 1 8 1 11 ok 0 0 0 0 -1 9 4 no_item
+201550bh 16 1 8 1 13 ok 0 0 0 0 -1 12 4 no_item
+212288d 16 1 8 1 5 ok 6 5 1 0 4 4 4 indistinguishable match
+212288d 16 1 8 1 7 ok 3 3 0 0 1 1 4 WITH
+212288d 16 1 8 1 11 ok 2 2 0 0 9 9 4 WITH
+212288d 16 1 8 1 13 ok 1 0 1 0 -1 12 4 all_zero
+281796c 16 1 6 1 5 ok 6 5 1 0 3 3 3 indistinguishable match
+281796c 16 1 6 1 7 ok 6 5 1 0 6 6 3 WITH
+281796c 16 1 6 1 11 ok 0 0 0 0 -1 4 3 no_item
+281796c 16 1 6 1 13 ok 0 0 0 0 -1 9 3 no_item
+284910b 16 1 8 1 5 hyp_N 6 6 0 0 4 4 4 control(hyp_N) const with
+284910b 16 1 8 1 7 ok 6 3 3 0 1 1 4 WITH
+284910b 16 1 8 1 11 ok 0 0 0 0 -1 9 4 no_item
+284910b 16 1 8 1 13 ok 0 0 0 0 -1 12 4 no_item
+294525bu 16 2 4 2 5 hyp_N 6 4 2 0 1 1 1 control(hyp_N) const with
+294525bu 16 2 4 2 7 hyp_N 6 5 1 0 2 2 1 control(hyp_N) const with
+294525bu 16 2 4 2 11 hyp_N 1 1 0 0 5 5 1 control(hyp_N) const with
+294525bu 16 2 4 2 13 ok 1 1 0 0 3 3 1 WITH
+305945c 16 1 2 2 5 hyp_N 4 4 0 0 2 2 2 control(hyp_N) const with
+305945c 16 1 2 2 7 ok 4 4 0 0 4 4 2 WITH
+305945c 16 1 2 2 11 ok 2 2 0 0 10 10 2 WITH
+305945c 16 1 2 2 13 ok 1 1 0 0 6 6 2 WITH
+335606b 16 1 1 1 5 ok 6 4 2 0 3 3 3 indistinguishable match
+335606b 16 1 1 1 7 ok 5 4 1 0 1 1 4 WITH
+335606b 16 1 1 1 11 ok 1 1 0 0 8 8 6 WITH
+335606b 16 1 1 1 13 ok 1 1 0 0 8 8 7 WITH
+397768b 25 1 3 1 5 hyp_sha 4 0 1 3 -1 0 4 P2_ok(delta=0 on 4 items, B!=0 on 3)
+397768b 25 1 3 1 7 hyp_N 4 4 0 0 6 6 5 control(hyp_N) const with
+397768b 25 1 3 1 11 ok 1 1 0 0 10 10 7 WITH
+397768b 25 1 3 1 13 ok 1 1 0 0 5 5 8 WITH
+401842a 25 2 2 2 5 hyp_sha 6 0 0 6 -1 0 3 P2_ok(delta=0 on 6 items, B!=0 on 6)
+401842a 25 2 2 2 7 hyp_N 4 4 0 0 2 2 4 control(hyp_N) const with
+401842a 25 2 2 2 11 ok 1 1 0 0 7 7 6 WITH
+401842a 25 2 2 2 13 ok 1 0 1 0 -1 6 7 all_zero
+402486ba 25 1 4 1 5 hyp_sha 6 0 1 5 -1 0 2 P2_ok(delta=0 on 6 items, B!=0 on 5)
+402486ba 25 1 4 1 7 hyp_N 2 1 1 0 1 1 2 control(hyp_N) const with
+402486ba 25 1 4 1 11 ok 0 0 0 0 -1 6 2 no_item
+402486ba 25 1 4 1 13 ok 0 0 0 0 -1 11 2 no_item
+403280bd 25 1 2 1 5 hyp_sha 5 0 0 5 -1 0 1 P2_ok(delta=0 on 5 items, B!=0 on 5)
+403280bd 25 1 2 1 7 ok 4 4 0 0 4 4 1 WITH
+403280bd 25 1 2 1 11 ok 1 1 0 0 3 3 1 WITH
+403280bd 25 1 2 1 13 ok 1 1 0 0 12 12 1 WITH
+440789a 25 1 2 1 5 hyp_sha 6 0 0 6 -1 0 1 P2_ok(delta=0 on 6 items, B!=0 on 6)
+440789a 25 1 2 1 7 ok 2 2 0 0 4 4 1 WITH
+440789a 25 1 2 1 11 ok 1 1 0 0 3 3 1 WITH
+440789a 25 1 2 1 13 ok 3 3 0 0 12 12 1 WITH
+447408k 25 2 32 1 5 hyp_sha 6 0 1 5 -1 0 4 P2_ok(delta=0 on 6 items, B!=0 on 5)
+447408k 25 2 32 1 7 ok 3 3 0 0 2 2 4 WITH
+447408k 25 2 32 1 11 ok 1 1 0 0 1 1 4 WITH
+447408k 25 2 32 1 13 hyp_N 0 0 0 0 -1 9 4 no_item
+462756e 25 1 1 2 5 hyp_sha 4 0 0 4 -1 0 1 P2_ok(delta=0 on 4 items, B!=0 on 4)
+462756e 25 1 1 2 7 hyp_N 1 1 0 0 4 4 1 control(hyp_N) const with
+462756e 25 1 1 2 11 ok 3 2 1 0 3 3 1 WITH
+462756e 25 1 1 2 13 ok 0 0 0 0 -1 12 1 no_item
+463761l 25 1 12 1 5 hyp_sha 5 0 2 3 -1 0 1 P2_ok(delta=0 on 5 items, B!=0 on 3)
+463761l 25 1 12 1 7 ok 2 1 1 0 3 3 6 WITH
+463761l 25 1 12 1 11 ok 0 0 0 0 -1 7 6 no_item
+463761l 25 1 12 1 13 ok 4 4 0 0 7 7 6 WITH
+479312j 25 1 2 1 5 hyp_sha 6 0 1 5 -1 0 1 P2_ok(delta=0 on 6 items, B!=0 on 5)
+479312j 25 1 2 1 7 ok 2 2 0 0 4 4 1 WITH
+479312j 25 1 2 1 11 ok 1 1 0 0 3 3 1 WITH
+479312j 25 1 2 1 13 ok 1 1 0 0 12 12 1 WITH
+12480o 4 2 1 2 5 hyp_N 6 5 1 0 1 1 4 control(hyp_N) const with
+12480o 4 2 1 2 7 ok 6 5 1 0 1 1 2 WITH
+12480o 4 2 1 2 11 ok 4 4 0 0 1 1 3 WITH
+12480o 4 2 1 2 13 hyp_N 4 4 0 0 1 1 10 control(hyp_N) const with
+16320dc 4 2 1 2 5 hyp_N 6 5 1 0 1 1 4 control(hyp_N) const with
+16320dc 4 2 1 2 7 ok 6 6 0 0 1 1 2 WITH
+16320dc 4 2 1 2 11 ok 4 4 0 0 1 1 3 WITH
+16320dc 4 2 1 2 13 ok 4 4 0 0 1 1 10 WITH
+20160br 4 2 2 2 5 hyp_N 6 6 0 0 2 2 3 control(hyp_N) const with
+20160br 4 2 2 2 7 hyp_N 6 5 1 0 2 2 4 control(hyp_N) const with
+20160br 4 2 2 2 11 ok 4 4 0 0 2 2 6 WITH
+20160br 4 2 2 2 13 ok 3 3 0 0 2 2 7 WITH
+22848q 4 2 2 2 5 ok 6 4 2 0 2 2 3 WITH
+22848q 4 2 2 2 7 hyp_N 6 6 0 0 2 2 4 control(hyp_N) const with
+22848q 4 2 2 2 11 ok 4 3 1 0 2 2 6 WITH
+22848q 4 2 2 2 13 ok 0 0 0 0 -1 2 7 no_item
+25536by 4 2 1 2 5 ok 6 5 1 0 1 1 4 WITH
+25536by 4 2 1 2 7 hyp_N 6 4 2 0 1 1 2 control(hyp_N) const with
+25536by 4 2 1 2 11 ok 2 2 0 0 1 1 3 WITH
+25536by 4 2 1 2 13 ok 3 3 0 0 1 1 10 WITH
+29725b 4 2 2 2 5 hyp_N 6 6 0 0 2 2 3 control(hyp_N) const with
+29725b 4 2 2 2 7 ok 6 4 2 0 2 2 4 WITH
+29725b 4 2 2 2 11 ok 6 6 0 0 2 2 6 WITH
+29725b 4 2 2 2 13 ok 4 3 1 0 2 2 7 WITH
+29725c 4 2 2 2 5 hyp_N 6 4 2 0 2 2 3 control(hyp_N) const with
+29725c 4 2 2 2 7 ok 6 5 1 0 2 2 4 WITH
+29725c 4 2 2 2 11 ok 6 6 0 0 2 2 6 WITH
+29725c 4 2 2 2 13 ok 6 6 0 0 2 2 7 WITH
+30030t 4 2 2 1 5 hyp_N 6 6 0 0 1 1 4 control(hyp_N) const with
+30030t 4 2 2 1 7 hyp_N 6 4 2 0 1 1 2 control(hyp_N) const with
+30030t 4 2 2 1 11 hyp_N 3 2 1 0 1 1 3 control(hyp_N) const with
+30030t 4 2 2 1 13 hyp_N 3 3 0 0 1 1 10 control(hyp_N) const with
+30912z 4 2 1 2 5 ok 6 6 0 0 1 1 4 WITH
+30912z 4 2 1 2 7 hyp_N 6 5 1 0 1 1 2 control(hyp_N) const with
+30912z 4 2 1 2 11 ok 4 4 0 0 1 1 3 WITH
+30912z 4 2 1 2 13 ok 3 3 0 0 1 1 10 WITH
+32291a 4 1 3 2 5 ok 6 5 1 0 2 2 3 WITH
+32291a 4 1 3 2 7 hyp_N 6 5 1 0 5 5 3 control(hyp_N) const with
+32291a 4 1 3 2 11 ok 4 4 0 0 1 1 3 WITH
+32291a 4 1 3 2 13 ok 3 3 0 0 12 12 3 WITH
+33424k 4 1 4 2 5 ok 6 5 1 0 1 1 4 WITH
+33424k 4 1 4 2 7 ok 6 5 1 0 2 2 4 WITH
+33424k 4 1 4 2 11 ok 5 5 0 0 5 5 4 WITH
+33424k 4 1 4 2 13 ok 1 1 0 0 3 3 4 WITH
+33600fd 4 2 4 2 5 hyp_N 6 5 1 0 4 4 1 control(hyp_N) const with
+33600fd 4 2 4 2 7 hyp_N 6 6 0 0 4 4 1 control(hyp_N) const with
+33600fd 4 2 4 2 11 ok 2 2 0 0 4 4 1 WITH
+33600fd 4 2 4 2 13 ok 6 6 0 0 4 4 1 WITH
+33963b 4 1 2 2 5 ok 6 4 2 0 3 3 2 WITH
+33963b 4 1 2 2 7 ok 6 6 0 0 1 1 2 WITH
+33963b 4 1 2 2 11 ok 3 2 1 0 8 8 2 WITH
+33963b 4 1 2 2 13 ok 4 4 0 0 8 8 2 WITH
+35083b 4 1 1 1 5 ok 6 4 2 0 2 2 3 WITH
+35083b 4 1 1 1 7 ok 6 6 0 0 2 2 4 WITH
+35083b 4 1 1 1 11 ok 1 1 0 0 2 2 6 WITH
+35083b 4 1 1 1 13 ok 4 3 1 0 2 2 7 WITH
+37687a 4 1 4 1 5 ok 6 6 0 0 3 3 2 WITH
+37687a 4 1 4 1 7 ok 6 5 1 0 1 1 2 WITH
+37687a 4 1 4 1 11 ok 6 5 1 0 8 8 2 WITH
+37687a 4 1 4 1 13 hyp_N 4 2 2 0 8 8 2 control(hyp_N) const with
+38267c 4 1 12 1 5 ok 6 5 1 0 4 4 1 WITH
+38267c 4 1 12 1 7 ok 6 5 1 0 3 3 6 WITH
+38267c 4 1 12 1 11 ok 3 3 0 0 2 2 6 WITH
+38267c 4 1 12 1 13 ok 1 1 0 0 11 11 6 WITH
+38601d 4 1 4 1 5 ok 6 5 1 0 3 3 2 WITH
+38601d 4 1 4 1 7 ok 6 6 0 0 1 1 2 WITH
+38601d 4 1 4 1 11 ok 4 4 0 0 8 8 2 WITH
+38601d 4 1 4 1 13 ok 5 5 0 0 8 8 2 WITH
+39077b 4 1 1 2 5 ok 6 3 3 0 4 4 1 WITH
+39077b 4 1 1 2 7 ok 6 5 1 0 4 4 1 WITH
+39077b 4 1 1 2 11 ok 5 5 0 0 4 4 1 WITH
+39077b 4 1 1 2 13 ok 4 3 1 0 4 4 1 WITH
+40581c 4 1 1 2 5 ok 6 6 0 0 4 4 1 WITH
+40581c 4 1 1 2 7 ok 6 6 0 0 4 4 1 WITH
+40581c 4 1 1 2 11 ok 2 2 0 0 4 4 1 WITH
+40581c 4 1 1 2 13 ok 2 2 0 0 4 4 1 WITH
+40581i 4 1 1 2 5 ok 6 3 3 0 4 4 1 WITH
+40581i 4 1 1 2 7 ok 6 6 0 0 4 4 1 WITH
+40581i 4 1 1 2 11 ok 1 1 0 0 4 4 1 WITH
+40581i 4 1 1 2 13 ok 1 1 0 0 4 4 1 WITH
+41365c 4 1 1 1 5 hyp_N 6 4 2 0 2 2 3 control(hyp_N) const with
+41365c 4 1 1 1 7 ok 6 4 2 0 2 2 4 WITH
+41365c 4 1 1 1 11 ok 3 3 0 0 2 2 6 WITH
+41365c 4 1 1 1 13 ok 4 4 0 0 2 2 7 WITH
+41775d 4 1 2 2 5 hyp_N 6 5 1 0 3 3 2 control(hyp_N) const with
+41775d 4 1 2 2 7 ok 6 6 0 0 1 1 2 WITH
+41775d 4 1 2 2 11 ok 6 6 0 0 8 8 2 WITH
+41775d 4 1 2 2 13 ok 3 3 0 0 8 8 2 WITH
+28042a 9 2 4 1 5 ok 6 6 0 0 2 2 3 WITH
+28042a 9 2 4 1 7 hyp_N 6 5 1 0 1 1 4 control(hyp_N) const with
+28042a 9 2 4 1 11 ok 3 3 0 0 10 10 6 WITH
+28042a 9 2 4 1 13 ok 4 4 0 0 11 11 7 WITH
+35882a 9 2 8 1 5 ok 6 5 1 0 4 4 1 WITH
+35882a 9 2 8 1 7 hyp_N 6 6 0 0 2 2 1 control(hyp_N) const with
+35882a 9 2 8 1 11 hyp_N 3 3 0 0 9 9 1 control(hyp_N) const with
+35882a 9 2 8 1 13 ok 2 2 0 0 9 9 1 WITH
+46683w 9 3 1 1 5 ok 6 4 2 0 3 3 2 WITH
+46683w 9 3 1 1 7 hyp_N 6 6 0 0 4 4 2 control(hyp_N) const with
+46683w 9 3 1 1 11 ok 4 4 0 0 6 6 8 WITH
+46683w 9 3 1 1 13 hyp_N 2 2 0 0 7 7 8 control(hyp_N) const with
+61504bq 9 1 4 1 5 ok 6 5 1 0 3 3 2 WITH
+61504bq 9 1 4 1 7 ok 6 5 1 0 4 4 2 WITH
+61504bq 9 1 4 1 11 ok 5 5 0 0 7 7 2 WITH
+61504bq 9 1 4 1 13 ok 3 2 1 0 5 5 2 WITH
+61672a 9 1 4 1 5 ok 6 5 1 0 3 3 2 WITH
+61672a 9 1 4 1 7 ok 6 4 2 0 4 4 2 WITH
+61672a 9 1 4 1 11 ok 4 4 0 0 7 7 2 WITH
+61672a 9 1 4 1 13 hyp_N 2 2 0 0 5 5 2 control(hyp_N) const with
+63002a 9 2 8 2 5 ok 6 5 1 0 3 3 2 WITH
+63002a 9 2 8 2 7 ok 5 5 0 0 4 4 2 WITH
+63002a 9 2 8 2 11 ok 4 4 0 0 7 7 2 WITH
+63002a 9 2 8 2 13 ok 3 3 0 0 5 5 2 WITH
+63973e 9 3 1 2 5 ok 6 4 2 0 1 1 4 WITH
+63973e 9 3 1 2 7 hyp_N 6 6 0 0 1 1 4 control(hyp_N) const with
+63973e 9 3 1 2 11 ok 3 3 0 0 1 1 5 WITH
+63973e 9 3 1 2 13 hyp_N 2 2 0 0 1 1 3 control(hyp_N) const with
+76074a 9 1 4 1 5 ok 6 5 1 0 3 3 2 WITH
+76074a 9 1 4 1 7 ok 6 6 0 0 4 4 2 WITH
+76074a 9 1 4 1 11 ok 5 5 0 0 7 7 2 WITH
+76074a 9 1 4 1 13 ok 1 1 0 0 5 5 2 WITH
+82288o 9 1 2 1 5 ok 6 4 2 0 4 4 1 WITH
+82288o 9 1 2 1 7 ok 2 2 0 0 2 2 1 WITH
+82288o 9 1 2 1 11 ok 1 1 0 0 9 9 1 WITH
+82288o 9 1 2 1 13 ok 2 2 0 0 9 9 1 WITH
+84493a 9 1 1 2 5 ok 6 6 0 0 4 4 1 WITH
+84493a 9 1 1 2 7 ok 4 3 1 0 2 2 1 WITH
+84493a 9 1 1 2 11 ok 1 1 0 0 9 9 1 WITH
+84493a 9 1 1 2 13 ok 1 0 1 0 -1 9 1 all_zero
+90459m 9 1 3 2 5 ok 6 6 0 0 2 2 3 WITH
+90459m 9 1 3 2 7 ok 6 6 0 0 6 6 3 WITH
+90459m 9 1 3 2 11 ok 3 3 0 0 5 5 3 WITH
+90459m 9 1 3 2 13 ok 3 2 1 0 1 1 3 WITH
+90568c 9 1 1 2 5 ok 6 6 0 0 4 4 1 WITH
+90568c 9 1 1 2 7 ok 2 0 2 0 -1 2 1 all_zero
+90568c 9 1 1 2 11 ok 1 1 0 0 9 9 1 WITH
+90568c 9 1 1 2 13 ok 2 2 0 0 9 9 1 WITH
+100720f 9 2 2 2 5 hyp_N 6 3 3 0 2 2 3 control(hyp_N) const with
+100720f 9 2 2 2 7 ok 6 6 0 0 1 1 4 WITH
+100720f 9 2 2 2 11 ok 1 1 0 0 10 10 6 WITH
+100720f 9 2 2 2 13 ok 0 0 0 0 -1 11 7 no_item
+103950fx 9 1 3 2 5 hyp_N 6 6 0 0 2 2 3 control(hyp_N) const with
+103950fx 9 1 3 2 7 hyp_N 3 3 0 0 6 6 3 control(hyp_N) const with
+103950fx 9 1 3 2 11 hyp_N 3 3 0 0 5 5 3 control(hyp_N) const with
+103950fx 9 1 3 2 13 ok 1 1 0 0 1 1 3 WITH
+104907a 9 2 8 2 5 ok 6 6 0 0 3 3 2 WITH
+104907a 9 2 8 2 7 ok 6 5 1 0 4 4 2 WITH
+104907a 9 2 8 2 11 hyp_N 1 0 1 0 -1 7 2 control(hyp_N) const
+104907a 9 2 8 2 13 ok 0 0 0 0 -1 5 2 no_item
+
+classes with generator: 66 ; without (NOBASIS): 0
+totals: P0_nonzero_items=616 P0_ok_pairs=173 P0_zero_items=79 P2_items=76 P2_items_Bnonzero=67 P2_pairs_ok=14 indist_match=5 ok_all_zero=5 with=168 with_comp1=84 with_comp2=84 with_sha16=21 with_sha25=26 with_sha4=75 with_sha9=46 with_tors1=122 with_tors2=42 with_tors3=4
+P1-with evidence: -log10(chance) = 150.4 (product of 1/(q-1) over the pairs marked WITH) ; P2 evidence: -log10(chance) = 46.8 (q^-1 per item with delta = 0 and B != 0)
+pairs (E,q) computed twice (direct check and queue): 44 ; with different summary lines: 0
+recognition (A lines): 1030 ; max denominator 2 ; max distance 7.15e-11 ; max nmax 2990319
+warning lines (R/X/W): 0

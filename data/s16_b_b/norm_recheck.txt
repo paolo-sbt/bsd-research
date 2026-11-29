@@ -1,0 +1,19 @@
+R2;1088j1;17;nonsplit;n=15;tier=2;rho_ellpadicbsd=2;v2(N)=6;tors=2;tam=4;cinf=2;explicit=nonsplit:1:k=13:detH/R=1
+R2;1664n1;13;nonsplit;n=15;tier=2;rho_ellpadicbsd=2;v2(N)=7;tors=1;tam=4;cinf=1;explicit=nonsplit:1:k=12:detH/R=1
+R2;944e1;59;split;n=12;tier=2;rho_ellpadicbsd=2;v2(N)=4;tors=1;tam=4;cinf=1;explicit=split:1:k=9:detH/R=1
+R2;1856d1;29;split;n=13;tier=2;rho_ellpadicbsd=2;v2(N)=6;tors=1;tam=4;cinf=1;explicit=split:1:k=10:detH/R=1
+R2;2544a1;3;nonsplit;n=29;tier=2;rho_ellpadicbsd=2;v2(N)=4;tors=1;tam=8;cinf=1;explicit=nonsplit:1:k=21:detH/R=1
+R2;3280e1;5;split;n=21;tier=2;rho_ellpadicbsd=2;v2(N)=4;tors=2;tam=16;cinf=2;explicit=split:1:k=15:detH/R=1
+R2;944e1;3;ss;n=29;tier=2;rho_ellpadicbsd=-55393/385795,238893/82655;v2(N)=4;tors=1;tam=4;cinf=1;explicit=ss:1,1:k=24
+R2;2432d1;19;split;n=14;tier=2;rho_ellpadicbsd=2;v2(N)=7;tors=1;tam=4;cinf=1;explicit=split:1:k=11:detH/R=1
+R2;1088j1;17;nonsplit;n=23;tier=3;rho_ellpadicbsd=2;v2(N)=6;tors=2;tam=4;cinf=2;explicit=nonsplit:1:k=20:detH/R=1
+R2;1664n1;13;nonsplit;n=24;tier=3;rho_ellpadicbsd=2;v2(N)=7;tors=1;tam=4;cinf=1;explicit=nonsplit:1:k=21:detH/R=1
+R0;[0, 0, 0, -4, 0];N=64;p=5;Sha_an=1;ellpadicbsd=2;explicit=1;tors=4;tam=4;cinf=2
+R0;[0, 0, 0, -11, 14];N=32;p=5;Sha_an=1;ellpadicbsd=1;explicit=1;tors=4;tam=2;cinf=2
+R0;[0, 0, 0, 4, 0];N=32;p=5;Sha_an=1;ellpadicbsd=2;explicit=1;tors=4;tam=4;cinf=1
+R0;[0, -1, 0, -2, 2];N=128;p=5;Sha_an=1;ellpadicbsd=1;explicit=1;tors=2;tam=1;cinf=2
+R0;[0, -1, 0, -2, 2];N=128;p=7;Sha_an=1;ellpadicbsd=1;explicit=1;tors=2;tam=1;cinf=2
+R0;[0, 0, 0, -1, 0];N=32;p=5;Sha_an=1;ellpadicbsd=1;explicit=1;tors=4;tam=2;cinf=2
+R0;[0, 0, 0, 1, 0];N=64;p=5;Sha_an=1;ellpadicbsd=4;explicit=1;tors=2;tam=1;cinf=1
+R0;[0, -1, 1, -10, -20];N=11;p=5;Sha_an=1;ellpadicbsd=1;explicit=1;tors=5;tam=5;cinf=1
+R0;[0, -1, 1, -10, -20];N=11;p=7;Sha_an=1;ellpadicbsd=1;explicit=1;tors=5;tam=5;cinf=1

@@ -16,6 +16,7 @@ ENTRY
     chapter
     edition
     editor
+    eprint
     howpublished
     institution
     journal
@@ -95,6 +96,10 @@ FUNCTION {output.bibitem}
 
 FUNCTION {fin.entry}
 { add.period$
+  eprint empty$
+    'skip$
+    { " arXiv:" * eprint * add.period$ }
+  if$
   write$
   newline$
 }

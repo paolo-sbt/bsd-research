@@ -111,3 +111,117 @@ validation `validate_389a_433a.txt`.
    the symbol of `msfromell`, i.e. the single constant -1/2 for the symbol normalised by the full real
    period. (For q = 5 the constants -4 and -1/4 coincide with 1 modulo 5; they fail for q > 5.)
 
+## 4. Results
+
+### 4.1 Completed: validation and pilot (12 classes, N < 720; direct runs, about 1.3 s in total)
+
+Classes: 389a, 433a, 446d, 563a, 571b, 643a, 655a, 664a, 681c, 707a, 709a, 718b (all rank-2 classes with
+N < 720); every prime l < 600 with l = 1 mod q, q in {5, 7, 11, 13}. Files: `data/s16_b_a/validate_389a_433a.txt`,
+`data/s16_b_a/g0_pilot.txt` (704 items; `items.csv` and `summary.json` now hold the tier-1 data of 4.2,
+which contain these items again).
+
+| check | items tested | failures |
+|---|---|---|
+| inputs: torsion, Tamagawa product, regulator of the saturated basis vs table | 12 curves | 0 |
+| recurrence vs exact multiple (o <= 60 on 389a/433a, o <= 40 elsewhere) | all such points | 0 (no XBAD line) |
+| q-integrality of t_0, t_1, t_2 | 704 | 0 |
+| A1: t_0 = t_1 = 0 mod q^k | 704 | 0 |
+| G0: parallelogram law for h_l (q not dividing c*o for the four points) | 598 | 0 |
+| A2': 2 t_2 = c_inf n_l S det H mod q^k, all hypotheses | 564 | 0 |
+| ... of which right-hand side nonzero (unit: 488) | 493 | 0 |
+| control, q divides N (heights defined) | 33 (30 nonzero) | 0 |
+| control, q divides n_l but all four heights still defined | 1 | 0 |
+
+Nonzero items by modulus (tested = passed): 5: 138, 25: 26, 125: 8, 7: 119, 49: 21, 11: 90, 13: 91;
+by c_inf: 200 items with c_inf = 2 (5 classes), 293 with c_inf = 1 (7 classes).
+Chance level: a false identity would hold on a nonzero item with probability about q^-k; the product over
+the 493 nonzero items is 10^-480 (items for the same (E, l) and different q are independent congruences;
+the calibration consumed 100 of them). The 106 remaining items have q dividing c*o for some point
+(mostly q | n_l) and no height.
+
+A2 as stated in `research/TRACK_B.md` (no factor n_l): refuted by exact data. Kill rule applied: one
+verified item suffices, e.g. E = 389a1 (basis (0,-1), (1,0); regulator matches; Tam = tors = Sha_an = 1),
+l = 53, q = 13: a_l = -6, n_l = 60, t_2 = 2, det H = 10, so t_2/(S det H) = 8 mod 13, which is not in
+{+-1, +-2, +-1/2, +-4, +-1/4} mod 13 = {1, 12, 2, 11, 7, 6, 4, 9, 10, 3}. Failing residues as a function
+of the local data, as the rule requires: on all 493 nonzero items the ratio t_2/(S det H) equals
+c_inf * n_l / 2 modulo q^k (no dependence on c_v or torsion beyond S; all 12 curves have torsion prime
+to q). Sample (389a1, c_inf = 2):
+
+| l | q^k | a_l | n_l | t_2 | det H | t_2/(S det H) | n_l mod q^k |
+|---|---|---|---|---|---|---|---|
+| 11 | 5 | -4 | 16 | 4 | 4 | 1 | 1 |
+| 23 | 11 | -4 | 28 | 3 | 6 | 6 | 6 |
+| 29 | 7 | -6 | 36 | 3 | 3 | 1 | 1 |
+| 43 | 7 | 12 | 32 | 5 | 3 | 4 | 4 |
+| 53 | 13 | -6 | 60 | 2 | 10 | 8 | 8 |
+| 79 | 13 | -13 | 93 | 7 | 10 | 2 | 2 |
+| 89 | 11 | -8 | 98 | 5 | 6 | 10 | 10 |
+| 101 | 25 | -4 | 106 | 3 | 13 | 6 | 6 |
+
+With kappa = 1 and no factor n_l, 419 of the 493 nonzero items fail; each of the ten admissible constants
+fails on most items of each sign class (`summary.json`, key "kappa_hits_as_stated(no n_l)").
+
+### 4.2 Tier 1 (all 1969 classes, N < 10^4)
+
+Request R43 (six shards by conductor range, `experiments/s16_b_a/shard.sh LO HI 200`, stack 3600 MB,
+estimated 40 to 80 core-minutes from pilot timings: 0.35 s per curve near N = 3000, 0.7 s near 5000,
+1.3 s near 7000, 3.5 s near 10^4; some curves near 10^4 need more than 2 GB of PARI stack in `msfromell`).
+<!-- T1 -->
+Completed blocks: 15 of 50 (0 <= N < 3000; the remaining shards of R43 were still queued when this file was written).
+Files `data/s16_b_a/raw/r_*.txt`; `items.csv`, `curves.csv`, `summary.json` are computed from these blocks
+(they contain the pilot curves again).
+
+Classes processed with verified inputs: 243.
+Items (E, l, q): 14200; with a q-divisible denominator in t_j: 0.
+
+| check | items tested | failures |
+|---|---|---|
+| A1: t_0 = t_1 = 0 mod q^k (q not dividing torsion) | 14200 | 0 |
+| G0: parallelogram law | 11752 | 0 |
+| A2': all hypotheses | 10418 | 0 |
+| ... right-hand side nonzero (unit: 8993) | 9129 | 0 |
+| recurrence vs exact multiple (o <= 12) | all such points | 0 |
+
+Classes with at least one nonzero item: 243. Nonzero items with c_inf = 2: 3857, with c_inf = 1: 5272. By modulus:
+
+| q^k | tested | rhs nonzero | passed (rhs nonzero) | failed |
+|---|---|---|---|---|
+| 5 | 3246 | 2630 | 2630 | 0 |
+| 25 | 453 | 431 | 431 | 0 |
+| 125 | 156 | 156 | 156 | 0 |
+| 7 | 2499 | 2154 | 2154 | 0 |
+| 49 | 368 | 363 | 363 | 0 |
+| 11 | 1818 | 1650 | 1650 | 0 |
+| 13 | 1878 | 1745 | 1745 | 0 |
+
+Controls outside the hypotheses with heights defined (N: q | N, L: q | n_l, S: q | Sha_an): flag L: 17 tested (14 nonzero), 0 failures; flag N: 1317 tested (1155 nonzero), 0 failures.
+Items without heights (q divides c*o for one of the four points, mostly q | n_l): 2448.
+A2 as stated (no factor n_l, kappa = 1) fails on 7625 of the 9129 nonzero items.
+Chance level of A2' over the nonzero items: 10^-8863 (product of q^-k).
+<!-- /T1 -->
+
+## 5. Acceptance criterion and verdict
+
+Criterion of `research/TRACK_B.md`: G0 passes, A1 without failure, the leading-term statement with frozen
+constant holds for every item after calibration, at least 2000 items with nonzero right-hand side.
+<!-- V -->
+G0: passed (11752 items). A1: no failure (14200 items). A2' with the frozen constant: no failure, 9129 items with nonzero right-hand side (threshold 2000). **Verdict for A1 and A2': CONSISTENT** on the completed part of the sample (243 of 1969 classes; the sample-size condition of the criterion is met, the coverage condition "all 1969 classes" is not: the remaining blocks are produced by request R43 and are analysed by rerunning `analyse.py` and `fill_report.py`).
+**Verdict for A2 as literally stated in `research/TRACK_B.md`: REFUTED** (kill rule; Section 4.1), the missing factor being n_l (and the period normalisation c_inf/2).
+<!-- /V -->
+
+## 6. Limitations
+
+- The primary source was not read. A2' is a reconstruction (factor n_l, constant -1/2, pairing on
+  E(Q) x E(Q) with denominators inverted); agreement with the published leading-term conjecture
+  (regulator on E(Q) x E_S(Q) times an integer J_S) is expected through
+  [E(Q) : E_S(Q)] * #coker = n_l but NOT verified against the text.
+- lambda_l is a candidate formula for the tame height; G0 supports it, and the fit of A2' supports the
+  combination, but a compensating error (the same factor on both sides) cannot be excluded by this test.
+- Only prime levels l (good reduction), l < 600, q in {5, 7, 11, 13}, prime-to-(N Tam Sha tors n_l) part;
+  q = 3 and q dividing n_l (where the pairing on E(Q) x E_S(Q) has a genuinely different regulator) are
+  not tested; composite levels are the subject of target (d).
+- Sha_an = 1 for all 1969 rank-2 classes with N < 10^4, so the factor Sha_an is NOT tested; the factors
+  Tam and 1/tors^2 are (torsion orders 1, 2, 3, 4 occur; the Tamagawa product varies). The regulator of
+  the table is used only to certify the basis. The test is a congruence modulo q^k, not an identity
+  of rational numbers.
+- Evidence is numerical. Nothing here is a proof.

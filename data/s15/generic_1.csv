@@ -1180,8 +1180,8 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 7785a,7785,0,NS,2 3 5 173,B2,,"accepted gaps: M2+C5; x_iv=('in', 6.136005206041468e-09); period:pinned",closed,exception
 7785b,7785,0,NS,2 3 5 173,B2,,"accepted gaps: M2+C5; x_iv=('in', 5.087827577297269e-09); period:pinned",closed,exception
 7785c,7785,0,NS,2 3 5 173,B2,,"accepted gaps: M2+C5; x_iv=('in', 5.981041826257285e-09); period:pinned",closed,exception
-7785d,7785,1,NS,2 3 5 173,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-7785e,7785,1,NS,2 3 5 173,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+7785d,7785,1,NS,2 3 5 7 13 17 23 173 179 251 311,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+7785e,7785,1,NS,2 3 5 7 13 17 23 173 179 251 311,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 7785f,7785,0,NS,2 3 5 173,B2,,"accepted gaps: M2+C5; x_iv=('in', 4.73375050534079e-09); period:pinned",closed,exception
 7797a,7797,1,S,2 3 5 7 23 113,JSW121|BSTW15,PREPRINT,,conditional,exception
 7797b,7797,1,S,2 3 5 7 23 113,JSW121|BSTW15,PREPRINT,,conditional,exception
@@ -1194,25 +1194,25 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 7809b,7809,0,S,2 3 19 137,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.604326968312258e-09); period:pinned",closed,closed
 7809c,7809,1,S,2 3 5 7 19 137,JSW121|BSTW15,PREPRINT,,conditional,exception
 7821a,7821,0,NS,2 3 11 79,B2,,"accepted gaps: M2+C5; x_iv=('in', 4.2243232138004836e-09); period:pinned",closed,exception
-7821b,7821,1,NS,2 3 11 79,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-7821c,7821,1,NS,2 3 11 79,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-7821d,7821,1,NS,2 3 11 79,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+7821b,7821,1,NS,2 3 5 7 11 43 79 107 227 359,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+7821c,7821,1,NS,2 3 5 7 11 43 79 107 227 359,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+7821d,7821,1,NS,2 3 5 7 11 43 79 107 227 359,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 7833a,7833,0,S,2 3 7 373,B2,,"accepted gaps: M2+C5; x_iv=('in', 6.579752854327872e-09); period:pinned",closed,closed
 7833b,7833,0,S,2 3 7 373,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.1730756777823984e-08); period:pinned",closed,closed
 7833c,7833,1,S,2 3 5 7 373,JSW121|BSTW15,PREPRINT,,conditional,exception
 7841a,7841,0,S,2 3 7841,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.2683896338337174e-08); period:pinned",closed,closed
 7845a,7845,1,S,2 3 5 7 523,JSW121|BSTW15,PREPRINT,,conditional,exception
 7845b,7845,0,S,2 3 5 523,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.8370797720151417e-09); period:pinned",closed,exception
-7857a,7857,1,NS,2 3 97,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-7857b,7857,1,NS,2 3 97,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+7857a,7857,1,NS,2 3 5 7 11 17 19 47 97,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+7857b,7857,1,NS,2 3 5 7 11 17 19 47 97,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 7857c,7857,0,NS,2 3 97,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.331199326870544e-09); period:pinned",closed,exception
 7857d,7857,0,NS,2 3 97,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.4857088566896994e-08); period:pinned",closed,exception
 7861a,7861,1,S,2 3 5 7 1123,JSW121|BSTW15,PREPRINT,,conditional,exception
 7865a,7865,0,NS,2 3 5 11 13,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.7130899503974966e-09); period:pinned",closed,exception
-7865b,7865,1,NS,2 5 11 13,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-7865c,7865,1,NS,2 5 11 13,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-7865d,7865,1,NS,2 3 5 11 13,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-7865e,7865,1,NS,2 5 7 11 13,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+7865b,7865,1,NS,2 3 5 11 13 17 79 131 139 211,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+7865c,7865,1,NS,2 3 5 11 13 17 79 131 139 211,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+7865d,7865,1,NS,2 3 5 11 13 17 79 131 139 211,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+7865e,7865,1,NS,2 3 5 7 11 13 17 79 131 139 211,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 7869b,7869,1,S,2 3 5 7 43 61,JSW121|BSTW15,PREPRINT,,conditional,exception
 7869c,7869,1,S,2 3 5 7 43 61,JSW121|BSTW15,PREPRINT,,conditional,exception
 7869d,7869,1,S,2 3 5 7 43 61,JSW121|BSTW15,PREPRINT,,conditional,exception
@@ -1220,7 +1220,7 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 7881a,7881,1,S,2 3 5 7 37 71,JSW121|BSTW15,PREPRINT,,conditional,exception
 7885a,7885,1,S,2 3 5 7 19 83,JSW121|BSTW15,PREPRINT,,conditional,exception
 7885b,7885,1,S,2 3 5 7 19 83,JSW121|BSTW15,PREPRINT,,conditional,exception
-7893b,7893,1,NS,2 3 877,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+7893b,7893,1,NS,2 3 5 19 23 59 71 131 877,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 7905a,7905,1,S,2 3 5 7 17 31,JSW121|BSTW15,PREPRINT,,conditional,exception
 7905b,7905,1,S,2 3 5 7 17 31,JSW121|BSTW15,PREPRINT,,conditional,exception
 7905c,7905,1,S,2 3 5 7 17 31,JSW121|BSTW15,PREPRINT,,conditional,exception
@@ -1230,17 +1230,17 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 7917b,7917,0,S,2 3 7 13 29,B2,,"accepted gaps: M2+C5; x_iv=('in', 5.788371252739309e-09); period:pinned",closed,closed
 7917d,7917,1,S,2 3 5 7 13 29,JSW121|BSTW15,PREPRINT,,conditional,exception
 7917e,7917,1,S,2 3 5 7 13 29,JSW121|BSTW15,PREPRINT,,conditional,exception
-7921a,7921,1,NS,2 89,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-7921b,7921,1,NS,2 89,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-7925a,7925,1,NS,2 5 317,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-7925b,7925,1,NS,2 5 317,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+7921a,7921,1,NS,2 3 5 11 13 47 67 89,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+7921b,7921,1,NS,2 3 5 11 13 47 67 89,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+7925a,7925,1,NS,2 3 5 11 13 17 31 59 317,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+7925b,7925,1,NS,2 5 11 317,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 7925c,7925,0,NS,2 3 5 317,B2,,"accepted gaps: M2+C5; x_iv=('in', 9.584388152418018e-09); period:pinned",closed,exception
 7925d,7925,0,NS,2 3 5 317,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.5378400579206125e-09); period:pinned",closed,exception
-7925f,7925,1,NS,2 5 317,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+7925f,7925,1,NS,2 5 11 317,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 7957a,7957,1,S,2 3 5 7 73 109,JSW121|BSTW15,PREPRINT,,conditional,exception
 7961a,7961,0,S,2 3 19 419,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.27548749298999e-09); period:pinned",closed,closed
 7965c,7965,0,NS,2 3 5 59,B2,,"accepted gaps: M2+C5; x_iv=('in', 5.0223761971213e-09); period:pinned",closed,exception
-7965d,7965,1,NS,2 3 5 59,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+7965d,7965,1,NS,2 3 5 11 59 131 179 191 419,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 7973a,7973,1,S,2 3 5 7 17 67,JSW121|BSTW15,PREPRINT,,conditional,exception
 7973b,7973,1,S,2 3 5 7 17 67,JSW121|BSTW15,PREPRINT,,conditional,exception
 7973c,7973,0,S,2 3 7 17 67,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.3406387291011237e-09); period:pinned",closed,closed
@@ -1604,10 +1604,10 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 8749a,8749,1,S,2 3 5 7 13 673,JSW121|BSTW15,PREPRINT,,conditional,exception
 8749b,8749,1,S,2 3 5 7 13 673,JSW121|BSTW15,PREPRINT,,conditional,exception
 8757a,8757,0,NS,2 3 7 139,B2,,"accepted gaps: M2+C5; x_iv=('in', 7.3031003320280535e-09); period:pinned",closed,exception
-8757b,8757,1,NS,2 3 7 139,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8757c,8757,1,NS,2 3 7 139,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8757d,8757,1,NS,2 3 7 139,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8757e,8757,1,NS,2 3 7 139,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8757b,8757,1,NS,2 3 5 7 13 23 43 59 139 227 311,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8757c,8757,1,NS,2 3 5 7 13 23 43 59 139 227 311,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8757d,8757,1,NS,2 3 5 7 13 23 43 59 139 227 311,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8757e,8757,1,NS,2 3 5 7 13 23 43 59 139 227 311,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8757f,8757,0,NS,2 3 7 139,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.2324931943653298e-08); period:pinned",closed,exception
 8777a,8777,0,S,2 3 67 131,B2,,"accepted gaps: M2+C5; x_iv=('in', 5.52923433463405e-09); period:pinned",closed,closed
 8777b,8777,1,S,2 3 5 7 67 131,JSW121|BSTW15,PREPRINT,,conditional,exception
@@ -1619,12 +1619,12 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 8805c,8805,0,S,2 3 5 587,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.585797652975688e-09); period:pinned",closed,closed
 8809a,8809,0,S,2 3 23 383,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.235465191938343e-08); period:pinned",closed,closed
 8813a,8813,0,S,2 3 7 1259,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.0808776023522236e-08); period:pinned",closed,exception
-8825a,8825,1,NS,2 5 353,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8825b,8825,1,NS,2 5 353,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8825d,8825,1,NS,2 5 353,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8825a,8825,1,NS,2 5 11 353,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8825b,8825,1,NS,2 3 5 7 11 13 19 37 353,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8825d,8825,1,NS,2 5 11 353,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8829a,8829,0,NS,2 3 109,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.2596882455371604e-09); period:pinned",closed,exception
-8829b,8829,1,NS,2 3 109,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8833a,8833,1,NS,2 11 73,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8829b,8829,1,NS,2 3 5 7 71 109,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8833a,8833,1,NS,2 3 5 7 11 19 41 73 79 127,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8833b,8833,0,NS,2 3 11 73,B2,,"accepted gaps: M2+C5; x_iv=('in', 3.6188047517560633e-09); period:pinned",closed,exception
 8833c,8833,0,NS,2 3 11 73,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.0730104815733435e-08); period:pinned",closed,exception
 8841a,8841,1,S,2 3 5 7 421,JSW121|BSTW15,PREPRINT,,conditional,exception
@@ -1633,14 +1633,14 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 8845a,8845,1,S,2 3 5 7 29 61,JSW121|BSTW15,PREPRINT,,conditional,exception
 8845b,8845,1,S,2 3 5 7 29 61,JSW121|BSTW15,PREPRINT,,conditional,exception
 8861a,8861,0,S,2 3 8861,B2,,"accepted gaps: M2+C5; x_iv=('in', 3.0754789341293057e-09); period:pinned",closed,closed
-8865a,8865,1,NS,2 3 5 197,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8865a,8865,1,NS,2 3 5 59 191 197 239 251 311,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8865b,8865,0,NS,2 3 5 197,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.26594553997463e-08); period:pinned",closed,exception
 8865c,8865,0,NS,2 3 5 197,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.923734011835233e-09); period:pinned",closed,exception
-8865d,8865,1,NS,2 3 5 197,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8865d,8865,1,NS,2 3 5 59 191 197 239 251 311,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8865e,8865,0,NS,2 3 5 197,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.7282299518073614e-09); period:pinned",closed,exception
-8865f,8865,1,NS,2 3 5 197,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8865g,8865,1,NS,2 3 5 197,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8865h,8865,1,NS,2 3 5 197,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8865f,8865,1,NS,2 3 5 59 191 197 239 251 311,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8865g,8865,1,NS,2 3 5 59 191 197 239 251 311,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8865h,8865,1,NS,2 3 5 59 191 197 239 251 311,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8865i,8865,0,NS,2 3 5 197,B2,,"accepted gaps: M2+C5; x_iv=('in', 5.833481858862929e-09); period:pinned",closed,exception
 8865j,8865,0,NS,2 3 5 197,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.4947005210565403e-09); period:pinned",closed,exception
 8869a,8869,0,NS,2 3 7 181,B2,,"accepted gaps: M2+C5; x_iv=('in', 3.2719583792032127e-09); period:pinned",closed,exception
@@ -1648,11 +1648,11 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 8869d,8869,0,NS,2 3 7 181,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.936475214371169e-08); period:pinned",closed,exception
 8869e,8869,0,NS,2 3 7 181,B2,,"accepted gaps: M2+C5; x_iv=('in', 5.203147708010126e-09); period:pinned",closed,exception
 8869f,8869,0,NS,2 3 7 181,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.5142785699389166e-09); period:pinned",closed,exception
-8869g,8869,1,NS,2 7 181,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8869h,8869,1,NS,2 7 181,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8869i,8869,1,NS,2 7 181,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8869j,8869,1,NS,2 7 181,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8869k,8869,1,NS,2 7 181,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8869g,8869,1,NS,2 3 5 7 11 29 37 59 139 181,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8869h,8869,1,NS,2 3 5 7 11 29 37 59 139 181,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8869i,8869,1,NS,2 3 5 7 11 29 37 59 139 181,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8869j,8869,1,NS,2 3 5 7 11 29 37 59 139 181,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8869k,8869,1,NS,2 3 5 7 11 13 29 37 59 139 181,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8873a,8873,0,S,2 3 19 467,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.3022188396452018e-09); period:pinned",closed,closed
 8881a,8881,1,S,2 3 5 7 83 107,JSW121|BSTW15,PREPRINT,,conditional,exception
 8881b,8881,1,S,2 3 5 7 83 107,JSW121|BSTW15,PREPRINT,,conditional,exception
@@ -1661,63 +1661,63 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 8889a,8889,0,S,2 3 2963,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.4587867296597195e-09); period:pinned",closed,closed
 8897a,8897,0,S,2 3 7 31 41,B2,,"accepted gaps: M2+C5; x_iv=('in', 3.984736175842622e-09); period:pinned",closed,closed
 8901a,8901,0,NS,2 3 23 43,B2,,"accepted gaps: M2+C5; x_iv=('in', 4.365683602288368e-09); period:pinned",closed,exception
-8901b,8901,1,NS,2 3 23 43,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8901b,8901,1,NS,2 3 5 7 23 31 41 43 191 227 263,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8901c,8901,0,NS,2 3 23 43,B2,,"accepted gaps: M2+C5; x_iv=('in', 8.411509962877731e-09); period:pinned",closed,exception
-8901d,8901,1,NS,2 3 23 43,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8901e,8901,1,NS,2 3 5 23 43,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8901f,8901,1,NS,2 3 23 43,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8901d,8901,1,NS,2 3 5 7 23 31 41 43 191 227 263,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8901e,8901,1,NS,2 3 5 7 23 31 41 43 191 227 263,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8901f,8901,1,NS,2 3 5 7 23 31 41 43 191 227 263,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8901g,8901,0,NS,2 3 23 43,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.5935334244273923e-08); period:pinned",closed,exception
 8905a,8905,1,S,2 3 5 7 13 137,JSW121|BSTW15,PREPRINT,,conditional,exception
 8913a,8913,1,S,2 3 5 7 2971,JSW121|BSTW15,PREPRINT,,conditional,exception
 8913b,8913,1,S,2 3 5 7 2971,JSW121|BSTW15,PREPRINT,,conditional,exception
 8913c,8913,0,S,2 3 2971,B2,,"accepted gaps: M2+C5; x_iv=('in', 7.203655487056675e-09); period:pinned",closed,closed
-8925a,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8925b,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8925a,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8925b,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8925c,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 7.710486413545197e-09); period:pinned",closed,exception
 8925d,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 5.091644573700504e-09); period:pinned",closed,exception
 8925e,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.1076356249848697e-08); period:pinned",closed,exception
 8925f,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.4110673041469126e-08); period:pinned",closed,exception
 8925g,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 4.020020997105869e-09); period:pinned",closed,exception
 8925h,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 6.560284547739114e-09); period:pinned",closed,exception
-8925i,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8925j,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8925i,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8925j,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8925k,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.5876128740061706e-09); period:pinned",closed,exception
-8925l,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8925m,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8925l,8925,1,NS,2 3 5 7 17 59 251,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8925m,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8925n,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 9.90988923452128e-09); period:pinned",closed,exception
 8925o,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 4.0311148201776334e-09); period:pinned",closed,exception
 8925p,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 7.301004483444228e-09); period:pinned",closed,exception
 8925q,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 3.0331574406696065e-09); period:pinned",closed,exception
 8925r,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 5.26394921603364e-09); period:pinned",closed,exception
 8925s,8925,0,NS,2 3 5 7 13 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.7045527675294568e-09); period:pinned",closed,exception
-8925t,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8925u,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8925v,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8925w,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8925x,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8925y,8925,1,NS,2 3 5 7 11 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8925z,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8925t,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8925u,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8925v,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8925w,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8925x,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8925y,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8925z,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8925ba,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 6.3095506109095285e-09); period:pinned",closed,exception
 8925bb,8925,0,NS,2 3 5 7 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 3.448234352055123e-09); period:pinned",closed,exception
-8925bc,8925,1,NS,2 3 5 7 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8925bc,8925,1,NS,2 3 5 7 11 17 29 31 59 61 251 971,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8929a,8929,1,S,2 3 5 7 8929,JSW121|BSTW15,PREPRINT,,conditional,exception
 8949a,8949,1,S,2 3 5 7 19 157,JSW121|BSTW15,PREPRINT,,conditional,exception
 8949b,8949,1,S,2 3 5 7 19 157,JSW121|BSTW15,PREPRINT,,conditional,exception
-8957a,8957,1,NS,2 13 53,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8957b,8957,1,NS,2 13 53,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8957c,8957,1,NS,2 13 53,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8957d,8957,1,NS,2 13 53,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8957a,8957,1,NS,2 5 13 19 31 43 53 107 131,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8957b,8957,1,NS,2 3 5 13 19 43 53,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8957c,8957,1,NS,2 5 13 19 31 43 53 107 131,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8957d,8957,1,NS,2 5 13 19 31 43 53 107 131,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8961a,8961,1,S,2 3 5 7 29 103,JSW121|BSTW15,PREPRINT,,conditional,exception
 8961b,8961,1,S,2 3 5 7 29 103,JSW121|BSTW15,PREPRINT,,conditional,exception
 8961c,8961,1,S,2 3 5 7 29 103,JSW121|BSTW15,PREPRINT,,conditional,exception
 8965a,8965,1,S,2 3 5 7 11 163,JSW121|BSTW15,PREPRINT,,conditional,exception
 8965b,8965,1,S,2 3 5 7 11 163,JSW121|BSTW15,PREPRINT,,conditional,exception
-8973a,8973,1,NS,2 3 997,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8973b,8973,1,NS,2 3 997,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8973a,8973,1,NS,2 3 5 7 23 59 71 83 997,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8973b,8973,1,NS,2 3 5 7 23 59 71 83 997,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8973e,8973,0,NS,2 3 997,B2,,"accepted gaps: M2+C5; x_iv=('in', 3.777774984474633e-09); period:pinned",closed,exception
 8973f,8973,0,NS,2 3 997,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.7089632021926652e-09); period:pinned",closed,exception
-8973g,8973,1,NS,2 3 997,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-8973h,8973,1,NS,2 3 997,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+8973g,8973,1,NS,2 3 5 7 23 59 71 83 997,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+8973h,8973,1,NS,2 3 5 7 23 59 71 83 997,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 8981a,8981,1,S,2 3 5 7 1283,JSW121|BSTW15,PREPRINT,,conditional,exception
 8985a,8985,1,S,2 3 5 7 599,JSW121|BSTW15,PREPRINT,,conditional,exception
 8985b,8985,1,S,2 3 5 7 599,JSW121|BSTW15,PREPRINT,,conditional,exception
@@ -2041,17 +2041,17 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 9765a,9765,0,NS,2 3 5 7 31,B2,,"accepted gaps: M2+C5; x_iv=('in', 5.157292572309964e-09); period:pinned",closed,exception
 9765b,9765,0,NS,2 3 5 7 31,B2,,"accepted gaps: M2+C5; x_iv=('in', 4.685152629321134e-09); period:pinned",closed,exception
 9765c,9765,0,NS,2 3 5 7 31,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.108446972478186e-08); period:pinned",closed,exception
-9765d,9765,1,NS,2 3 5 7 31,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9765e,9765,1,NS,2 3 5 7 31,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9765f,9765,1,NS,2 3 5 7 31,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9765g,9765,1,NS,2 3 5 7 31,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9765h,9765,1,NS,2 3 5 7 31,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9765i,9765,1,NS,2 3 5 7 31,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9765j,9765,1,NS,2 3 5 7 31,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9765k,9765,1,NS,2 3 5 7 31,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+9765d,9765,1,NS,2 3 5 7 17 19 29 31 67 251 719 1091,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9765e,9765,1,NS,2 3 5 7 17 19 29 31 67 251 719 1091,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9765f,9765,1,NS,2 3 5 7 17 19 29 31 67 251 719 1091,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9765g,9765,1,NS,2 3 5 7 17 19 29 31 67 251 719 1091,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9765h,9765,1,NS,2 3 5 7 17 19 29 31 67 251 719 1091,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9765i,9765,1,NS,2 3 5 7 17 19 29 31 67 251 719 1091,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9765j,9765,1,NS,2 3 5 7 17 19 29 31 67 251 719 1091,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9765k,9765,1,NS,2 3 5 7 17 19 29 31 67 251 719 1091,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 9765l,9765,0,NS,2 3 5 7 31,B2,,"accepted gaps: M2+C5; x_iv=('in', 7.916424100775979e-09); period:pinned",closed,exception
 9765m,9765,0,NS,2 3 5 7 31,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.4293384198605892e-08); period:pinned",closed,exception
-9765n,9765,1,NS,2 3 5 7 31,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+9765n,9765,1,NS,2 3 5 7 17 19 29 31 67 251 719 1091,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 9773a,9773,1,S,2 3 5 7 29 337,JSW121|BSTW15,PREPRINT,,conditional,exception
 9777a,9777,1,S,2 3 5 7 3259,JSW121|BSTW15,PREPRINT,,conditional,exception
 9777b,9777,1,S,2 3 5 7 3259,JSW121|BSTW15,PREPRINT,,conditional,exception
@@ -2073,9 +2073,9 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 9801g,9801,0,NS,2 3 11,B2,,"accepted gaps: M2+C5; x_iv=('in', 7.558919310428187e-09); period:pinned",closed,exception
 9801h,9801,0,NS,2 3 11,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.1842629566401517e-08); period:pinned",closed,exception
 9801i,9801,0,NS,2 3 11,B2,,"accepted gaps: M2+C5; x_iv=('in', 6.748925403952658e-09); period:pinned",closed,exception
-9801j,9801,1,NS,2 3 11,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9801k,9801,1,NS,2 3 7 11,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9801l,9801,1,NS,2 3 11,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+9801j,9801,1,NS,2 3 5 7 11 19 83 107 131,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9801k,9801,1,NS,2 3 5 7 11 19 83 107 131,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9801l,9801,1,NS,2 3 5 7 11 19 83 107 131,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 9805a,9805,0,S,2 3 5 37 53,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.2240049059972184e-08); period:pinned",closed,closed
 9805b,9805,0,S,2 3 5 37 53,B2,,"accepted gaps: M2+C5; x_iv=('in', 3.059653063094805e-09); period:pinned",closed,closed
 9805c,9805,0,S,2 3 5 37 53,B2,,"accepted gaps: M2+C5; x_iv=('in', 4.642985807142489e-09); period:pinned",closed,closed
@@ -2095,18 +2095,18 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 9849f,9849,0,NS,2 3 7 67,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.706870964406928e-08); period:pinned",closed,exception
 9849g,9849,0,NS,2 3 7 67,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.0954688971469143e-08); period:pinned",closed,exception
 9849h,9849,0,NS,2 3 7 67,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.013090039295702e-08); period:pinned",closed,exception
-9849i,9849,1,NS,2 3 7 67,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9849j,9849,1,NS,2 3 7 67,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+9849i,9849,1,NS,2 3 7 13 23 67 251,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9849j,9849,1,NS,2 3 7 13 23 67 251 311 383 503,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 9849k,9849,0,NS,2 3 7 67,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.4734025747173484e-09); period:pinned",closed,exception
 9849l,9849,0,NS,2 3 7 67,B2,,"accepted gaps: M2+C5; x_iv=('in', 4.054659192202969e-09); period:pinned",closed,exception
-9849m,9849,1,NS,2 3 5 7 67,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9849n,9849,1,NS,2 3 7 67,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+9849m,9849,1,NS,2 3 5 7 13 23 67 251 311 383 503,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9849n,9849,1,NS,2 3 5 7 13 23 67 251 311 383 503,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 9849o,9849,0,NS,2 3 7 67,B2,,"accepted gaps: M2+C5; x_iv=('in', 1.8471168737851765e-09); period:pinned",closed,exception
 9861a,9861,1,S,2 3 5 7 19 173,JSW121|BSTW15,PREPRINT,,conditional,exception
 9865a,9865,1,S,2 3 5 7 1973,JSW121|BSTW15,PREPRINT,,conditional,exception
 9873a,9873,0,NS,2 3 1097,B2,,"accepted gaps: M2+C5; x_iv=('in', 7.968914924819636e-09); period:pinned",closed,exception
-9873b,9873,1,NS,2 3 1097,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9873c,9873,1,NS,2 3 1097,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+9873b,9873,1,NS,2 3 5 7 23 47 59 71 1097,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9873c,9873,1,NS,2 3 5 7 23 47 59 71 1097,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 9885a,9885,1,S,2 3 5 7 659,JSW121|BSTW15,PREPRINT,,conditional,exception
 9889a,9889,1,S,2 3 5 7 11 29 31,JSW121|BSTW15,PREPRINT,,conditional,exception
 9889b,9889,1,S,2 3 5 7 11 29 31,JSW121|BSTW15,PREPRINT,,conditional,exception
@@ -2117,16 +2117,16 @@ class,N,r,type,P_C,generic_rule,gaps,inputs,generic_status,class_status
 9933b,9933,0,S,2 3 7 11 43,B2,,"accepted gaps: M2+C5; x_iv=('in', 6.47560370170399e-09); period:pinned",closed,closed
 9941a,9941,1,S,2 3 5 7 9941,JSW121|BSTW15,PREPRINT,,conditional,exception
 9945a,9945,0,NS,2 3 5 13 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 6.551856264957482e-09); period:pinned",closed,exception
-9945b,9945,1,NS,2 3 5 13 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+9945b,9945,1,NS,2 3 5 13 17 179 191 251 491 599,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 9945c,9945,0,NS,2 3 5 13 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 3.0033366394351676e-09); period:pinned",closed,exception
-9945d,9945,1,NS,2 3 5 7 13 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9945e,9945,1,NS,2 3 5 13 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9945f,9945,1,NS,2 3 5 13 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9945g,9945,1,NS,2 3 5 13 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
-9945h,9945,1,NS,2 3 5 13 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+9945d,9945,1,NS,2 3 5 7 13 17 179 191 251 491 599,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9945e,9945,1,NS,2 3 5 13 17 179 191 251 491 599,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9945f,9945,1,NS,2 3 5 13 17 179 191 251 491 599,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9945g,9945,1,NS,2 3 5 13 17 179 191 251 491 599,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
+9945h,9945,1,NS,2 3 5 13 17 179 191 251 491 599,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 9945i,9945,0,NS,2 3 5 13 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 2.8715192316516387e-09); period:pinned",closed,exception
 9945j,9945,0,NS,2 3 5 13 17,B2,,"accepted gaps: M2+C5; x_iv=('in', 5.179853427338318e-09); period:pinned",closed,exception
-9945k,9945,1,NS,2 3 5 13 17,C1,C1+GZ1+M1+M2+M3+M4+M4s,"R30 row missing (J_D, x_D)",E-INPUT,exception
+9945k,9945,1,NS,2 3 5 13 17 179 191 251 491 599,C1,C1+GZ1+M1+M2+M3+M4+M4s+Q1PIN,,conditional,exception
 9953a,9953,0,S,2 3 37 269,B2,,"accepted gaps: M2+C5; x_iv=('in', 4.262539307352654e-09); period:pinned",closed,closed
 9957a,9957,1,S,2 3 5 7 3319,JSW121|BSTW15,PREPRINT,,conditional,exception
 9965a,9965,1,S,2 3 5 7 1993,JSW121|BSTW15,PREPRINT,,conditional,exception

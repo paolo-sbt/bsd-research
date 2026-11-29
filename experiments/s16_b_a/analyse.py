@@ -34,7 +34,7 @@ def main():
                 cstat["otherline"] += 1
                 print("UNPARSED:", f, line[:200].rstrip())
     out = []; S = Counter(); fails = defaultdict(list)
-    kap_as_stated = Counter(); kap_nl = Counter(); calib = {1: [], -1: []}
+    kap_as_stated = Counter(); kap_nl = Counter(); calib = {1: [], -1: []}; PQ = defaultdict(Counter); CURV_NZ = set()
     for p in items:
         N, cls, l, q, k, al, fl, st = int(p[1]), p[2], int(p[3]), int(p[4]), int(p[5]), int(p[6]), p[7], p[8]
         cv = curves[(N, cls)]; qk = q ** k; nl = l + 1 - al
@@ -97,6 +97,13 @@ def main():
         row["A2n"] = int(a2n); row["A2_as_stated_k1"] = int(a2s)
         if base != 0 and len(calib[cv["sg"]]) < 50: calib[cv["sg"]].append((N, cls, l, q, okk))
         if not a2n: S["A2n_fail"] += 1; fails["A2n"].append(row)
+        tag = "q%d^%d" % (q, k)
+        PQ[tag]["tested"] += 1
+        if base != 0: PQ[tag]["rhs_nonzero"] += 1
+        if base != 0 and a2n: PQ[tag]["pass_rhs_nonzero"] += 1
+        if not a2n: PQ[tag]["fail"] += 1
+        if base != 0 and not a2s: PQ[tag]["as_stated_kappa1_fail"] += 1
+        if base != 0: CURV_NZ.add((N, cls))
         if base != 0 and a2n: S["A2n_pass_rhs_nonzero"] += 1
         if base != 0 and not a2s: S["A2_as_stated_fail_rhs_nonzero(k=1)"] += 1
         if base != 0:
@@ -106,6 +113,8 @@ def main():
     summ = {"files": len(files), "curves": dict(cstat), "curves_completed": len(ended), "counts": dict(S),
             "kappa_hits_as_stated(no n_l)": dict(kap_as_stated), "kappa_hits_with_n_l": dict(kap_nl),
             "calibration_first_50_by_sign_of_disc": {str(sg): {kp: sum(1 for c in calib[sg] if kp in c[4]) for kp in map(str, KAPPAS)} for sg in calib},
+            "by_modulus": {k: dict(v) for k, v in sorted(PQ.items())}, "curves_with_nonzero_item": len(CURV_NZ),
+            "evidence_log10_chance": -S["log10_chance_x1000"] / 1000.0,
             "n_fail": {k: len(v) for k, v in fails.items()}}
     print(json.dumps(summ, indent=1))
     for k, v in fails.items():
