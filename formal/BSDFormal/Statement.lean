@@ -3,7 +3,10 @@ Statement of the rank part of the Birch and Swinnerton-Dyer conjecture over ℚ,
 objects that Mathlib defines.
 
 * `WeierstrassCurve.LSeries` (Mathlib) is the L-series of `E` as a function `ℂ → ℂ`; it is
-  given by its Dirichlet series, which converges for `re s > 3/2`. Mathlib does not (yet)
+  given by its Dirichlet series, which converges for `re s > 3/2` (by the Hasse bound; Mathlib
+  does not prove this convergence, and `LSeries` is a `tsum` with junk value `0` where the series
+  does not converge, so `IsEntireExtension` would be unsatisfiable, never vacuous, if it
+  failed). Mathlib does not (yet)
   contain the analytic continuation of `L(E,s)` to `ℂ` (which follows from modularity), so
   the statement below quantifies over entire functions agreeing with the Dirichlet series
   on the half-plane of convergence. By the identity theorem such an extension is unique if
@@ -32,10 +35,12 @@ absolute convergence. -/
 def IsEntireExtension (E : WeierstrassCurve ℚ) (L : ℂ → ℂ) : Prop :=
   Differentiable ℂ L ∧ ∀ s : ℂ, 3 / 2 < s.re → L s = E.LSeries s
 
-/-- The rank part of BSD ("weak BSD") for `E`: the L-series of `E` has an entire extension
-whose order of vanishing at `s = 1` equals the Mordell–Weil rank, and the Mordell–Weil group
-has finite rank. -/
-def WeakBSD (E : WeierstrassCurve ℚ) : Prop :=
+/-- The rank part of BSD ("weak BSD") for an elliptic curve `E` (`Δ ≠ 0`): the Mordell–Weil
+group is finitely generated, and the L-series of `E` has an entire extension whose order of
+vanishing at `s = 1` equals the Mordell–Weil rank. The conjunct `Module.Finite` prevents the
+junk value `0` of `Module.finrank` on modules of infinite rank from making the statement
+vacuous. -/
+def WeakBSD (E : WeierstrassCurve ℚ) [E.IsElliptic] : Prop :=
   Module.Finite ℤ E.toAffine.Point ∧
   ∃ L : ℂ → ℂ, IsEntireExtension E L ∧ analyticOrderAt L 1 = (mwRank E : ℕ∞)
 

@@ -1,0 +1,233 @@
+-8 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-443 -50 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=25 tors=1 cp=1
+-871 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+1297 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-1735 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+2161 -50 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=5 tors=1 cp=5
+-2591 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-3028 -200 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=100 tors=1 cp=4
+-3455 -2 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=1 tors=1 cp=1
+3885 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+4317 -800 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=80 tors=1 cp=20
+-4747 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-5179 -8 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=4 tors=1 cp=4
+5608 -200 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=10 tors=1 cp=10
+-6035 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+6461 -3200 1 r0_ok_square 16 r=0 R=2 s=0 flag=- LO=320 tors=1 cp=20
+-6904 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-7336 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+7765 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+8197 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-8628 -18 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=9 tors=1 cp=1
+-9059 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-9487 -32 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=16 tors=1 cp=4
+-9912 -72 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=18 tors=1 cp=2
+10345 -200 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=20 tors=1 cp=20
+10776 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+11208 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+11644 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-12072 -128 1 r0_ok_square 16 r=0 R=2 s=0 flag=- LO=32 tors=1 cp=2
+12504 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-12932 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+13361 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+13785 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-14219 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+14649 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+15089 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-15515 -32 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=16 tors=1 cp=4
+15944 -1800 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=90 tors=1 cp=10
+16373 -200 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=20 tors=1 cp=20
+-16795 -338 1 r0_ok_square 169 r=0 R=0 s=0 flag=- LO=169 tors=1 cp=1
+-17231 -18 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=9 tors=1 cp=1
+-17668 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-18103 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-18527 -2 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=1 tors=1 cp=1
+18956 -800 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=80 tors=1 cp=20
+-19391 -8 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=4 tors=1 cp=4
+19820 -1800 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=180 tors=1 cp=20
+-20260 -98 1 r0_ok_square 49 r=0 R=0 s=0 flag=- LO=49 tors=1 cp=1
+20696 -800 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=40 tors=1 cp=40
+21117 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-21547 -288 1 r0_ok_square 36 r=0 R=0 s=2 flag=- LO=144 tors=1 cp=4
+-21979 -162 1 r0_ok_square 81 r=0 R=0 s=0 flag=- LO=81 tors=1 cp=1
+22413 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+22845 -50 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=5 tors=1 cp=5
+23272 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+23701 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-24135 -72 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=36 tors=1 cp=4
+24556 -5000 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=500 tors=1 cp=20
+24988 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+25417 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+25852 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+26277 -800 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=80 tors=1 cp=20
+-26715 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-27143 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-27579 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-28007 -8 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=4 tors=1 cp=4
+-28439 -8 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=4 tors=1 cp=4
+-28868 -8 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=4 tors=1 cp=4
+29292 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+29717 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-30155 -200 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=100 tors=1 cp=4
+30584 -800 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=40 tors=1 cp=10
+-31011 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+31448 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-31879 -2 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=1 tors=1 cp=1
+-32312 -72 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=18 tors=1 cp=2
+-32740 -2 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=1 tors=1 cp=1
+33164 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+33601 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+34033 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-34459 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-34895 -8 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=4 tors=1 cp=4
+-35323 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+35752 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+36185 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+36620 -11250 1 r0_ok_square 225 r=0 R=0 s=0 flag=- LO=1125 tors=1 cp=5
+37049 -2450 1 r0_ok_square 49 r=0 R=0 s=0 flag=- LO=245 tors=1 cp=5
+-37480 -648 1 r0_ok_square 81 r=0 R=0 s=0 flag=- LO=162 tors=1 cp=2
+37912 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+38341 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+38773 -1800 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=180 tors=1 cp=20
+39197 -1800 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=180 tors=1 cp=20
+-39639 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+40069 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-40503 -8 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=4 tors=1 cp=4
+-40935 -72 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=36 tors=1 cp=4
+-41359 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+41781 -9800 1 r0_ok_square 49 r=0 R=0 s=0 flag=- LO=980 tors=1 cp=20
+42220 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-42648 -200 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=50 tors=1 cp=2
+-43080 -72 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=18 tors=1 cp=2
+43509 -4050 1 r0_ok_square 81 r=0 R=0 s=0 flag=- LO=405 tors=1 cp=5
+-43944 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-44371 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+44809 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+45237 -20000 1 r0_ok_square 100 r=0 R=0 s=2 flag=- LO=2000 tors=1 cp=20
+-45659 -1458 1 r0_ok_square 729 r=0 R=0 s=0 flag=- LO=729 tors=1 cp=1
+46092 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-46515 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-46947 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+47381 -16200 1 r0_ok_square 81 r=0 R=0 s=0 flag=- LO=1620 tors=1 cp=20
+-47812 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+48245 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-48679 -18 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=9 tors=1 cp=1
+-49107 -578 1 r0_ok_square 289 r=0 R=0 s=0 flag=- LO=289 tors=1 cp=1
+-49535 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-49967 -8 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=4 tors=1 cp=4
+50396 -200 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=20 tors=1 cp=20
+50833 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-51259 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-51691 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-52120 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-52552 -32 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=8 tors=1 cp=2
+52981 -6050 1 r0_ok_square 121 r=0 R=0 s=0 flag=- LO=605 tors=1 cp=5
+53413 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-53855 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-54276 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-54712 -72 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=18 tors=1 cp=2
+55144 -800 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=40 tors=1 cp=10
+-55579 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+56005 -4050 1 r0_ok_square 81 r=0 R=0 s=0 flag=- LO=405 tors=1 cp=5
+56437 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-56867 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+57305 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+57736 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+58165 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-58591 -128 1 r0_ok_square 16 r=0 R=2 s=0 flag=- LO=64 tors=1 cp=4
+59033 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-59464 0 1 RAN_GE2_w+1 - r=0 R=2 s=0 flag=- -
+-59887 -338 1 r0_ok_square 169 r=0 R=0 s=0 flag=- LO=169 tors=1 cp=1
+-60312 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+60744 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-61172 0 1 RAN_GE2_w+1 - r=2 R=2 s=0 flag=- -
+-61604 -98 1 r0_ok_square 49 r=0 R=0 s=0 flag=- LO=49 tors=1 cp=1
+-62031 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-62459 -162 1 r0_ok_square 81 r=0 R=0 s=0 flag=- LO=81 tors=1 cp=1
+-62884 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+63317 -1250 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=125 tors=1 cp=5
+-63751 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+64177 -800 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=80 tors=1 cp=20
+-64615 -50 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=25 tors=1 cp=1
+65041 -200 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=20 tors=1 cp=20
+-65467 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-65896 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-66335 -50 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=25 tors=1 cp=1
+66764 -1250 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=125 tors=1 cp=5
+67196 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-67623 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-68055 -8 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=4 tors=1 cp=4
+-68487 -200 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=100 tors=1 cp=4
+68909 -2450 1 r0_ok_square 49 r=0 R=0 s=0 flag=- LO=245 tors=1 cp=5
+-69347 -128 1 r0_ok_square 16 r=0 R=2 s=0 flag=- LO=64 tors=1 cp=4
+-69780 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-70207 -50 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=25 tors=1 cp=1
+70636 -2450 1 r0_ok_square 49 r=0 R=0 s=0 flag=- LO=245 tors=1 cp=5
+-71067 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+71497 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+71933 -31250 1 r0_ok_square 625 r=0 R=0 s=0 flag=- LO=3125 tors=1 cp=5
+-72359 -8 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=4 tors=1 cp=4
+72793 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-73220 -512 1 r0_ok_square 64 r=0 R=2 s=0 flag=- LO=256 tors=1 cp=4
+73649 -800 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=80 tors=1 cp=80
+74073 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-74507 -18 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=9 tors=1 cp=1
+74937 -200 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=20 tors=1 cp=20
+-75367 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-75795 -128 1 r0_ok_square 16 r=0 R=2 s=0 flag=- LO=64 tors=1 cp=4
+-76227 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-76663 -162 1 r0_ok_square 81 r=0 R=0 s=0 flag=- LO=81 tors=1 cp=1
+77093 -2450 1 r0_ok_square 49 r=0 R=0 s=0 flag=- LO=245 tors=1 cp=5
+-77523 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-77955 -450 1 r0_ok_square 225 r=0 R=0 s=0 flag=- LO=225 tors=1 cp=1
+-78387 -800 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=400 tors=1 cp=16
+78812 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-79243 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+79672 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+80105 -2450 1 r0_ok_square 49 r=0 R=0 s=0 flag=- LO=245 tors=1 cp=5
+-80543 -8 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=4 tors=1 cp=4
+80977 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-81399 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+81833 -800 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=80 tors=1 cp=20
+-82259 -32 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=16 tors=1 cp=4
+82697 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-83128 -32 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=8 tors=1 cp=2
+83560 -1800 1 r0_ok_square 9 r=0 R=0 s=0 flag=- LO=90 tors=1 cp=10
+-83987 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+84421 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-84839 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+85276 -1250 1 r0_ok_square 25 r=0 R=0 s=0 flag=- LO=125 tors=1 cp=5
+-85715 -1152 1 r0_ok_square 144 r=0 R=2 s=0 flag=- LO=576 tors=1 cp=4
+-86143 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+86572 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+87005 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+87437 -200 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=20 tors=1 cp=20
+87864 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-88292 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-88727 0 1 RAN_GE2_w+1 - r=0 R=2 s=0 flag=- -
+-89160 -128 1 r0_ok_square 16 r=0 R=2 s=0 flag=- LO=32 tors=1 cp=2
+89593 -800 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=80 tors=1 cp=20
+90029 -39200 1 r0_ok_square 196 r=0 R=0 s=2 flag=- LO=3920 tors=1 cp=20
+90456 -3200 1 r0_ok_square 16 r=0 R=2 s=0 flag=- LO=160 tors=1 cp=10
+90888 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+91313 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+91752 -3200 1 r0_ok_square 16 r=0 R=2 s=0 flag=- LO=160 tors=1 cp=10
+-92179 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+92604 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-93032 -128 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=32 tors=1 cp=8
+-93463 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-93899 -32 1 r0_ok_square 4 r=0 R=0 s=2 flag=- LO=16 tors=1 cp=4
+-94331 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-94756 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+95196 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-95619 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-96055 -2 1 r0_ok_square 1 r=0 R=0 s=0 flag=- LO=1 tors=1 cp=1
+-96483 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-96920 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+97349 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+97781 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-98215 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -
+-98651 -128 1 r0_ok_square 16 r=0 R=2 s=0 flag=- LO=64 tors=1 cp=4
+-99071 0 1 RAN_GE2_w+1 - r=2 R=2 s=0 flag=- -
+-99499 -512 1 r0_ok_square 16 r=0 R=2 s=0 flag=- LO=256 tors=1 cp=16
+-99931 0 -1 w-1_L0_ok - r=1 R=1 s=0 flag=- -

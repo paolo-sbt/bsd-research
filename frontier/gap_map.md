@@ -20,24 +20,27 @@ Notation: $r_{\mathrm{an}}=\operatorname{ord}_{s=1}L(E,s)$, $r=\operatorname{ran
 
 ### G2-c and G6-c: what the computations establish
 
-For every one of the 64 687 curves of conductor $<10\,000$:
+For every one of the 64 687 curves of conductor $<10\,000$ (`data/summary.json`; labels as in
+the paper, Section 3):
 
-* **Rank** $r$ (KNOWN-THEOREM / unconditional computation): equal to the number of independent
-  generators, with the upper bound from 2-descent closing (64 504 curves), or from
-  Gross–Zagier–Kolyvagin when $r_{\mathrm{an}}\le1$ (183 curves where 2-descent does not close
-  because of 2-torsion in Sha).
-* **Analytic rank**: for $r_{\mathrm{an}}\in\{0,1\}$ the order is determined by the root
-  number together with a numerically non-zero value; for $r_{\mathrm{an}}=2$ the vanishing of
-  $L(E,1)$ is decided exactly by modular symbols (`data/modsym_rank_ge2.csv`) and $L'(E,1)=0$
-  by the functional equation, so $r_{\mathrm{an}}=2$ holds provided the numerically computed
-  $L''(E,1)\neq0$ (NUMERICALLY-VERIFIED). For the single curve with $r_{\mathrm{an}}=3$
-  (5077a1), $L'(E,1)=0$ is a theorem of Buhler–Gross–Zagier, not re-proved here.
-* **Weak BSD** therefore holds for each of these curves, with the rank-2 and rank-3 analytic
-  ranks resting on a numerical non-vanishing of the leading derivative (NUMERICALLY-VERIFIED).
-* **Strong BSD**: the quantity $\#\text{Ш}_{\mathrm{an}}$ computed from the formula is within
-  $2\times10^{-34}$ of a perfect square integer for every curve (NUMERICALLY-VERIFIED). For
-  $r_{\mathrm{an}}\le1$ this is consistent with, but does not by itself prove, the formula; for
-  $r_{\mathrm{an}}\ge2$ it is evidence only, since finiteness of Sha is unknown (G1).
+* **Rank** (NUMERICALLY-VERIFIED). The listed generators give the lower bound. The upper
+  bound comes from 2-descent (64 504 curves), or, for 183 curves of analytic rank 0 with
+  $\#\text{Ш}_{\mathrm{an}}\in\{16,64\}$, from the next item. The non-singularity of the
+  height matrix is tested in floating point.
+* **Analytic rank 0** (PROVEN-HERE, computer-assisted). $L(E,1)\neq0$ is decided exactly by
+  modular symbols for every isogeny class (`data/modsym_classes.csv`). With Gross–Zagier–
+  Kolyvagin this gives, for each of the 30 427 curves, $E(\mathbb{Q})$ finite and Sha finite.
+* **Analytic rank 1** (CONDITIONAL on a numerical value). $L(E,1)=0$ by the root number.
+  $L'(E,1)\neq0$ is numerical only, with every value $\ge 0.306$.
+* **Analytic rank 2**. $L(E,1)=0$ exactly by modular symbols and $L'(E,1)=0$ by the root
+  number (PROVEN-HERE). $L''(E,1)\neq0$ is numerical, with every value $\ge 0.759$
+  (NUMERICALLY-VERIFIED).
+* **Analytic rank 3**. For 5077a1, $L'(E,1)=0$ is the theorem of Buhler–Gross–Zagier, not
+  re-proved here.
+* **Leading term** (NUMERICALLY-VERIFIED). $\#\text{Ш}_{\mathrm{an}}$ is within
+  $2\times10^{-34}$ of a perfect square for every curve. For $r_{\mathrm{an}}\le1$ this is
+  consistent with the formula but does not prove it. For $r_{\mathrm{an}}\ge2$ it is evidence
+  only, since finiteness of Sha is unknown (G1).
 
 ## What would settle BSD, and why this repository does not
 

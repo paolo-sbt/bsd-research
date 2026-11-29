@@ -1,0 +1,74 @@
+{
+ "blocks": 229,
+ "blocks_expected": 490,
+ "conductor_max_done": 239999,
+ "curves": 1456781,
+ "curves_in_allbsd": 1456781,
+ "missing_from_ours": [],
+ "status": {
+  "ok": 1456781
+ },
+ "ok_by_analytic_rank": {
+  "0": 565649,
+  "1": 735678,
+  "2": 152651,
+  "3": 2802,
+  "4": 1
+ },
+ "rank_proof": {
+  "descent": 1448851,
+  "GZK": 7930
+ },
+ "sha_an_distribution_ok": {
+  "1": 1349823,
+  "4": 70156,
+  "9": 22335,
+  "16": 7667,
+  "25": 3782,
+  "36": 923,
+  "49": 918,
+  "64": 531,
+  "81": 209,
+  "100": 111,
+  "121": 128,
+  "144": 42,
+  "169": 52,
+  "196": 26,
+  "225": 14,
+  "256": 19,
+  "289": 12,
+  "324": 1,
+  "361": 3,
+  "400": 9,
+  "441": 3,
+  "484": 1,
+  "529": 4,
+  "576": 2,
+  "625": 1,
+  "676": 3,
+  "784": 2,
+  "841": 1,
+  "1681": 1,
+  "2209": 1,
+  "5625": 1
+ },
+ "max_relative_difference_vs_allbsd": {
+  "omega": 5.3126915819648715e-15,
+  "lstar": 5.08854885124824e-15,
+  "regulator": 1.486166912750348e-05,
+  "sha": 3.686070339208112e-10
+ },
+ "disagreements": [
+  [
+   "120054bc1",
+   "regulator:1.5e-05"
+  ],
+  [
+   "164411a1",
+   "regulator:3.7e-10;sha:3.7e-10"
+  ]
+ ],
+ "undetermined_labels": [],
+ "sha_not_square_labels": [],
+ "note": "numerical evidence; an entry in undetermined_labels or sha_not_square_labels is NOT a counterexample until certified by two independent implementations"
+}

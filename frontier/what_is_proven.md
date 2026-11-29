@@ -4,7 +4,7 @@ Each statement below carries exactly one label: **KNOWN-THEOREM** (proved, with 
 
 **Notation.** $E/\mathbb{Q}$ is an elliptic curve of conductor $N$, $L(E,s)$ its Hasse–Weil $L$-function, $r_{\mathrm{an}}=\operatorname{ord}_{s=1}L(E,s)$, $r=\operatorname{rank}E(\mathbb{Q})$, $\text{Ш}=\text{Ш}(E/\mathbb{Q})$ the Tate–Shafarevich group, $\rho_{E,p}$ and $\bar\rho_{E,p}$ the $p$-adic and mod-$p$ Galois representations. The $p$-part of the BSD formula means
 $$
-\operatorname{ord}_p\!\left(\frac{L^{(r)}(E,1)}{r!\,\Omega_E\,\operatorname{Reg}(E/\mathbb{Q})}\right)=\operatorname{ord}_p\!\left(\#\text{Ш}\cdot\prod_{\ell}c_\ell\right).
+\operatorname{ord}_p\!\left(\frac{L^{(r)}(E,1)}{r!\,\Omega_E\,\operatorname{Reg}(E/\mathbb{Q})}\right)=\operatorname{ord}_p\!\left(\frac{\#\text{Ш}\cdot\prod_{\ell}c_\ell}{\#E(\mathbb{Q})_{\mathrm{tors}}^{2}}\right).
 $$
 
 **Statement 0.** CONJECTURAL. (BSD.) $r=r_{\mathrm{an}}$, $\text{Ш}$ is finite, and the leading Taylor coefficient of $L(E,s)$ at $s=1$ is given by the formula above (with $\Omega_E$ the real period and $c_\ell$ the Tamagawa numbers, and the torsion factor $\#E(\mathbb{Q})_{\mathrm{tors}}^2$ in the denominator).
@@ -125,7 +125,9 @@ All statements below are taken from abstract pages that were opened.
 
 **Statement 14.1.** CONJECTURAL. For $E/\mathbb{Q}$ with $r_{\mathrm{an}}\ge2$: $r=r_{\mathrm{an}}$, $\text{Ш}$ is finite, and the BSD formula holds.
 
-**Statement 14.2.** KNOWN-THEOREM. (State of knowledge.) The finiteness of $\text{Ш}(E/\mathbb{Q})$ is known for $r_{\mathrm{an}}\le1$ (Sections 4, 6) and is open for $r_{\mathrm{an}}\ge2$. The introduction of a 2026 preprint states that there is "not even a single known example" of an elliptic curve over $\mathbb{Q}$ of rank two for which the finiteness of $\text{Ш}$ is known unconditionally; it cites for the partial results only $p$-primary vanishing criteria (Stein–Wuthrich and Coates–Liang–Sujatha) and gives no further source for the open status. That preprint itself proves only a criterion for $p^\infty$-parts of $\text{Ш}$ for rank-two CM curves at individual good ordinary primes $p$ and does not establish finiteness of $\text{Ш}$.
+**Statement 14.2.** KNOWN-THEOREM. The finiteness of $\text{Ш}(E/\mathbb{Q})$ is known for $r_{\mathrm{an}}\le1$ (Sections 4, 6).
+
+**Remark 14.3** (state of knowledge; a report on the literature, not a mathematical statement, so it carries no label). Finiteness of $\text{Ш}$ is open for $r_{\mathrm{an}}\ge2$. The introduction of a 2026 preprint states that there is "not even a single known example" of an elliptic curve over $\mathbb{Q}$ of rank two for which the finiteness of $\text{Ш}$ is known unconditionally; it cites for the partial results only $p$-primary vanishing criteria (Stein–Wuthrich and Coates–Liang–Sujatha) and gives no further source for the open status. That preprint itself proves only a criterion for $p^\infty$-parts of $\text{Ш}$ for rank-two CM curves at individual good ordinary primes $p$ and does not establish finiteness of $\text{Ш}$.
 - Reference: Banwait, *Second derivatives of $p$-adic $L$-functions and the Shafarevich–Tate group of rank-two CM elliptic curves*, arXiv:2609.08431 (2026) [banwait2026] (preprint).
 - Gap: the folklore statement ("no curve of analytic rank $\ge2$ is known to have finite $\text{Ш}$") appears to be still accurate as of that preprint, but its support is one recent introduction rather than a survey; it could not be checked against an independent survey. Whether $r=r_{\mathrm{an}}$ is known for individual curves with $r_{\mathrm{an}}\ge2$ was not verified and is not asserted.
 

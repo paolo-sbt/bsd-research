@@ -25,5 +25,6 @@
  },
  "max_sha_err_ok": 1.69e-34,
  "min_precision_agreement_digits_ok": 38,
+ "parity_mismatches_ok": 0,
  "sha256_csv": "a6a3654c4429e8811ed2c7b015ed76755439f636e07501a47e5c7917f9fd4b93"
 }

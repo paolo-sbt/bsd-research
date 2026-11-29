@@ -17,3 +17,4 @@ data/external/
 data/sweep/
 data/modsym/
 paper/*.xdv
+data/modsym_w*.log

@@ -1,8 +1,23 @@
 {
- "curves": 1146,
- "by_(r_an,vanishes)": {
-  "2,1": 1145,
-  "3,1": 1
+ "classes": 18420,
+ "errors": 1718,
+ "rank0": {
+  "classes": 14770,
+  "curves": 27122,
+  "vanishing": 0,
+  "nonvanishing": 14770
  },
- "errors": 0
+ "rank2": {
+  "classes": 1931,
+  "curves": 2333,
+  "vanishing": 1931,
+  "nonvanishing": 0
+ },
+ "rank3": {
+  "classes": 1,
+  "curves": 1,
+  "vanishing": 1,
+  "nonvanishing": 0
+ },
+ "inconsistent_with_numerical_rank": []
 }

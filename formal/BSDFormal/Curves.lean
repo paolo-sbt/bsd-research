@@ -1,7 +1,8 @@
 /-
-Machine-checked certificates for the curve data used in the paper: the Weierstrass models
-(minimal models from Cremona's tables), their discriminants, and the fact that the
-Mordell–Weil generators listed in the tables are nonsingular rational points.
+Machine-checked certificates for six example curves of the paper: their Weierstrass models
+(as listed in Cremona's tables, where they are global minimal models; minimality is not
+formalized here), their discriminants, and the fact that the Mordell–Weil generators listed
+in the tables for 37a1, 389a1 and 5077a1 are nonsingular rational points.
 -/
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 import Mathlib.Tactic.NormNum
@@ -71,7 +72,7 @@ theorem gens_E5077a1 :
   refine ⟨ns_of_eq hΔ ?_, ns_of_eq hΔ ?_, ns_of_eq hΔ ?_⟩ <;>
     (rw [Affine.equation_iff]; simp [E5077a1]; norm_num)
 
-/-- The rational points of `E37a1`, `E389a1`, `E5077a1` named above. -/
+/-- The generator `(0,0)` of `E37a1(ℚ)` as an element of the group of rational points. -/
 noncomputable def P37 : E37a1.toAffine.Point := .some _ _ gen_E37a1
 
 end Generators

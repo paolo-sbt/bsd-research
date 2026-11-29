@@ -79,6 +79,7 @@ def verify(item):
     label, ainvs, gens = item
     p = pari()
     from cysignals.alarm import alarm, cancel_alarm, AlarmInterrupt
+    from cysignals.signals import SignalError   # a PARI crash (e.g. in ellrank) is recorded, not fatal
     try:
         alarm(CURVE_TIMEOUT)
         E, r_an, lstar, reg, omega, tam, tors, sha, sha2 = compute(p, ainvs, gens, PREC_HI)
@@ -122,7 +123,8 @@ def verify(item):
                 "prec_agree_digits": agree, "rank_consistent": int(rank_ok), "rank_proof": rank_proof, "status": status}
     except AlarmInterrupt:
         return {"label": label, "ainvs": str(list(ainvs)), "status": "timeout"}
-    except Exception as exc:  # recorded, never silently dropped
+    except (Exception, SignalError) as exc:  # recorded, never silently dropped
+        cancel_alarm()
         return {"label": label, "ainvs": str(list(ainvs)), "status": f"error: {type(exc).__name__}: {str(exc)[:120]}"}
 
 

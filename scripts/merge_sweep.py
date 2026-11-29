@@ -20,6 +20,8 @@ summary = {
     "sha_an_distribution_ok": dict(sorted(sha.items())),
     "max_sha_err_ok": max((float(r["sha_err"]) for r in ok), default=0.0),
     "min_precision_agreement_digits_ok": min((int(r["prec_agree_digits"]) for r in ok), default=0),
+    # parity: (-1)^r must equal the root number (r = analytic rank = rank here)
+    "parity_mismatches_ok": sum(1 for r in ok if (-1) ** int(r["r_an"]) != int(r["root_number"])),
     "sha256_csv": hashlib.sha256(open("data/bsd_verification.csv", "rb").read()).hexdigest(),
 }
 json.dump(summary, open("data/summary.json", "w"), indent=1)
