@@ -1,10 +1,14 @@
-# Summary of the tables t_*.txt of TRACK_B/g (cwd: session folder or bsd-research; paths relative to this file)
-import glob, os, collections, math
+# Summary of the tables of TRACK_B/g (paths relative to this file).
+# usage: analyze_g.py [PATTERN [TABLEFILE]]   default PATTERN "t_[ds]*.txt" (first run), TABLEFILE table_g.md;
+# extension, part A: analyze_g.py "t_ext_*.txt" table_ext.md
+import glob, os, collections, math, sys
+PAT = sys.argv[1] if len(sys.argv) > 1 else "t_[ds]*.txt"
+TAB = sys.argv[2] if len(sys.argv) > 2 else "table_g.md"
 ev1 = 0.0; ev2 = 0.0
 here = os.path.dirname(os.path.abspath(__file__))
 C = {}; S = []; I = collections.defaultdict(list); A = []; warn = []
 dupS = collections.defaultdict(list)
-for fn in sorted(glob.glob(os.path.join(here, "t_*.txt"))):
+for fn in sorted(glob.glob(os.path.join(here, PAT))):
     skip = False
     for ln in open(fn):
         p = ln.replace(" E-", "E-").split()
@@ -75,4 +79,4 @@ print("\n".join(out))
 T = ["| class | Sha_an | tors | Tam | comp | q=5 | q=7 | q=11 | q=13 |", "|---|---|---|---|---|---|---|---|---|"]
 for k in sorted(meta, key=lambda k: (int(meta[k][0]), int(k[0]), k[1])):
     T.append("| " + " | ".join([k[0] + k[1]] + list(meta[k]) + [cells[k].get(q, "-") for q in ("5", "7", "11", "13")]) + " |")
-open(os.path.join(here, "table_g.md"), "w").write("\n".join(T) + "\n")
+open(os.path.join(here, TAB), "w").write("\n".join(T) + "\n")

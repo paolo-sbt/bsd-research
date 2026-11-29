@@ -70,6 +70,8 @@ def parse(fn):
             continue
         if w[0] == "HYP":
             d["label"], d["q"] = w[1], int(w[2]); d["hyp"] = line.strip()
+            m = re.search(r"tam=(\d+)", line); d["tam"] = int(m.group(1))
+            m = re.search(r"discsign=(-?1)", line); d["ds"] = int(m.group(1)) if m else 0
         elif w[0] in ("DROP", "FAIL"):
             d["label"], d["q"] = w[1], int(w[2]); d["status"] = w[0]; d["notes"].append(line.strip())
         elif w[0] == "PRIME":
@@ -109,7 +111,7 @@ def main():
     T.write("label\tq\tl1\tl2\tl3\tM\tdelta3\tdet3\tDelta\tDelta_over_uuu\n")
     P.write("label\tq\tkind\tprimes\tdelta\n")
     tot = dict(pairs_eq=0, e0s=0, e0s_bad=0, e0p=0, e0p_bad=0, e1=0, e1_bad=0, e1_zero=0, rel=0, rel_bad=0,
-               xc=0, xc_bad=0, par=0, par_bad=0, drop=0, fail=0, e3_const=0, e3_tested=0)
+               xc=0, xc_bad=0, e3p=0, e3p_bad=0, e3p_log10=0.0, par=0, par_bad=0, drop=0, fail=0, e3_const=0, e3_tested=0)
     logp = {}
     import math
     log10p = 0.0
@@ -167,6 +169,13 @@ def main():
                 uu = d["u"][tr[0]] * d["u"][tr[1]] * d["u"][tr[2]] % q
                 if uu and min(d["u"][l] for l in tr) >= 0:
                     r3 = Delta[tr] * pow(uu, -1, q) % q; ratio3.add(r3)
+                    if d.get("ds"):
+                        pred = d["tam"] * (1 if d["ds"] > 0 else pow(2, -1, q)) % q
+                        tot["e3p"] += 1
+                        if r3 != pred:
+                            tot["e3p_bad"] += 1; anomalies.append("%s q=%d E3prime FAILS %s: quotient %d predicted %d" % (lab, q, tr, r3, pred))
+                        else:
+                            tot["e3p_log10"] -= math.log10(q - 1)
             T.write("%s\t%d\t%d\t%d\t%d\t%d\t%d\t%d\t%s\t%s\n" % (lab, q, tr[0], tr[1], tr[2], tr[0] * tr[1] * tr[2], de, dt, Dl, r3))
         # E2 relations
         groups = {}
@@ -193,8 +202,8 @@ def main():
         if len(Delta) >= 2:
             tot["e3_tested"] += 1; tot["e3_const"] += (len(ratio3) == 1)
         tot["pairs_eq"] += 1
-        S.write("RUN %s q=%d primes=%s phi=%s u=%s nonzero_det=%d/%d relations=%d violated=%d indep=%d log10p=%.2f bad_ratios=%s Delta/uuu=%s %s\n" % (
-            lab, q, L, [d["phi"][l] for l in L], [d["u"][l] for l in L], len(Delta), len(trip), nrel, nbad, len(inv), lp,
+        S.write("RUN %s q=%d tam=%d discsign=%d primes=%s phi=%s u=%s nonzero_det=%d/%d relations=%d violated=%d indep=%d log10p=%.2f bad_ratios=%s Delta/uuu=%s %s\n" % (
+            lab, q, d.get("tam", 0), d.get("ds", 0), L, [d["phi"][l] for l in L], [d["u"][l] for l in L], len(Delta), len(trip), nrel, nbad, len(inv), lp,
             sorted(set(badr)), sorted(ratio3), d.get("time", "")))
     S.write("TOTAL %s\n" % tot)
     S.write("EVIDENCE log10(chance probability, clean pairs only) = %.2f\n" % log10p)

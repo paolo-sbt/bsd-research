@@ -92,3 +92,37 @@ Other incidents: (1) request R47 was submitted with malformed shard names (a she
 - Surjectivity criterion and the attribution of E0/E1 are not backed by a dossier file. Literature request: Serre's criterion for the mod-q image (exact statement), and the sources listed in section (d) of the plan.
 - The relations of E2 are tested only among triples with det_3 != 0 and delta_3 != 0.
 - No statement here is proved.
+
+## Extension (20:10Z)
+
+### Statement fixed before the extension runs
+
+(First written at 20:09Z, before request R55 was queued; the report generator then overwrote this file, and the same text was restored at 20:13Z while R55 was still queued and no extension output existed.)
+
+**E3' (CONJECTURE, tested out of sample).** Setting and notation of E2 and E3 above (E optimal of rank 3; q not dividing N * #tors * Tam * Sha_an, surjective mod q; half sum delta_3 over 1 <= a < M/2; u_l from the non-reduced Tate pairing with the same T_l, G_l, g_l). For every admissible triple with det_3 != 0:
+delta_3(l_1,l_2,l_3) = K(E) * u_{l_1} u_{l_2} u_{l_3} * det_3^2 in F_q, with K(E) = Tam(E) if disc(E) > 0 and K(E) = Tam(E)/2 if disc(E) < 0.
+(The 14 curves of the first run all have trivial torsion and Sha_an = 1, so the statement is silent on how torsion or Sha_an would enter; curves with nontrivial torsion or Sha_an > 1 would be reported separately and count neither for nor against E3'.)
+Test: every new curve (not among the 14 above), every triple with det_3 != 0 and delta_3 != 0; one failing triple with verified hypotheses refutes E3'. Evidence: one event of chance 1/(q-1) per such triple. The 24 pairs of the first run are the discovery sample and are not counted.
+New in the extension: the table index now covers non-squarefree conductors (class (g, e mod N/g), g | N, gcd(e, g, N/g) = 1; checked in every run by the 24 spot values against `mseval`).
+
+### Second extension step, fixed at 21:20Z before it runs
+
+Reason: `msfromell` exceeds the 3600 MB stack cap for almost every rank-3 conductor above 27000, so only two new curves could be computed (results below). To get more out-of-sample tests of E3' with both signs of the discriminant and Tam > 1, E3' is also tested on the 16 computable curves at primes q not used for that curve before (q = 11 and 13, four smallest admissible primes, the four triples, M_max = 3*10^9). These are new pairs (E, q) and new primes l, but NOT new curves; they are reported separately from the new-curve test. Same prediction K(E) = Tam if disc > 0, Tam/2 if disc < 0, same refutation rule.
+
+### Results of the first extension step (request R55, ended 21:18Z)
+
+Run: all rank-3 classes (curve number 1) with N < 45000 that had no triple sums yet, every conductor (non-squarefree included), q in {5, 7, 11}, 5 smallest admissible primes, M_max = 2.5*10^9, stack cap 3600 MB. Outputs: `bsd-research/research/experiments/TRACK_B/e/out_ext/`, tables `ext_triples.tsv`, `ext_pairs.tsv`, `ext_summary.txt`.
+- Computed: 3 pairs (E, q) on 2 new curves, **27773a1 (q = 7) and 28571a1 (q = 5 and q = 7)**. Both have prime conductor, Tam = 1, trivial torsion, Sha_an = 1, negative discriminant.
+- Not computed: 83 pairs failed because `msfromell` overflowed the 3600 MB stack (after such a failure the other q of that class were skipped); 27 pairs dropped for M_max; 14 dropped because q divides N*tors*Tam*Sha_an. No non-squarefree conductor could be computed (all overflowed), so the new index was exercised by no completed run: it is implemented but UNTESTED.
+- E0: 15 one-prime and 30 two-prime sums, all 0. E1: 30 triples, 5 with det_3 = 0, no exception. E2: 17 relations checked, 0 violated (10 independent, chance probability 10^-7.4). With the first run: 28 pairs (E, q) on 16 curves, 174 relations, 0 violated, chance probability 10^-71.8.
+- **E3' on new curves: holds on 25 of 25 triples** (27773a1 q=7: 9 triples, quotient 4 = 1/2 mod 7; 28571a1 q=5: 7 triples, quotient 3 = 1/2 mod 5; 28571a1 q=7: 9 triples, quotient 4 = 1/2 mod 7); chance probability under the null model 10^-18.2. LIMIT, stated plainly: both new curves have Tam = 1 and disc < 0, so on new curves only the case K = 1/2 was tested out of sample; the cases disc > 0 and Tam > 1 rest on the discovery sample alone (and on the second step below, which uses old curves).
+
+### Second extension step: NOT RUN
+
+Request R60 (E3' at q = 11, 13 on the computable curves) never obtained a queue slot before its own 22:00Z stop and was cancelled unstarted at 21:58Z. There is no data for it; nothing above depends on it.
+
+### Verdicts after the extension
+
+- E0, E1, E2: CONSISTENT (28 pairs (E, q), 16 curves, all of squarefree conductor below 28600; 174 relations, 0 violated; chance probability 10^-71.8, which measures internal consistency, not breadth).
+- E3' (pre-registered): CONSISTENT on the out-of-sample curves 27773a1 and 28571a1 (25 of 25 triples, 10^-18.2), which test only the case Tam = 1, disc < 0 (K = 1/2). Not tested out of sample: disc > 0, Tam > 1. Not tested at all: nontrivial torsion, Sha_an > 1, non-squarefree conductor, q dividing Tam. E3' therefore stays a conjecture supported by 14 discovery curves (all cases Tam in {1, 2, 4} seen there, 205 triples) and 2 confirmation curves.
+- Obstacle for a wider sample: memory of `msfromell` on an 8 GB machine (a table of the plus symbol computed by another method, or a larger machine, would remove it; the summation itself costs under a minute per pair).

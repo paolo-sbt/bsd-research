@@ -28,7 +28,7 @@ v0 = "CONSISTENT (no exception)" if tot["e0s_bad"] + tot["e0p_bad"] == 0 else "E
 v1 = "CONSISTENT (no exception)" if tot["e1_bad"] == 0 else "EXCEPTIONS FOUND (see anomalies)"
 rows = []
 for x in runs:
-    m = re.match(r"RUN (\S+) q=(\d+) primes=(\[.*?\]) phi=(\[\[.*?\]\]) u=(\[.*?\]) nonzero_det=(\S+) relations=(\d+) violated=(\d+) indep=(\d+) log10p=(\S+) bad_ratios=(\[.*?\]) Delta/uuu=(\[.*?\]) TIME gp=(\S+) sum=(\S+)", x)
+    m = re.match(r"RUN (\S+) q=(\d+) tam=\d+ discsign=-?\d+ primes=(\[.*?\]) phi=(\[\[.*?\]\]) u=(\[.*?\]) nonzero_det=(\S+) relations=(\d+) violated=(\d+) indep=(\d+) log10p=(\S+) bad_ratios=(\[.*?\]) Delta/uuu=(\[.*?\]) TIME gp=(\S+) sum=(\S+)", x)
     rows.append(m.groups())
 def tam(lab, q):
     m = re.search(r"tam=(\d+)", open(os.path.join(HERE, "out", "%s_q%s.out" % (lab, q))).read())
@@ -91,6 +91,10 @@ d = dict(tot, npairs=len(runs), dm=dm, dn=dn, dh=dh, dp=dp, nfail=len(fails), ta
          n3=len(r3), r3one=r3one, e3lp=e3lp, anom="\n".join(anom))
 text = body % d
 open(os.path.join(HERE, "REPORT.md"), "w").write("# Track B (e): rank 3, three-prime derivative numbers - REPORT\n\n" + text)
-open(os.path.join(HERE, "..", "..", "..", "s16", "TRACK_B_E.md"), "w").write(
+_wp = os.path.join(HERE, "..", "..", "..", "s16", "TRACK_B_E.md")
+_old = open(_wp).read() if os.path.exists(_wp) else ""
+_ext = _old[_old.index("\n## Extension"):] if "\n## Extension" in _old else ""
+open(_wp, "w").write(_ext if False else 
     "# Track B (e): E0, E1, E2 at rank 3 (three-prime derivative numbers)\n\nData, scripts and tables: `bsd-research/research/experiments/TRACK_B/e/` (`REPORT.md` there has the same content).\n\n" + text)
+open(_wp, "a").write(_ext)
 print(v0, "|", v1, "|", v2, "| E3 ones", r3one, "of", len(r3))

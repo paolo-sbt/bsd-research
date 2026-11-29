@@ -1,57 +1,60 @@
 {
- "files": 15,
+ "files": 32,
  "curves": {
-  "ok": 243
+  "ok": 911
  },
- "curves_completed": 243,
+ "curves_completed": 911,
  "counts": {
-  "items": 14200,
-  "A1_tested": 14200,
-  "G0_tested": 11752,
-  "A2_tested": 10418,
-  "A2_rhs_nonzero": 9129,
-  "A2_rhs_unit": 8993,
-  "A2_rhs_nonzero_sg+1": 3857,
-  "A2n_pass_rhs_nonzero": 9129,
-  "log10_chance_x1000": 8863220,
-  "A2_as_stated_fail_rhs_nonzero(k=1)": 7625,
-  "height_undefined(q|c*o)": 2448,
-  "A2_rhs_nonzero_sg-1": 5272,
-  "A2_outside_hyp": 1334,
-  "control_N_tested": 1317,
-  "control_N_rhs_nonzero": 1155,
-  "control_L_tested": 17,
-  "control_L_rhs_nonzero": 14
+  "items": 53218,
+  "A1_tested": 53195,
+  "G0_tested": 43444,
+  "A2_tested": 36920,
+  "A2_rhs_nonzero": 32325,
+  "A2_rhs_unit": 31854,
+  "A2_rhs_nonzero_sg+1": 12775,
+  "A2n_pass_rhs_nonzero": 32325,
+  "log10_chance_x1000": 31454388,
+  "A2_as_stated_fail_rhs_nonzero(k=1)": 27136,
+  "height_undefined(q|c*o)": 9774,
+  "A2_rhs_nonzero_sg-1": 19550,
+  "A2_outside_hyp": 6524,
+  "control_N_tested": 6432,
+  "control_N_rhs_nonzero": 5528,
+  "control_L_tested": 78,
+  "control_L_rhs_nonzero": 65,
+  "control_NL_tested": 14,
+  "control_NL_rhs_nonzero": 11,
+  "A1_outside_hyp": 23
  },
  "kappa_hits_as_stated(no n_l)": {
-  "sg+1:1": 595,
-  "sg+1:-4": 601,
-  "sg+1:-1/4": 550,
-  "sg+1:1/2": 524,
-  "sg+1:-2": 524,
-  "sg+1:4": 574,
-  "sg+1:2": 619,
-  "sg+1:-1/2": 670,
-  "sg+1:-1": 581,
-  "sg+1:1/4": 541,
-  "sg-1:-2": 737,
-  "sg-1:1/2": 772,
-  "sg-1:-1/4": 950,
-  "sg-1:1": 909,
-  "sg-1:1/4": 763,
-  "sg-1:2": 818,
-  "sg-1:-4": 862,
-  "sg-1:-1/2": 761,
-  "sg-1:-1": 744,
-  "sg-1:4": 798
+  "sg+1:1": 1931,
+  "sg+1:-4": 1865,
+  "sg+1:-1/4": 1834,
+  "sg+1:1/2": 1775,
+  "sg+1:-2": 1757,
+  "sg+1:4": 1894,
+  "sg+1:2": 2081,
+  "sg+1:-1/2": 2224,
+  "sg+1:-1": 1839,
+  "sg+1:1/4": 1769,
+  "sg-1:-2": 2796,
+  "sg-1:1/2": 2936,
+  "sg-1:-1/4": 3470,
+  "sg-1:1": 3258,
+  "sg-1:1/4": 2733,
+  "sg-1:2": 2924,
+  "sg-1:-4": 3213,
+  "sg-1:-1/2": 2877,
+  "sg-1:-1": 2640,
+  "sg-1:4": 2908
  },
  "kappa_hits_with_n_l": {
-  "sg+1:1": 3857,
-  "sg+1:-4": 1113,
-  "sg+1:-1/4": 1113,
-  "sg-1:-2": 1584,
-  "sg-1:1/2": 5272,
-  "sg-1:4": 1236
+  "sg+1:1": 12775,
+  "sg+1:-4": 3626,
+  "sg+1:-1/4": 3626,
+  "sg-1:-2": 5609,
+  "sg-1:1/2": 19550,
+  "sg-1:4": 4750
  },
  "calibration_first_50_by_sign_of_disc": {
   "1": {
@@ -81,50 +84,50 @@
  },
  "by_modulus": {
   "q11^1": {
-   "tested": 1818,
-   "rhs_nonzero": 1650,
-   "pass_rhs_nonzero": 1650,
-   "as_stated_kappa1_fail": 1501
+   "tested": 6522,
+   "rhs_nonzero": 5932,
+   "pass_rhs_nonzero": 5932,
+   "as_stated_kappa1_fail": 5380
   },
   "q13^1": {
-   "tested": 1878,
-   "rhs_nonzero": 1745,
-   "pass_rhs_nonzero": 1745,
-   "as_stated_kappa1_fail": 1602
+   "tested": 6850,
+   "rhs_nonzero": 6356,
+   "pass_rhs_nonzero": 6356,
+   "as_stated_kappa1_fail": 5786
   },
   "q5^1": {
-   "tested": 3246,
-   "rhs_nonzero": 2630,
-   "pass_rhs_nonzero": 2630,
-   "as_stated_kappa1_fail": 1870
+   "tested": 11202,
+   "rhs_nonzero": 8999,
+   "pass_rhs_nonzero": 8999,
+   "as_stated_kappa1_fail": 6451
   },
   "q5^2": {
-   "tested": 453,
-   "rhs_nonzero": 431,
-   "pass_rhs_nonzero": 431,
-   "as_stated_kappa1_fail": 394
+   "tested": 1577,
+   "rhs_nonzero": 1502,
+   "pass_rhs_nonzero": 1502,
+   "as_stated_kappa1_fail": 1375
   },
   "q5^3": {
-   "tested": 156,
-   "rhs_nonzero": 156,
-   "pass_rhs_nonzero": 156,
-   "as_stated_kappa1_fail": 147
+   "tested": 541,
+   "rhs_nonzero": 535,
+   "pass_rhs_nonzero": 535,
+   "as_stated_kappa1_fail": 510
   },
   "q7^1": {
-   "tested": 2499,
-   "rhs_nonzero": 2154,
-   "pass_rhs_nonzero": 2154,
-   "as_stated_kappa1_fail": 1773
+   "tested": 8917,
+   "rhs_nonzero": 7722,
+   "pass_rhs_nonzero": 7722,
+   "as_stated_kappa1_fail": 6426
   },
   "q7^2": {
-   "tested": 368,
-   "rhs_nonzero": 363,
-   "pass_rhs_nonzero": 363,
-   "as_stated_kappa1_fail": 338
+   "tested": 1311,
+   "rhs_nonzero": 1279,
+   "pass_rhs_nonzero": 1279,
+   "as_stated_kappa1_fail": 1208
   }
  },
- "curves_with_nonzero_item": 243,
- "evidence_log10_chance": -8863.22,
+ "curves_with_nonzero_item": 911,
+ "evidence_log10_chance": -31454.388,
  "n_fail": {},
  "failures": {}
 }

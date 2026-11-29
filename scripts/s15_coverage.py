@@ -58,6 +58,19 @@ SEC_RULES = {"A1", "A3", "A4", "B2", "C1", "C10", "CM1i"}
 RESOLVED_BY_CERT = {"M1", "M3"}
 # gap id of the period formulas (AGM) behind every certificate that resolves M1 and M3
 PERIOD_GAP = "C5"
+# S16 saturation (data/s16_sat): a rank 1 row whose k and q_1 are pinned with a certified saturation and height
+# enclosure drops M4, M4s, Q1PIN; it keeps R1CLEM + TH0 (Lemma R1c is proved under TH0), P1 (contract of
+# ellratpoints) and, when the discriminant is negative (the pinned values use the area), C5A.
+SAT_DROP = {"M4", "M4s", "Q1PIN"}
+SAT_ADD = ["R1CLEM", "TH0", "P1"]
+
+
+def sat_gaps(gaps, disc_neg):
+    out = [g for g in gaps if g not in SAT_DROP]
+    for g in SAT_ADD + (["C5A"] if disc_neg else []):
+        if g not in out:
+            out.append(g)
+    return out
 
 
 def drop_cert(gaps, cert):
@@ -136,7 +149,7 @@ def accept_gaps(status, rule, gaps, accepted):
     P2r0 never closes. Returns (status, remaining gaps, accepted ids used)."""
     if status != "conditional" or not gaps:
         return status, gaps, []
-    if rule.startswith("P2") and rule not in ("P2r0", "P2r0e"):
+    if rule.startswith("P2") and rule not in ("P2r0", "P2r0e", "P2r1"):
         return status, gaps, []
     if all(g in accepted for g in gaps):
         return "closed", [], list(gaps)
@@ -169,6 +182,22 @@ class Inputs:
                         dst.setdefault(r["class"], []).append(
                             (int(r["D"]), int(r["I"]), int(r["sat_below"] or 0),
                              float(r["sat_index"]) if r["sat_index"] else 0.0, q1))
+        # S16 saturation tables (scripts/s16_sat_merge.py); absent files change nothing
+        self.sat, self.satD, self.ixsat = {}, {}, {}
+        sdir = os.environ.get("S16_SAT_DIR", "bsd-research/data/s16_sat")
+        if os.path.exists(os.path.join(sdir, "sat_all.csv")) and os.path.exists(os.path.join(sdir, "sat_all_D.csv")):
+            self.sat = {r["class"]: r for r in read_csv(os.path.join(sdir, "sat_all.csv"))}
+            for r in read_csv(os.path.join(sdir, "sat_all_D.csv")):
+                sr = self.sat.get(r["class"])
+                if sr and sr["sat_cert"] == "1" and r.get("k") and r.get("j"):
+                    self.satD.setdefault(r["class"], {})[int(r["D"])] = (int(r["k"]), int(r["j"]))
+            for c, dd in self.satD.items():
+                old = {t[0]: t for t in self.ix.get(c, [])}
+                new = []
+                for D, (k, j) in sorted(dd.items(), key=lambda t: -t[0]):
+                    sb = old[D][2:4] if D in old else (0, 0.0)
+                    new.append([D, k, sb[0], sb[1], j])
+                self.ixsat[c] = new       # completed with q_1 = (j, g) in run_class once g is known
         self.p2 = {r["class"]: r for r in read_csv(os.path.join(small_dir, "p2_r0.csv"))}
         self.p2_present = os.path.exists(os.path.join(small_dir, "p2_r0.csv"))
         self.accepted = read_accepted(os.path.join(small_dir, "accepted_gaps.txt"))
@@ -398,6 +427,20 @@ def decide(I, hgrow, p, d):
     if p == 2:
         c = I["cls"]
         row = I["p2"].get(c)
+        sr = I.get("satrow")
+        if I["r"] == 1 and sr is not None:
+            ok = (sr["sat_cert"] == "1" and sr["p2_rule"] == "P2r1" and I["sel_ok"] and I["curve1"] and I["w"] == -1
+                  and I["sel_s"] == "0" and sr["ord2_San"] == "0" and sr["theta_excl"] == "1")
+            if sr["p2_rule"] == "anomaly":
+                out.update(code="anomaly", level="open", note="2-part rank 1: " + sr["p2_why"])
+            elif ok:
+                g = ["R1CLEM", "TH0", "P1", "C5"] + (["C5A"] if I["disc_neg"] else [])
+                out.update(rule="P2r1", status="conditional", gaps=g,
+                           hyp="r=1, saturation+height certified (s16_sat), k and j pinned, r2=1, s=0, ord_2 S_an=0")
+            else:
+                out.update(code="E-P2", level="open", note="2-part rank 1: " + (sr["p2_why"] or sr["sat_fail"] or
+                           ("pending" if sr["p2_rule"] == "pending" else "not P2r1")))
+            return out
         if row is None:
             out.update(code="E-INPUT" if not I["p2_present"] else "E-P2", level="open",
                        note="2-part: p2_r0.csv missing" if not I["p2_present"]
@@ -616,6 +659,8 @@ def heegner_rule(I, hgrow, p, d, out, v_an, cm, kr, c10=False):
         # (Remark 3 of Lemma GZ1), and the height window rests on M4s
         if r == 1 and not c10 and not q1ok:
             g.append("Q1PIN")
+        if r == 1 and not c10 and q1ok and I.get("satcls"):
+            g = sat_gaps(g, I["disc_neg"])
         if c10:
             assert "C10" in g and "GZ1" not in g
         return g
@@ -722,6 +767,8 @@ def generic_row(I, hgrow, P):
     g = cg("C1")
     if not any(t[4] for t in (I.get("ixc") or [])):
         g.append("Q1PIN")
+    elif I.get("satcls"):
+        g = sat_gaps(g, I["disc_neg"])
     return "C1", g, "", "conditional"
 
 
@@ -738,6 +785,13 @@ def run_class(pari, c, inp):
     lbr = inp.lb[c]
     I = invariants(pari, c, lbr, inp)
     I["cls"], I["p2"], I["p2_present"] = c, inp.p2, inp.p2_present
+    I["disc_neg"] = int(pari.sign(I["E0"].disc())) < 0
+    I["satrow"] = inp.sat.get(c)
+    I["sel_s"] = (inp.sel.get(c) or {}).get("s", "")
+    I["satcls"] = False
+    if c in inp.satD and I["sel_ok"] and I["sel_g"] and I["curve1"] and I["r"] == 1:
+        I["ixc"] = [(D, k, sb, si, (j, I["sel_g"])) for D, k, sb, si, j in inp.ixsat[c]]
+        I["satcls"] = True
     E0 = I["E0"]
     cache = {}
     def ap(p):

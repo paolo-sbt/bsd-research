@@ -11,6 +11,7 @@ KAPPAS = [Fraction(a, b) * s for a, b in [(1, 1), (2, 1), (1, 2), (4, 1), (1, 4)
 def main():
     write = "--write" in sys.argv
     files = [f for f in sys.argv[1:] if not f.startswith("--")]
+    nlo = min([int(a[6:]) for a in sys.argv if a.startswith("--nlo=")] + [10**9]) if any(a.startswith("--nlo=") for a in sys.argv) else 0
     curves = {}; items = []; cstat = Counter(); ended = set()
     for f in files:
         for line in open(f):
@@ -35,6 +36,10 @@ def main():
                 print("UNPARSED:", f, line[:200].rstrip())
     out = []; S = Counter(); fails = defaultdict(list)
     kap_as_stated = Counter(); kap_nl = Counter(); calib = {1: [], -1: []}; PQ = defaultdict(Counter); CURV_NZ = set()
+    items = [p for p in items if int(p[1]) >= nlo]
+    if nlo:
+        cstat = Counter(v["status"] for k, v in curves.items() if k[0] >= nlo)
+        ended = set(k for k in ended if k[0] >= nlo)
     for p in items:
         N, cls, l, q, k, al, fl, st = int(p[1]), p[2], int(p[3]), int(p[4]), int(p[5]), int(p[6]), p[7], p[8]
         cv = curves[(N, cls)]; qk = q ** k; nl = l + 1 - al

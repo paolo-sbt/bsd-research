@@ -244,3 +244,48 @@ the same data; not part of the criterion fixed in advance).
   their `out_*.txt` files appear in the same directory and `python3 experiments/s16_b_d/analyse.py`
   (from the repository directory) regenerates the summary. The numbers of this report do not
   include them.
+
+## Out-of-sample extension (20:10Z)
+
+Purpose: test D2* with everything frozen as in Section 2 (lambda(l) = t(T_l)/(n_l/q), constant
+-(comp/2) Sha_an Tam/tors^2; nothing refitted, same script, same cost bounds, same q) on rank-2
+classes with N >= 5020, none of which had been looked at when the formula was fixed. D0, D1,
+D2 are tested on the same items.
+
+- Run: request R53, conductor ranges 5020 <= N < 5515 (98 classes, complete) and
+  5515 <= N < 5904 (85 of 97 classes: the job stopped by itself at the experiment deadline,
+  before class 5834b; an absolute stop time was added to `d2_test.gp` as the optional variable
+  TEND, which does not change any computed value). Total 183 classes, 5020 <= N < 5834, every
+  basis accepted, no gp error, no `den` item. The twelve ranges covering 5904 <= N < 10^4 (and
+  the classes 5834b to 5903) did NOT run before the deadline: the queue was shared and the
+  shards were cancelled while queued at the hard stop. Nothing is claimed for them.
+- Files: `data/s16_b_d/out_5020_5515.txt`, `out_5515_5904.txt`; `summary_oos.json`,
+  `items_oos.csv` (these two ranges only, written by `S16_TAG=_oos python3
+  experiments/s16_b_d/analyse.py <the two files>`); `summary.json`, `items.csv` now cover all
+  773 classes run (389 <= N < 5834), whereas the table of Section 6 is the state at N < 5020.
+
+| q | items (E,q), k >= 4 | items with a full quadruple | pairs | pairs det != 0 | D0 checks / fail | D1 checks / fail | D2 quadruples / fail | D2 model fail | D2 log10 chance | D2* checks / fail | D2* log10 chance |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 5 | 106 | 50 | 1056 | 827 | 521 / 0 | 1056 / 0 | 165 / 0 | 0 | -198.7 | 827 / 0 | -578.1 |
+| 7 | 62 | 31 | 470 | 397 | 272 / 0 | 470 / 0 | 62 / 0 | 0 | -105.8 | 397 / 0 | -335.5 |
+| 11 | 2 | 2 | 12 | 12 | 8 / 0 | 12 / 0 | 2 / 0 | 0 | -4.0 | 12 / 0 | -12.5 |
+| 13 | 1 | 1 | 6 | 6 | 4 / 0 | 6 / 0 | 1 / 0 | 0 | -2.2 | 6 / 0 | -6.7 |
+| all (main, out of sample) | 171 | 84 | 1544 | 1242 | 805 / 0 | 1544 / 0 | 230 / 0 | 0 | -310.7 | 1242 / 0 | -932.7 |
+| control: q divides Tam | 11 | 8 | 96 | 86 | 51 / 0 | 96 / 86 | 22 / 22 | 0 | 0.0 | 86 / 0 | -63.0 |
+| control: 5302i, q = 5 (q divides tors and Tam, surjectivity not established) | 1 | 1 | 15 | 13 | 6 / 0 | 15 / 13 | 4 / 4 | 0 | 0.0 | not evaluated | |
+
+- Failures in the main out-of-sample items: none (D0, D1, D2, D2*). The two implementations
+  agree (no mismatch). The kill rule (one reproducible failure with verified hypotheses kills
+  the statement) was not triggered for D2 or for D2*.
+- D2* out of sample: 1242 pairs with det != 0, each an independent test of chance probability
+  1/q, product 10^-933; in addition the 302 pairs with det = 0 all have delta = 0.
+- Controls behave as in Section 6: with q | Tam, delta = 0 in all 86 pairs with det != 0, as
+  D2* predicts; for 5302i (q = 5 divides the torsion order) every delta is 0 and D2* is not
+  evaluated because its constant is not defined modulo q.
+- Cumulative over everything run (773 classes, 389 <= N < 5834; `summary.json`): 766 main
+  items; D0 3665/3665; D1 7185/7185; D2 1245/1245 quadruples, model solvable 766/766, chance
+  10^-1525; D2* 5821/5821 outside the calibration classes (N < 600), chance 10^-4342.
+- Verdict of the extension: D2* CONSISTENT out of sample on 183 classes (5020 <= N < 5834);
+  D0, D1, D2 CONSISTENT on the same classes. The intended range 5020 <= N < 10^4 is covered
+  only up to 5834 (183 of 1379 classes): the extension is partial and says nothing about
+  larger conductors. Still numerical evidence only; nothing is proved.

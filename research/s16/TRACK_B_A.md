@@ -167,37 +167,37 @@ Request R43 (six shards by conductor range, `experiments/s16_b_a/shard.sh LO HI 
 estimated 40 to 80 core-minutes from pilot timings: 0.35 s per curve near N = 3000, 0.7 s near 5000,
 1.3 s near 7000, 3.5 s near 10^4; some curves near 10^4 need more than 2 GB of PARI stack in `msfromell`).
 <!-- T1 -->
-Completed blocks: 15 of 50 (0 <= N < 3000; the remaining shards of R43 were still queued when this file was written).
+Completed blocks: 32 of 50 (0 <= N < 6400; the remaining blocks (requests R43, R52) were not complete when this file was written).
 Files `data/s16_b_a/raw/r_*.txt`; `items.csv`, `curves.csv`, `summary.json` are computed from these blocks
 (they contain the pilot curves again).
 
-Classes processed with verified inputs: 243.
-Items (E, l, q): 14200; with a q-divisible denominator in t_j: 0.
+Classes processed with verified inputs: 911.
+Items (E, l, q): 53218; with a q-divisible denominator in t_j: 0.
 
 | check | items tested | failures |
 |---|---|---|
-| A1: t_0 = t_1 = 0 mod q^k (q not dividing torsion) | 14200 | 0 |
-| G0: parallelogram law | 11752 | 0 |
-| A2': all hypotheses | 10418 | 0 |
-| ... right-hand side nonzero (unit: 8993) | 9129 | 0 |
+| A1: t_0 = t_1 = 0 mod q^k (q not dividing torsion) | 53195 | 0 |
+| G0: parallelogram law | 43444 | 0 |
+| A2': all hypotheses | 36920 | 0 |
+| ... right-hand side nonzero (unit: 31854) | 32325 | 0 |
 | recurrence vs exact multiple (o <= 12) | all such points | 0 |
 
-Classes with at least one nonzero item: 243. Nonzero items with c_inf = 2: 3857, with c_inf = 1: 5272. By modulus:
+Classes with at least one nonzero item: 911. Nonzero items with c_inf = 2: 12775, with c_inf = 1: 19550. By modulus:
 
 | q^k | tested | rhs nonzero | passed (rhs nonzero) | failed |
 |---|---|---|---|---|
-| 5 | 3246 | 2630 | 2630 | 0 |
-| 25 | 453 | 431 | 431 | 0 |
-| 125 | 156 | 156 | 156 | 0 |
-| 7 | 2499 | 2154 | 2154 | 0 |
-| 49 | 368 | 363 | 363 | 0 |
-| 11 | 1818 | 1650 | 1650 | 0 |
-| 13 | 1878 | 1745 | 1745 | 0 |
+| 5 | 11202 | 8999 | 8999 | 0 |
+| 25 | 1577 | 1502 | 1502 | 0 |
+| 125 | 541 | 535 | 535 | 0 |
+| 7 | 8917 | 7722 | 7722 | 0 |
+| 49 | 1311 | 1279 | 1279 | 0 |
+| 11 | 6522 | 5932 | 5932 | 0 |
+| 13 | 6850 | 6356 | 6356 | 0 |
 
-Controls outside the hypotheses with heights defined (N: q | N, L: q | n_l, S: q | Sha_an): flag L: 17 tested (14 nonzero), 0 failures; flag N: 1317 tested (1155 nonzero), 0 failures.
-Items without heights (q divides c*o for one of the four points, mostly q | n_l): 2448.
-A2 as stated (no factor n_l, kappa = 1) fails on 7625 of the 9129 nonzero items.
-Chance level of A2' over the nonzero items: 10^-8863 (product of q^-k).
+Controls outside the hypotheses with heights defined (N: q | N, L: q | n_l, S: q | Sha_an): flag L: 78 tested (65 nonzero), 0 failures; flag NL: 14 tested (11 nonzero), 0 failures; flag N: 6432 tested (5528 nonzero), 0 failures.
+Items without heights (q divides c*o for one of the four points, mostly q | n_l): 9774.
+A2 as stated (no factor n_l, kappa = 1) fails on 27136 of the 32325 nonzero items.
+Chance level of A2' over the nonzero items: 10^-31454 (product of q^-k).
 <!-- /T1 -->
 
 ## 5. Acceptance criterion and verdict
@@ -205,7 +205,7 @@ Chance level of A2' over the nonzero items: 10^-8863 (product of q^-k).
 Criterion of `research/TRACK_B.md`: G0 passes, A1 without failure, the leading-term statement with frozen
 constant holds for every item after calibration, at least 2000 items with nonzero right-hand side.
 <!-- V -->
-G0: passed (11752 items). A1: no failure (14200 items). A2' with the frozen constant: no failure, 9129 items with nonzero right-hand side (threshold 2000). **Verdict for A1 and A2': CONSISTENT** on the completed part of the sample (243 of 1969 classes; the sample-size condition of the criterion is met, the coverage condition "all 1969 classes" is not: the remaining blocks are produced by request R43 and are analysed by rerunning `analyse.py` and `fill_report.py`).
+G0: passed (43444 items). A1: no failure (53195 items). A2' with the frozen constant: no failure, 32325 items with nonzero right-hand side (threshold 2000). **Verdict for A1 and A2': CONSISTENT** on the completed part of the sample (911 of 1969 classes; the sample-size condition of the criterion is met, the coverage condition "all 1969 classes" is not: the remaining blocks are produced by requests R43 and R52 and are analysed by rerunning `analyse.py` and `fill_report.py`).
 **Verdict for A2 as literally stated in `research/TRACK_B.md`: REFUTED** (kill rule; Section 4.1), the missing factor being n_l (and the period normalisation c_inf/2).
 <!-- /V -->
 
@@ -221,7 +221,44 @@ G0: passed (11752 items). A1: no failure (14200 items). A2' with the frozen cons
   q = 3 and q dividing n_l (where the pairing on E(Q) x E_S(Q) has a genuinely different regulator) are
   not tested; composite levels are the subject of target (d).
 - Sha_an = 1 for all 1969 rank-2 classes with N < 10^4, so the factor Sha_an is NOT tested; the factors
-  Tam and 1/tors^2 are (torsion orders 1, 2, 3, 4 occur; the Tamagawa product varies). The regulator of
+  Tam and 1/tors^2 are (torsion orders 1 to 5 occur, items with q | torsion being excluded; the Tamagawa product varies). The regulator of
   the table is used only to certify the basis. The test is a congruence modulo q^k, not an identity
   of rational numbers.
 - Evidence is numerical. Nothing here is a proof.
+
+## Out-of-sample extension (20:10Z)
+
+The statement A2', its constant and the scripts were frozen before these blocks ran (Sections 1 and 3; first report at 19:13Z on N < 3000). Nothing was refitted.
+
+### New range only (N >= 3000)
+
+classes with verified inputs: 668; items (E, l, q): 39018 (q-divisible denominators: 0)
+
+| check | items tested | failures |
+|---|---|---|
+| A1: t_0 = t_1 = 0 mod q^k | 38995 | 0 |
+| G0: parallelogram law | 31692 | 0 |
+| A2': all hypotheses, constant frozen on the pilot | 26502 | 0 |
+| A2': right-hand side nonzero | 23196 | 0 |
+
+A1 outside its hypothesis (q divides torsion): 23 items, 0 with t_1 nonzero. Controls with q | N (heights defined): 5115 tested, 0 failures. Chance level over the nonzero items: 10^-22591.
+
+### Total (all completed blocks)
+
+classes with verified inputs: 911; items (E, l, q): 53218 (q-divisible denominators: 0)
+
+| check | items tested | failures |
+|---|---|---|
+| A1: t_0 = t_1 = 0 mod q^k | 53195 | 0 |
+| G0: parallelogram law | 43444 | 0 |
+| A2': all hypotheses, constant frozen on the pilot | 36920 | 0 |
+| A2': right-hand side nonzero | 32325 | 0 |
+
+A1 outside its hypothesis (q divides torsion): 23 items, 0 with t_1 nonzero. Controls with q | N (heights defined): 6432 tested, 0 failures. Chance level over the nonzero items: 10^-31454.
+
+Recurrence vs exact multiple: 0 XBAD lines in all blocks.
+
+Coverage: 911 of 1969 classes; blocks complete for 0 <= N < 6400. The remaining blocks (request R52) were not finished when this section was written; rerun `analyse.py` and `extension.py` to include them.
+**Verdict: A1 and A2' CONSISTENT out of sample** (no failure; the constant c_inf/2 and the factor n_l were fixed on N < 720 and not changed).
+A2 as stated in `research/TRACK_B.md` (no factor n_l) stays REFUTED: it fails on 27136 of the 32325 nonzero items in total.
+Unchanged limitations: primary source not read; Sha_an = 1 on every class (factor untested); l < 600, q in {5, 7, 11, 13}.

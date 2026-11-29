@@ -43,6 +43,8 @@ CODE_REASON = {
 }
 P2_REASON = {
     "r1_open": "rank 1 class, no 2-part lemma",
+    "r1_nopair": "rank 1, no discriminant with pinned index k and j (rule P2r1 not applicable)",
+    "r1_nosat": "rank 1, saturation certificate not obtained",
     "sel_gt": "2-Selmer bound beyond torsion is positive",
     "sha2_even": "ord$_2$ of the analytic Sha order is positive",
     "anomaly": "descent exact but ord$_2$ of the analytic Sha order is positive (contradicts the conjecture)",
@@ -278,7 +280,10 @@ def main():
             code = r["code"]
             if code == "E-P2":
                 m = re.search(r"reason=(\w+)", r["note"])
-                code = "E-P2:" + (m.group(1) if m else "?")
+                if not m and r["r"] == "1":
+                    code = "E-P2:r1_" + ("nopair" if "no_pair" in (r["note"] + r.get("hyp", "")) else "nosat")
+                else:
+                    code = "E-P2:" + (m.group(1) if m else "?")
             bycode[code][0] += 1
             bycode[code][1].add(r["class"])
         gcodes = collections.Counter(("E-RANK" if g["generic_status"] == "rank_uncertified" else g["generic_status"])

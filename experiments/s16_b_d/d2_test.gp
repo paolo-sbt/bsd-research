@@ -10,6 +10,7 @@ if(type(MCAP)=="t_POL", MCAP=10^6);       \\ bound on l1*l2 for a pair
 if(type(SCAP)=="t_POL", SCAP=2500000);    \\ bound on the sum of l_i*l_j over the pairs used
 if(type(LMAX)=="t_POL", LMAX=3000);       \\ search range for admissible primes
 if(type(ONLY)=="t_POL", ONLY=0);
+if(type(TEND)=="t_POL", TEND=0);        \\ optional absolute stop time (unix seconds): no new curve is started after it
 if(type(TLIM)=="t_POL", TLIM=0);        \\ optional wall limit in seconds: no new curve is started after it
 
 \\ sufficient test for surjectivity of the mod-q representation (q >= 5):
@@ -180,6 +181,7 @@ doq(N,cls,E,M,xpm,G,tors,tam,sha,q)=
     v=eval(lines[i]);
     if(v[1]<NLO || v[1]>=NHI, next);
     if(ONLY!=0 && Str(v[1],".",v[2])!=ONLY, next);
+    if(TEND && getwalltime()>1000*TEND, print("STOP|end time before ",v[1],v[2]); break);
     if(TLIM && getabstime()>1000*TLIM, print("STOP|time limit before ",v[1],v[2]); break);
     iferr(docurve(v), e, print("R|",v[1],"|",v[2],"|0|error|",e)));
   print("END|",NLO,"|",NHI);

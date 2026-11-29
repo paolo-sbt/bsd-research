@@ -68,7 +68,9 @@ def cands(qlo, qhi, scale=1):
 
 
 def main():
-    if not os.path.isdir("bsd-research") and os.path.isdir("data/lbcert"):
+    start = os.getcwd()
+    moved = not os.path.isdir("bsd-research") and os.path.isdir("data/lbcert")
+    if moved:
         os.chdir("..")
     ap = argparse.ArgumentParser()
     ap.add_argument("--tw", required=True)
@@ -80,6 +82,11 @@ def main():
     ap.add_argument("--mode", default="r1", choices=["r1", "c10"])
     ap.add_argument("--sel", default="bsd-research/data/sel10k/sel10k_2part.csv")
     a = ap.parse_args()
+    if moved:
+        for k in ("tw", "ht", "out", "lbdir"):
+            v = getattr(a, k)
+            if v and not os.path.isabs(v) and not v.startswith("bsd-research/"):
+                setattr(a, k, os.path.relpath(os.path.join(start, v)))
     sel = {r["class"]: r for r in read_csv(a.sel)} if os.path.exists(a.sel) else {}
     lb = {}
     for f in glob.glob(os.path.join(a.lbdir, "lb_*.csv")):

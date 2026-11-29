@@ -1,0 +1,20 @@
+status pairs nonzero_items zero_ok bad_items bad_pairs
+hyp_N 10 98 10 0 0
+hyp_surj 3 0 0 0 0
+hyp_tam 2 0 1 23 2
+ok 25 259 29 0 0
+F1 evidence: -log10(chance) over ok pairs = 216.8 ; F0 items (q^2 | l-1) in ok pairs: 32
+classes: 10 ; ok pairs with >= 2 nonzero items: 25 ; ok pairs with no admissible prime: 0
+warnings: 2
+   X error 3 e_STACK
+   X error 9 e_STACK
+F3 table: (sign disc, recognised C/(Sha*Tam/tors^2), frozen candidate matches all residues, set) -> curves
+   (-1, '1/2', True, 'test') 4
+   (-1, 'n/a', True, 'test') 4
+   (1, '1', True, 'test') 2
+frozen candidate C_1 = Sha*Tam/tors^2 * (1 if disc>0 else 1/2): residues tested after calibration: 25 ; curves failing: 0
+F3 evidence after calibration: -log10(chance) = 24.4
+controls (pairs violating one hypothesis):
+   hyp_N {'pairs': 10, 'all_delta_zero': 1, 'constant_ratio(>=2 nonzero)': 9, 'nonconstant_or_zero_mismatch': 0, 'c1_equals_candidate': 9, 'c1_differs': 0}
+   hyp_surj {'pairs': 3, 'all_delta_zero': 3, 'constant_ratio(>=2 nonzero)': 0, 'nonconstant_or_zero_mismatch': 0}
+   hyp_tam {'pairs': 2, 'all_delta_zero': 2, 'constant_ratio(>=2 nonzero)': 0, 'nonconstant_or_zero_mismatch': 2, 'candidate_is_0_mod_q': 2, 'candidate_0_and_all_delta_zero': 2}

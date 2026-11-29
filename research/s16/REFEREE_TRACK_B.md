@@ -392,3 +392,228 @@ of the denominators of modular symbols (A.2.2); the twisted-sum identity of Sect
 K30: none (G does not re-derive a recorded result; it extends F to Sha_an > 1).
 
 REVIEWED s16:B-addendum G: P0 ACCEPT, P1-with ACCEPT (REPAIR wording), P1-without REFUTED (accepted), P2 ACCEPT; B1 INCONCLUSIVE confirmed (REPAIR counts)
+
+## Extensions (22:00Z)
+
+Step s16:ext-review. Same standards as above. Recounts are made by rerunning the analysis scripts READ-ONLY (no `--write`,
+no rewrite of any researcher file) on the raw data as they stood at the time stated; where marked, a few items are
+recomputed with own code. Nothing in this section is proved; every Track B item stays a CONJECTURE or a test of one.
+
+### X.1 A2' out of sample (`TRACK_B_A.md`, "Out-of-sample extension (20:10Z)") -- ACCEPT; REPAIR (counts now stale)
+
+- Counts of the section, checked at 21:52Z by `analyse.py data/s16_b_a/raw/r_*.txt --nlo=<n>` (read-only) and
+  differencing: every number in the two tables is reproduced exactly for the range it claims (N < 6400): new range
+  3000 <= N < 6400: 668 classes, 39018 items, A1 38995/0, G0 31692/0, A2' tested 26502/0, rhs nonzero 23196/0,
+  controls 5115/0, chance 10^-22591; total N < 6400: 911 classes, 53218 items, A2' 36920 tested, 32325 nonzero, 0
+  failures; A2 as stated fails on 27136 of 32325. The out-of-sample split of the B-review (493 pilot items, N < 720;
+  8636 on 720 <= N < 3000) is reproduced (65208 - 64715 = 493; 64715 - 56079 = 8636). 0 XBAD lines.
+- REPAIR: request R52 has FINISHED since the section was written (all 50 blocks end with `END|`, no `.tmp` file,
+  1969 class lines). The section's coverage sentence ("remaining blocks not finished") is now false. Full data,
+  recounted at 21:53Z:
+  - classes with verified inputs: 1929 of 1969; 40 classes NOT processed (PARI stack overflow in `msfromell` at the
+    3433 MB cap; all with 8160 <= N <= 9978; they produce no item line, so they are untested, not failures);
+  - items 112601; A1 112578 tested / 0 failures; G0 91246 / 0; A2' (all hypotheses, frozen constant) 76302 / 0;
+    A2' with nonzero right-hand side 66663 / 0 failures; chance level over the nonzero items 10^-64951;
+  - out of sample w.r.t. the pilot (N >= 720; form and constant fixed on N < 720): 1917 classes, A2' tested 75738,
+    **66170 with nonzero right-hand side, 0 failures**; of these, run after the first report (N >= 3000): 1686
+    classes, 57534 nonzero items, 0 failures;
+  - A2 as literally stated (no n_l) fails on 56038 of the 66663 nonzero items.
+  Caution for the researcher: `extension.py`, if rerun, will still print "remaining blocks (request R52) were not
+  finished", because its completeness test requires 1969 processed classes; the correct sentence is "1929 of 1969
+  classes; 40 classes with 8160 <= N <= 9978 could not be computed (memory), none of them is a failure".
+- Independent recomputation: none new (the method was recomputed with own code on 6 items in the B-review, Section 1,
+  item 4); the recount above uses the researcher's analysis script and therefore checks bookkeeping, not mathematics.
+- Paper count to print: **66170** out-of-sample nonzero items (1917 classes, 720 <= N < 10^4), 0 failures; coverage
+  1929 of 1969 rank-2 classes with N < 10^4 (40 not computable).
+- Paper wording: "We tested the Mazur-Tate leading-term conjecture at prime level l of good reduction, rank 2, in
+  Darmon's form (which contains the factor #E(F_l)). A first formulation without that factor, fixed before the run,
+  was refuted by the data (e.g. 389a1, l = 53, q = 13). The corrected form 2 t_2(l) = c_inf n_l (#Sha Tam/tors^2) det H
+  (mod q^k) was then fixed on 12 curves with N < 720 and holds on all 66170 further items with nonzero right-hand side
+  (1917 curves, 720 <= N < 10^4, l < 600, q^k in {5, 25, 125, 7, 49, 11, 13}), with our explicit candidate for the tame
+  height; 40 of the 1969 rank-2 classes with N < 10^4 could not be computed. Sha_an = 1 on every curve tested, so the
+  factor #Sha is not tested." Novelty unchanged: KNOWN-CONJECTURE-TEST (Section 2.7).
+
+### X.2 E3' (`TRACK_B_E.md`, "Extension (20:10Z)") -- ACCEPT as a pre-registered out-of-sample test of the branch K = Tam/2 (Tam = 1) only; R60 pending
+
+- Pre-registration: the statement E3' is said to be fixed at 20:09Z and restored verbatim at 20:13Z. The queue shows
+  R55 opened and queued at 20:11:42Z and finished at 21:18:49Z; the first output file of `out_ext/` is from 21:05Z.
+  I cannot see the file history, but nothing contradicts the claim that E3' (with K = Tam if disc > 0, Tam/2 if
+  disc < 0) was fixed before any extension output existed. ACCEPT the pre-registration as stated.
+- Counts, checked against `research/experiments/TRACK_B/e/ext_triples.tsv`: 30 triples on 3 pairs (E, q);
+  5 with det_3 = 0 (all with delta_3 = 0; E1 holds); 25 with det_3 != 0, delta_3 != 0, and
+  delta_3/(u u u det_3^2) = 4 = 1/2 mod 7 (27773a1, 9 triples; 28571a1, 9 triples) and 3 = 1/2 mod 5 (28571a1, 7
+  triples). **E3' holds on 25 of 25 new triples.** Both curves: prime conductor, Tam = 1, trivial torsion, Sha_an = 1,
+  disc < 0 (so only K = 1/2 is tested out of sample; K = Tam with disc > 0 and any Tam > 1 rest on the discovery sample).
+- Independent recomputation (own code, own saturated basis via `ellrank` + `ellsaturation(E,G,500)`, regulators
+  1.2231261170 and 1.0067557134 equal to the table; own random generator G_l, own T_l = (n_l/q) G_l, own u_l from
+  the non-reduced `elltatepairing`, own phi and det_3): for 28571a1 (q = 7) and 27773a1 (q = 7), the prediction
+  (1/2) u u u det_3^2 mod 7 equals the reported delta_3 on 20 of 20 triples, and det_3 = 0 exactly on the two reported
+  triples. The triple sums delta_3 themselves were NOT recomputed (`msfromell` at N ~ 28000 needs the 3600 MB stack;
+  not a direct run); only the right-hand side is independent.
+- Strength of the evidence: the stated chance level 10^-18.2 counts each triple as an independent event of probability
+  1/(q-1). Since E2 (the product structure Delta_S = c prod_{i in S} lambda_i) is itself confirmed, the triples of one
+  (E, q) carry at most 5 independent constraints for E3' (the vectors (1, 1_S) over 3-subsets of 5 primes span a space
+  of dimension 5; I checked the rank is 5 also for the 7 triples of 28571a1, q = 5). Conservative chance level:
+  6^-5 * 4^-5 * 6^-5 = 10^-10.8. The paper should give 25 triples on 3 pairs (E, q), 2 curves, and the conservative
+  figure (or both figures with this explanation).
+- Coverage: 83 of the R55 pairs failed (stack overflow in `msfromell`), none of them is a failure of E3'; the new index
+  for non-squarefree conductors was exercised by no completed run (UNTESTED, as the report says).
+- R60 (second step, q = 11, 13 on the 16 old curves): still queued at 21:52Z, no output. **Pending (not reviewed by the
+  freeze).** If R60 reports, its triples are new (E, q) but not new curves and must be counted separately.
+- Paper count to print: **25 of 25** pre-registered triples (2 curves, 3 pairs (E, q), all with Tam = 1, disc < 0);
+  discovery sample 24 pairs (E, q) on 14 curves listed separately.
+- Paper wording (remark level, not a headline conjecture): "On rank 3 the three-prime half sums satisfy, on all
+  computed cases, delta_3 = K u_{l_1} u_{l_2} u_{l_3} det_3^2 with K = Tam if disc > 0 and K = Tam/2 if disc < 0, i.e.
+  K = (c_inf/2) Tam, the same shape as in ranks 1 and 2. The constant was read off a discovery sample of 24 pairs
+  (E, q) on 14 curves and then tested, as fixed in advance, on 25 triples on two further curves (both with Tam = 1 and
+  negative discriminant), with no failure. Torsion and Sha are trivial throughout, conductors below 30000, q in {5, 7}
+  out of sample." Novelty: UNSETTLED (as Section 2.10).
+
+### X.3 F1/F3 out of sample (`TRACK_B_F.md`, "Out-of-sample extension (20:10Z)") -- ACCEPT; REPAIR (one count)
+
+- Execution as reported: R54 never ran (cancelled at 21:50Z); the data are ONE direct run of 95 s on the first 12
+  classes of `in_oos_b.txt` (`research/experiments/TRACK_B/f/t1_oos_direct.txt`). Out of sample confirmed: none of the
+  12 classes occurs in `t1.txt`, `t1_b.txt`, `t1_sha.txt` (the calibration and test data have N <= 1998).
+- Own recount from the item lines (own script; frozen C_1 = Sha_an Tam/tors^2 times 1 if disc > 0, 1/2 if disc < 0;
+  disc signs computed afresh): pairs under the hypotheses 25; nonzero items 259; zero items 29 (delta = B = 0
+  simultaneously in all 29; no item with exactly one side zero); items with delta != C_1 B mod q: 0. Controls 10 (q | N),
+  2 (q | Tam), 3 (surjectivity not certified), as reported. (tors, Tam) on the tested pairs: (1,4), (1,6), (1,9), (2,8),
+  (2,16), (2,20), (3,90), (4,96).
+- REPAIR: "the other 10 give 25 pairs" -- 10 classes have data, but only 9 contribute pairs under the hypotheses
+  (2700h has every q outside the hypotheses: q | N or surjectivity not certified). Write "10 classes computed, 25 pairs
+  (E, q) on 9 of them".
+- Independent recomputation (own code: own saturated generator, own `mseval` half sums with `znprimroot(l)` logs, own
+  Tate pairing): 6906b (q = 7; l = 43, 911, 1667) and 5210c (q = 11; l = 397, 727, 881): (delta(l), B_l(P,P)) =
+  (2,3), (6,2), (6,2), (3,5), (5,1), (8,6), equal to the reported values in 6 of 6, and delta = C_1 B in 6 of 6
+  (C_1 = 3 mod 7, disc < 0; C_1 = 5 mod 11, disc > 0).
+- Weight: small (10 classes instead of the planned 839; the chance figures 10^-216 for F1 and 10^-24 for F3 are
+  internal, per item resp. per pair). No Sha factor exercised (Sha_an = 1 throughout).
+- Paper count to print: **25 pairs (E, q), 259 nonzero items, 0 failures**, on 9 rank-1 curves with 2000 <= N < 10^4
+  not used for calibration.
+- Paper wording: "A small out-of-sample check of F1 with the constant C_1 frozen (25 pairs (E, q), 259 nonzero items,
+  on 9 curves of rank 1 with 2000 <= N < 10^4 not used to find or calibrate it, Tam up to 96, torsion up to 4) found no
+  failure; the planned sample of 839 classes could not be run." Novelty unchanged (REFINEMENT / UNSETTLED, Section 2.5).
+
+### X.5 Track A: S16 integration (`research/s15/INPUTS_RUN.md`, "S16 integration (20:10Z)"; `data/s16_cov/`)
+
+Scope (as dispatched): only whether counts are reported correctly from the data and whether the rule conditions are
+those of `research/s16/REFEREE_SAT.md` (SPEC.1, SPEC.2, Section 9). No pair is accepted as closed here unless all its
+gaps are accepted.
+
+- State at 21:58Z: `INPUTS_RUN.md` has NO section "S16 integration (20:10Z)" (last section "S16 saturation (17:45Z)").
+  So there are no reported counts to check; the counts below are read from `data/s16_cov/` (R58, real run, written
+  21:18Z-21:19Z) and `data/s16_sat/sat_all.csv`, by own read-only scripts. The hypothetical-acceptance run (R59) is
+  still queued.
+- Rule conditions, checked row by row against `sat_all.csv`:
+  - p = 2, rule P2r1: 10243 rank-1 rows; each has `p2_rule = P2r1` in `sat_all.csv` (0 mismatches), curve = class + "1"
+    on all, `sat_cert = 1`, k and j pinned, one S_an_exact over the pinned D, ord_2 S_an_exact = 0 = s on all 10243
+    (recomputed from the fraction). The code (`scripts/s16_sat_merge.py`) implements SPEC.2 (cubic_certified, r1 = r2 = 1,
+    S_an equal over pinned D, ord_2 S_an = s; `anomaly` only when all certificates hold; failing certificates keep
+    E-P2 with the reason: 564 `no_pair`, 4 `no_sat`, 0 `anomaly`). Gaps carried: R1CLEM + TH0 + P1 + C5 on all, and
+    C5A on exactly the 6630 rows with disc < 0 (0 errors either way), as required. (D1)-(D4) and lbcert carry no gap
+    id; they are the stated contracts accepted in `research/s15/REFEREE_LEMMAS.md` and must be listed as assumptions in
+    the paper. R-SAME and (G1)-(G4) are taken from the index rows' status `ok`; not re-verified here.
+  - odd p, rule C1 with the saturation certificate: 29344 rows drop M1, M3, M4, M4s, Q1PIN; every one has
+    `sat_cert = 1`, k_pin AND j_pin (SPEC.1 satisfied), keeps C1, R1CLEM + TH0 (SPEC.1), P1 and C5; C5A on exactly the
+    18820 rows with disc < 0; v_an = ord_p S_an_exact on 29344 of 29344. 163 C1 rows with a class-level pin still keep
+    M1-Q1PIN (conservative; not an error).
+- Counts from the data (rank 1, 10811 classes, 5000 <= N <= 9999): real run: 0 rank-1 classes closed (7026
+  conditional, 3785 exception); rank-1 pair rows: 5173 closed, 82483 conditional (10243 of them P2r1 at p = 2),
+  4466 exception. If TH0, C1, PREPRINT, C5A, R1CLEM, P1 were accepted (the R59 scenario, computed here by own script,
+  not by R59): 6916 rank-1 classes closed, 110 conditional (remaining gaps M4/M4s on 112 rows, M1/M3/Q1PIN on 87, CM
+  on 15), 3785 exception.
+- Gaps that remain open for every P2r1 pair and every odd-p C1 pair with the certificate: TH0 (removed only by
+  CITE-GAP C1', page image of Ch. I (4.3)), R1CLEM, P1 (ellratpoints contract), C5A where disc < 0, and at odd p also
+  C1 (Lawson-Wuthrich Theorem 14 citation). **No pair from this integration is closed**; the paper may say
+  "conditional on TH0, R1CLEM, P1 (and C5A when disc < 0; C1 at odd p)".
+- Verdict: rule conditions ACCEPT (as implemented, they match SPEC.1, SPEC.2 and Section 9); reported counts:
+  pending (no section to check at 21:58Z). Counts to print, if the section is not written: P2r1 10243 classes
+  conditional; odd-p C1 rows with saturation certificate 29344; 0 rank-1 classes closed in the real run.
+
+### X.4b G extension (`TRACK_B_G.md`, "Extension (20:10Z)", E.1-E.7, read at 22:08Z) -- ACCEPT; REPAIR (wording)
+
+- Pre-registration: E.2 (EA0, EA1, EB1-EB3 with kill rules) is dated before the runs; file birth times are consistent
+  (code test `h_test.txt` 20:15Z, first part-A shard 20:59Z, first part-B shard 21:02Z; the EB3 second pass was added
+  at about 21:14Z after 5 EB3 items were known, as the section says; the 18 EB3 items include those 5). EA1 is the
+  candidate already accepted in the addendum (A.2.5), so it has no look-elsewhere cost. ACCEPT.
+- Own recount from the raw lines (own scripts; frozen C_1 = (comp/2) Sha_an Tam/tors^2):
+  part A (`t_ext_a1..a4.txt`): 111 classes (Sha_an 4: 40, 9: 60, 16: 11), 293 pairs under the hypotheses with items,
+  287 with a nonzero item, 6 with zero items only; 840 nonzero items, 124 zero items in the 287 pairs (+7 in the 6
+  zero-only pairs), no item with exactly one side zero; 0 items with delta != C_1 B; discriminating pairs 278
+  (Sha_an 4: 97, 9: 156, 16: 25), equal-candidate pairs 9 (Sha_an = 16, q = 5); the candidate without Sha_an fails on
+  278 of the 287. Controls: 84 (q | N), 8 (q | Tam), 1 (surjectivity). Every reported number is reproduced.
+  Part B (`h_sha25_b1..b3, d1, e`, deduplicated by (class, l)): 14 classes, 358 items; EB1 153 / 121 / 84 in the strata
+  v_5(n_l) = 0 / 1 / >= 2, 0 failures; EB2 97 / 65 / 30, 0 failures; EB3 18 items (14 with nonzero prediction, 4 with
+  predicted 0), 18 of 18 equal to 25 (C_1/25) B_l mod 125. Reproduced.
+  Totals with Section 3: 177 classes, 460 pairs with a nonzero item, 446 discriminating pairs (168 + 278), 0 failures.
+- Independent recomputation: right-hand side only. 106979a (q = 7, l = 71, 379, 659, 673, 743, 1667): own generator
+  (height 1.3005678460 = regulator of the table) and own Tate pairing give B_l = 3, 3, 6, 2, 1, 6, equal to the
+  reported values in 6 of 6; delta = 2 B (C_1 = 2) on these. The numerical symbols (left-hand side) were not
+  recomputed (conductors >= 59280, no exact modular-symbol space; the device was validated by the researcher on 803
+  exact items and checked with own code in the addendum, A.2.1).
+- REPAIR (wording): (1) "840 nonzero, 124 zero" must say "124 zero items in these 287 pairs"; (2) the calibration of
+  the part-B code (delta_k modulo 5^k) rests on ONE class (37a), as E.5 says: the paper must state it; (3) direct runs
+  beyond the 2-minute limit (`h_cal.txt`, `h_test.txt`, about 7 minutes) are a process deviation, not a result issue.
+- Paper counts to print: EA1 **278 discriminating pairs (111 new classes), 0 failures**; overall **446 discriminating
+  pairs on 177 classes**; EB1 358 items, EB2 192 items, EB3 **18 of 18** (q = 5, Sha_an = 25, 14 classes).
+- Paper wording: "The factor Sha_an in the constant C_1 = (comp/2) Sha_an Tam/tors^2 was tested on 177 rank-1 curves
+  with Sha_an in {4, 9, 16, 25}: on all 446 pairs (E, q) where the value with Sha_an differs from the value without it,
+  the data agree with the value with Sha_an. For the 14 curves with Sha_an = 25 and q = 5 the sums vanish modulo 5
+  and 25 at every tested prime l = 1 mod 25, admissible or not, and at the 18 tested primes l = 1 mod 125 with 5 || n_l
+  the first nonzero term is 25 (C_1/25) B_l mod 125, as predicted in advance. The symbols are computed numerically and
+  rounded (denominators observed 1 or 2); Sha_an is the analytic order." Novelty: as in the addendum (A.2.7).
+
+### X.4a D2* out of sample (`TRACK_B_D.md`, "Out-of-sample extension (20:10Z)", read at 22:09Z) -- ACCEPT; REPAIR (chance figure)
+
+- Out of sample: all 183 classes have N >= 5020, above every class of Section 6 (N < 5020); formula, constant,
+  script and cost bounds unchanged (the added TEND stop time changes no value). Shard 5515-5904 ends with
+  `STOP|end time before 5834b`; 98 + 85 class lines, as stated.
+- Recount by rerunning the researcher's `analyse.py` on the two files with its outputs redirected to a scratch copy
+  (no researcher file touched): every entry of the table is reproduced: q = 5: 106 items, 50 with a quadruple, 1056
+  pairs, 827 with det != 0, D0 521/0, D1 1056/0, D2 165/0, D2* 827/0; q = 7: 62, 31, 470, 397, 272/0, 470/0, 62/0,
+  397/0; q = 11: 2, 2, 12, 12; q = 13: 1, 1, 6, 6; all: 171 items, 1544 pairs, **1242 D2* checks, 0 failures**,
+  302 pairs with det = 0 all with delta = 0; controls (q | Tam): 86 D2* checks, 0 failures, D1 "fails" 86 as
+  expected (delta = 0 identically). No gp/python mismatch. The scrambled control fails (D1 446, D2 188 of 230),
+  so the checks are not vacuous.
+- Independent recomputation (own code: own saturated basis, own random T_l, own self-pairing <T,T+R>/<T,R>, own
+  `mseval` two-prime half sums, own comp, Tam, tors, Sha_an from the table): 9 pairs on 5022c (q = 5; (71,311),
+  (71,331), (311,541)), 5546a (q = 5; (71,151), (71,461), (461,811)), 5528a (q = 7; (71,337), (337,547), (71,631)):
+  delta(l_1,l_2) = 4, 2, 1, 3, 2, 3, 6, 3, 0 equal to the reported values, and D2* (right-hand side from my own
+  lambda and det) holds in 9 of 9, including one det = 0 pair.
+- REPAIR: "each an independent test of chance probability 1/q, product 10^-933" overstates the evidence: given D2
+  (accepted), the pairs of one (E, q) are not independent. The researcher's own script prints the count over
+  independent constraints: 10^-310.7 for these 1242 checks. Print that figure (or both, with the explanation).
+- Coverage: 183 of the 1379 classes with 5020 <= N < 10^4 (N < 5834); say so.
+- Paper count to print: **D2* 1242 of 1242 pairs (det != 0) on 183 further rank-2 curves, 5020 <= N < 5834**;
+  cumulative outside the calibration classes 5821 of 5821 (as in `summary.json`, not recounted here).
+- Paper wording: "With every ingredient frozen, D2* was then tested on the next 183 rank-2 curves
+  (5020 <= N < 5834), none examined before: it holds on all 1242 pairs with nonzero determinant (q in {5, 7, 11, 13};
+  chance level 10^-311 counting only constraints independent of D2), and every pair with zero determinant has
+  delta = 0." Novelty unchanged (Section 2.4).
+
+### X.5 addendum (22:10Z): coordinator's counts for p = 2
+
+The figures sent by the coordinator (rank 1, p = 2: 10243 rows P2r1 conditional, gaps R1CLEM+TH0+P1+C5+C5A on 6630 and
+R1CLEM+TH0+P1+C5 on 3613; 568 exception) are exactly my counts above. The rule code in `scripts/s15_coverage.py`
+(p = 2 branch) requires `sat_cert = 1`, `p2_rule = P2r1`, the descent row present and on curve 1, w = -1, s = 0,
+ord_2 S_an = 0 and `theta_excl = 1`, on top of the SPEC.2 checks of `s16_sat_merge.py`: as in REFEREE_SAT.md, ACCEPT.
+Correction to the suggested wording: the open gap list is TH0, R1CLEM and P1 (and C5A when disc < 0), not only TH0
+and P1. Paper wording: "For 10243 rank-1 classes with 5000 <= N <= 9999 the 2-part of BSD follows from our
+certificates conditionally on (TH0), the gap R1CLEM, the stated contract (P1) of `ellratpoints`, the descent contract
+(D1)-(D4) and the L-value certification routine, and, for the 6630 classes with negative discriminant, on the period
+formula for the area (C5A). None of these classes is counted as unconditionally verified."
+
+### X.6 Summary of the extension verdicts (22:11Z)
+
+| item | verdict | count to print |
+|---|---|---|
+| A2' out of sample (X.1) | ACCEPT; REPAIR (R52 finished: counts and coverage sentence stale) | 66170 nonzero items, 1917 curves, 720 <= N < 10^4, 0 failures; 1929 of 1969 classes computed |
+| E3' (X.2) | ACCEPT (branch K = Tam/2, Tam = 1 only); R60 pending | 25 of 25 triples, 2 new curves; chance 10^-10.8 (independent constraints) |
+| F1/F3 out of sample (X.3) | ACCEPT; REPAIR (9 classes with pairs, not 10) | 25 pairs, 259 nonzero items, 0 failures |
+| D2* out of sample (X.4a) | ACCEPT; REPAIR (chance figure) | 1242 of 1242 pairs, 183 curves, 5020 <= N < 5834; 10^-311 |
+| G extension (X.4b) | ACCEPT; REPAIR (wording) | 278 new discriminating pairs, 446 in all on 177 curves; EB3 18 of 18 |
+| Track A integration (X.5) | rule conditions ACCEPT; counts confirmed from the data (no INPUTS_RUN section written) | P2r1 10243 classes conditional (6630 with C5A); 0 rank-1 classes closed |
+
+Note on R60 (22:10Z): the queue records R60 as ended at 21:58:19Z with result "failed: R60.q killed"; no output
+directory `out_ext_q/` exists and `TRACK_B_E.md` reports nothing from it. So the second E3' step produced no data:
+there is nothing to review, and the cases K = Tam (disc > 0) and Tam > 1 remain supported only by the discovery sample.

@@ -34,3 +34,20 @@ Files: `g_num.gp` (script; line formats in its header), `run_g.sh` (runner), `in
 `calib_in.txt` (inputs), `t_direct.txt`, `t_sha*.txt` (raw tables), `pilot.txt` (pilot on 12480o),
 `calib.txt`, `calib2.txt`, `cmp_calib.py` (validation), `analyze_g.py`, `summary_g.txt`, `table_g.md`.
 Limitations: Section 5 of `bsd-research/research/s16/TRACK_B_G.md`.
+
+## Extension (request R56; statements EA0, EA1, EB1, EB2, EB3 of Section "Extension (20:10Z)" of the note)
+
+| statement | verdict | basis |
+|---|---|---|
+| EA0/EA1: F1 and C_1 = (comp/2) Sha_an Tam/tors^2 on 111 further classes (Sha_an = 4, 9, 16) | CONSISTENT | 287 pairs with constant nonzero ratio, 278 discriminating pairs all equal to C_1 mod q, 0 failures |
+| EB1: Sha_an = 25, q = 5: delta_1(l) = 0 mod 5 for all l = 1 mod 5 | CONSISTENT | 358 items (v_5(n_l) = 0: 153, = 1: 121, >= 2: 84), 0 failures |
+| EB2: delta_2(l) = 0 mod 25 for all l = 1 mod 25 | CONSISTENT | 192 items, 0 failures |
+| EB3: delta_3(l) = 25 (C_1/25) B_l mod 125, l = 1 mod 125, 5 exactly dividing n_l | CONSISTENT | 18 of 18 items (14 predicted nonzero), 10 classes |
+| q in {7, 11, 13} dividing Sha_an; q exactly dividing Sha_an; rank 2 | UNTESTABLE from the tables | no such rank-1 class below conductor 500000 |
+
+Error control: as above; in part B the series is cut at 3.0 l sqrt N (largest distance 2.3*10^-6, rejection
+at 10^-5, denominators assumed <= 24, observed 1 or 2). 63 items computed twice, identical.
+Anomalies: none in the data. Execution notes (cancelled shards, one direct test of about 7 minutes, queue
+blocked 21:17Z-21:51Z) are in Section E.3 of the note.
+Files added: `g_ext.gp`, `run_h.sh`, `analyze_h.py`, `in_ext.txt`, `in_sha25.txt`, `in_cal1.txt`, `t_ext_a*.txt`,
+`h_sha25_*.txt`, `h_cal.txt`, `h_test.txt`, `summary_ext.txt`, `table_ext.md`, `summary_h.txt`.

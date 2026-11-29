@@ -8,7 +8,9 @@ flags printed by the GP script, tests the explicit form (constant and lambda(l) 
 Tate self-pairing, see research/s16/TRACK_B_D.md) on the classes outside the calibration range,
 and writes data/s16_b_d/summary.json and items.csv.
 """
-import ast, glob, itertools, json, math, sys, csv
+import ast, glob, itertools, json, math, os, sys, csv
+
+TAG = os.environ.get("S16_TAG", "")   # optional suffix for the output files (e.g. "_oos")
 
 def parse(line):
     f = line.rstrip("\n").split("|")
@@ -159,7 +161,7 @@ def main():
                          model=int(model), log10p=float(kv["lp"].replace(" E", "e")), bad=json.dumps(bad),
                          explicit_chk=echk, explicit_fail=efail, explicit_bad=json.dumps(ebad),
                          scr_d1fail=s_d1fail, scr_model=int(s_model), scr_quads=s_nq, scr_quadfail=s_nqf))
-    with open("data/s16_b_d/items.csv", "w", newline="") as fh:
+    with open("data/s16_b_d/items%s.csv" % TAG, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
     def agg(sel):
         r = [x for x in rows if sel(x)]
@@ -188,7 +190,7 @@ def main():
                 failing_items=[dict(N=x["N"], cls=x["cls"], q=x["q"], flags=x["flags"], primes=x["primes"], bad=x["bad"],
                                     d0fail=x["d0fail"], d1fail=x["d1fail"], model=x["model"], explicit_bad=x["explicit_bad"])
                                for x in rows if x["quadfail"] or x["d0fail"] or x["d1fail"] or not x["model"] or x["explicit_fail"]])
-    json.dump(summ, open("data/s16_b_d/summary.json", "w"), indent=1)
+    json.dump(summ, open("data/s16_b_d/summary%s.json" % TAG, "w"), indent=1)
     print(json.dumps({k: summ[k] for k in ("shards_finished", "curves_with_basis", "gp_python_mismatches", "main", "main_all", "controls_all", "control_flags", "not_tested")}, indent=1))
     print("failing items:", len(summ["failing_items"]))
     for x in summ["failing_items"][:40]: print(x)

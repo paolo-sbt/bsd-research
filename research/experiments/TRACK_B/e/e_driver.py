@@ -38,6 +38,8 @@ def main():
     ap.add_argument("--outdir", default="data/s16_b_e")
     ap.add_argument("--reftri", type=int, default=0)
     ap.add_argument("--maxclasses", type=int, default=10**9)
+    ap.add_argument("--skip-run-in", default="", help="skip (class, q) that already has triple sums in this folder")
+    ap.add_argument("--retry-fail", action="store_true", help="recompute files that contain a FAIL line")
     ap.add_argument("--deadline", default="", help="UTC HHMM; no new (class, q) is started after it")
     a = ap.parse_args()
     os.makedirs(a.outdir, exist_ok=True)
@@ -46,13 +48,21 @@ def main():
         subprocess.run(["cc", "-O2", "-o", exe, os.path.join(HERE, "e_sum.c")], check=True)
     cl = classes(a.nlo, a.nhi)[:a.maxclasses]
     for c in cl:
+        stackfail = False
         for q in [int(x) for x in a.qs.split(",")]:
+            if stackfail:
+                break
             out = os.path.join(a.outdir, "%s_q%d.out" % (c["label"], q))
             if os.path.exists(out) and open(out).read().rstrip().endswith("END"):
-                continue
+                if not (a.retry_fail and "\nFAIL " in open(out).read()):
+                    continue
             if a.deadline and time.strftime("%H%M", time.gmtime()) >= a.deadline:
                 print("deadline reached", flush=True)
                 return
+            if a.skip_run_in:
+                old = os.path.join(a.skip_run_in, os.path.basename(out))
+                if os.path.exists(old) and "\nSUM 3 " in open(old).read():
+                    continue
             tab = out[:-4] + ".tab"
             if os.path.exists(tab):
                 os.remove(tab)
@@ -78,6 +88,7 @@ def main():
                     lines.append("SUMERR exit %d %s" % (r2.returncode, r2.stderr.strip()))
             if os.path.exists(tab):
                 os.remove(tab)
+            stackfail = any("stack overflows" in x for x in lines)
             lines.append("TIME gp=%.1f sum=%.1f" % (t1 - t0, time.time() - t1))
             lines.append("END")
             with open(out + ".tmp", "w") as f:

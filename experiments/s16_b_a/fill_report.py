@@ -25,7 +25,7 @@ tab = "\n".join("| %d | %d | %d | %d | %d |" % (lab(k)[0] ** lab(k)[1], v.get("t
 ctrl = "; ".join("flag %s: %d tested (%d nonzero), %d failures" % (k[8:-7], v, g(k[:-7] + "_rhs_nonzero"), g(k[:-7] + "_fail"))
                  for k, v in sorted(c.items()) if k.startswith("control_") and k.endswith("_tested"))
 fail_a2 = g("A2n_fail"); nz = g("A2_rhs_nonzero")
-t1 = f"""Completed blocks: {len(done)} of 50 ({rtxt}{'' if complete else '; the remaining shards of R43 were still queued when this file was written'}).
+t1 = f"""Completed blocks: {len(done)} of 50 ({rtxt}{'' if complete else '; the remaining blocks (requests R43, R52) were not complete when this file was written'}).
 Files `data/s16_b_a/raw/r_*.txt`; `items.csv`, `curves.csv`, `summary.json` are computed from these blocks
 (they contain the pilot curves again).
 
@@ -54,7 +54,7 @@ ok = g('G0_fail') == 0 and g('A1_fail') == 0 and fail_a2 == 0 and xbad == 0
 if ok and nz >= 2000:
     v = (f"G0: passed ({g('G0_tested')} items). A1: no failure ({g('A1_tested')} items). A2' with the frozen constant: no failure, "
          f"{nz} items with nonzero right-hand side (threshold 2000). **Verdict for A1 and A2': CONSISTENT**"
-         + ("" if complete else f" on the completed part of the sample ({cur.get('ok', 0)} of 1969 classes; the sample-size condition of the criterion is met, the coverage condition \"all 1969 classes\" is not: the remaining blocks are produced by request R43 and are analysed by rerunning `analyse.py` and `fill_report.py`)")
+         + ("" if complete else f" on the completed part of the sample ({cur.get('ok', 0)} of 1969 classes; the sample-size condition of the criterion is met, the coverage condition \"all 1969 classes\" is not: the remaining blocks are produced by requests R43 and R52 and are analysed by rerunning `analyse.py` and `fill_report.py`)")
          + ".\n**Verdict for A2 as literally stated in `research/TRACK_B.md`: REFUTED** (kill rule; Section 4.1), the missing factor being n_l (and the period normalisation c_inf/2).")
 elif ok:
     v = f"No failure, but only {nz} nonzero items (threshold 2000). **Verdict: INCONCLUSIVE** (sample too small)."

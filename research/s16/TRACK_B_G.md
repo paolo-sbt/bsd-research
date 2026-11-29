@@ -209,3 +209,142 @@ Nothing in this section is proved. The factor Sha_an of C_1, untested in (f), is
 - The pilot class 12480o was seen before the extension of the sample (Section 1); the predictions and kill
   rules were fixed before any data.
 - "Optimal" means curve number 1 of the class in `allbsd.*`.
+
+## Extension (20:10Z)
+
+### E.1 What the tables allow
+
+Rank-1 optimal curves of `allbsd.*` (conductor < 500000) have Sha_an in {1, 4, 9, 16, 25} only: 4140 classes
+with 4, 400 with 9, 23 with 16, 14 with 25, none with 49, 121 or 169 (these values occur only in rank 0, where
+F1 does not apply). So q | Sha_an can be tested only for q = 5, Sha_an = 25 (the 14 classes of Section 3), and
+"q exactly dividing Sha_an" does not occur (Sha_an is a square). The extension therefore has two parts:
+(A) more classes with q not dividing Sha_an; (B) a finer study of the 14 classes with Sha_an = 25 at q = 5.
+
+### E.2 Predictions of the extension (written before any run of the extension)
+
+Notation. For a prime l not dividing N with q^k | l-1, g = `znprimroot(l)`, put
+  delta_k(l) = sum_{a=1}^{(l-1)/2} [a/l]^+ log_g(a)   in Z_(q)/q^k   (log_g(a) taken modulo q^k);
+delta_1 is the delta(l) of F1. C_1 := (comp/2) Sha_an Tam/tors^2 (a rational number, q-integral when q does
+not divide tors). B_l := B_l(P,P) in F_q is the Tate-pairing logarithm of F1, to the same base g, defined when
+q | n_l (computed with T = (n_l/q) P).
+
+Part A (q not dividing Sha_an; sample: 40 further classes with Sha_an = 4 spread over the whole conductor
+range, 60 further classes with Sha_an = 9 spread likewise, the 11 remaining classes with Sha_an = 16;
+q in {5, 7, 11, 13}; same pipeline, same hypotheses as Section 1).
+- EA0 = P0 (constant nonzero ratio, zeros matching).
+- EA1 = P1-with, now the only candidate: c_1(E,q) = C_1 mod q in every pair under the hypotheses.
+Kill rule: one pair (rechecked) with a non-constant ratio or c_1 != C_1 mod q.
+
+Part B (Sha_an = 25, q = 5, the 14 classes; classes with 5 | tors would be excluded, none occurs).
+Heuristic behind all three statements: delta_k(l) = C_1 h_l(P,P) with an integral local term h_l(P,P) that
+reduces to B_l modulo q at admissible primes (this is F1 + F3 read 5-adically; it is a guess, not a result).
+- EB1 (vanishing does not need admissibility). For every prime l = 1 mod 5, l not dividing N, whatever
+  v_5(n_l): delta_1(l) = 0 mod 5. Reported by strata v_5(n_l) = 0, 1, >= 2 (stratum 1 is P2, already tested on
+  76 items; strata 0 and >= 2 are new).
+- EB2 (vanishing modulo q^2). For every prime l = 1 mod 25, l not dividing N: delta_2(l) = 0 mod 25.
+  Same strata. (If the truth were "vanishing mod q only", delta_2(l)/5 would be a uniform residue mod 5.)
+- EB3 (next-order term, the first place where a nonzero value is predicted). For every prime l = 1 mod 125,
+  l not dividing N, with 5 exactly dividing n_l:
+    delta_3(l) = 25 * ( (C_1/25) B_l mod 5 )   in Z/125,
+  that is: delta_3(l) = 0 mod 25 and delta_3(l)/25 = (comp/2) Tam (Sha_an/25)/tors^2 * B_l mod 5; in particular
+  delta_3(l) = 0 mod 125 when 5 | Tam (class 270928k, Tam = 40) and delta_3(l) != 0 mod 125 exactly when
+  B_l != 0 and 5 does not divide Tam.
+Kill rules: EB1/EB2: one item (rechecked) with a nonzero value in strata v_5(n_l) <= 1 kills the statement;
+a nonzero value in stratum >= 2 kills it for that stratum only (the heuristic is weakest there). EB3: one item
+(rechecked) with delta_3(l) != predicted value kills EB3.
+Calibration of the new code (not a prediction): on classes with Sha_an = 1 of conductor < 100 the reduction of
+delta_k(l) modulo 5 must equal the delta(l) of the tables of (f) where available, and satisfy F1 with the
+frozen C_1 at admissible primes, including primes l = 1 mod 125.
+Numerical device as in Section 2, with a shorter series for the large primes of EB3 (cut n <= 2.5 l sqrt N,
+tail about 10^-7) and recognition among rationals of denominator <= 24, rejection above 10^-5.
+
+Addition to E.2 (written at 21:15Z, after the first shard of part B, 5 classes, had given only 5 items for EB3,
+all in agreement, and before the second pass was run): second pass for EB3 on the 14 classes, restricted to
+primes l = 1 mod 125 with 5 exactly dividing n_l, range extended to l <= 10000 and 3.0 l sqrt N <= 1.3*10^7.
+Same statement EB3, same kill rule. Also noted before the main run of part B: one class (196794cd, one prime
+per stratum, 8 items, file `h_test.txt`) was computed as a test of the code with the series cut at 2.5 l sqrt N;
+its distances (up to 4*10^-6) were close to the rejection threshold, so the cut was raised to 3.0 l sqrt N for
+all runs of part B. That test ran directly and lasted about 7 minutes instead of the intended 2 (a calibration
+class of conductor 37 was given primes up to 10^5; the prime range was then capped at 8000).
+
+### E.3 Runs of the extension
+
+Request R56 in the queue at priority 99: part A in 4 shards (`t_ext_a1..a4.txt`, all 111 lines of `in_ext.txt`);
+part B in 3 shards (`h_sha25_b1..b3.txt`, the 14 lines of `in_sha25.txt`) and the second pass for EB3 in one
+shard (`h_sha25_e.txt`, all 14 classes). All eight ended by themselves with exit 0. The request is nevertheless
+recorded as "failed" by the queue because six other shards were cancelled while still queued and never ran:
+two with malformed arguments (resubmitted correctly), a calibration shard and two second-pass shards that
+could not start before the 22:10Z stop (jobs of priority 100-102 held both slots from 21:17Z to 21:51Z).
+Direct runs (one thread each): the code test of E.2 (`h_cal.txt`, `h_test.txt`; about 7 minutes, over the
+2-minute limit) and one check of 2 classes of part B while the queue was blocked (`h_sha25_d1.txt`, 74 s; the
+same classes were later recomputed by shard b2). 63 items of part B were computed twice: identical values.
+No process is left running.
+
+### E.4 Results, part A (q not dividing Sha_an)
+
+111 further classes (Sha_an = 4: 40, 9: 60, 16: 11; conductors 59280 to 497872), every generator accepted
+(no `NOBASIS`), 1307 primes, denominators 1 or 2, largest distance 2.2*10^-11, no warning line.
+Summary `summary_ext.txt`, per-class table `table_ext.md`.
+
+| statement | pairs (E,q) | items | failures |
+|---|---|---|---|
+| EA0 = P0 | 287 with a nonzero item (+6 with only zero items, +58 without admissible prime in range) | 840 nonzero, 124 zero | 0 |
+| EA1 = P1-with, pairs where it differs from the candidate without Sha_an | 278: 278 agree (Sha_an = 4: 97, 9: 156, 16: 25; tors = 1: 218, 2: 55, 3: 5; comp = 1: 161, 2: 117) | - | 0 |
+| candidates equal (Sha_an = 16, q = 5) | 9, all equal to the common value | - | 0 |
+
+Chance of the 278 agreements for uniform nonzero residues: 10^-237. Controls: q | N, 84 pairs, constant ratio
+in all with items, equal to C_1 mod q in the 78 that have a nonzero item; q | Tam, 8 pairs, 48 items,
+delta = 0 on all, B != 0 on 34; uncertified surjectivity, 1 pair, constant.
+Together with Section 3: 177 classes with Sha_an in {4, 9, 16, 25}, 460 pairs with constant nonzero ratio,
+446 discriminating pairs, all equal to (comp/2) Sha_an Tam/tors^2 mod q.
+
+### E.5 Results, part B (Sha_an = 25, q = 5, all 14 classes)
+
+358 distinct primes-items (`summary_h.txt`), denominators 1 or 2, largest distance 2.3*10^-6 (threshold 10^-5),
+no warning line.
+
+| statement | stratum v_5(n_l) = 0 | = 1 | >= 2 | failures |
+|---|---|---|---|---|
+| EB1: delta_1(l) = 0 mod 5, primes l = 1 mod 5 | 153 items | 121 items (B != 0 on 105) | 84 items (B != 0 on 55) | 0 |
+| EB2: delta_2(l) = 0 mod 25, primes l = 1 mod 25 | 97 items | 65 items | 30 items | 0 |
+| EB3: delta_3(l) = 25 (C_1/25) B_l mod 125, primes l = 1 mod 125 | - | 18 items on 10 classes | - | 0 |
+
+EB3 in detail: the predicted value is nonzero in 14 items and each observed value (25, 50, 75 or 100) is the
+predicted one; it is zero in 4 items (three with B_l = 0; one with B_l = 4 on 270928k, where 5 | Tam and the
+prediction is 0 mod 125) and the observed value is 0 mod 125 in all four. The 18 items are listed in
+`summary_h.txt`. Chance of 18 agreements if delta_3/25 were uniform mod 5: 5^-18, about 10^-12.6.
+Not predicted, reported only: at primes l = 1 mod 125 with v_5(n_l) = 0 (41 items) delta_3 is 0 mod 25 in all and
+0 mod 125 in 11; with v_5(n_l) >= 2 (7 items) it is 0 mod 125 in 5. So modulo 125 the sums do not vanish in
+general: the vanishing is exactly to the order v_5(Sha_an) = 2 that C_1 predicts, also at non-admissible primes.
+Contrast (calibration class 37a, Sha_an = 1, `h_cal.txt`, 27 items): at primes with v_5(n_l) = 0 delta_1 is
+nonzero in 6 of 9 items, so EB1 in that stratum is not automatic; at the 18 items with v_5(n_l) >= 1 (among them
+6 primes l = 1 mod 125) the reduction of delta_k modulo 5 equals C_1 B_l. The calibration of the new code
+rests on this single class (the queued calibration shard on 10 classes did not run).
+
+### E.6 Verdicts of the extension
+
+- EA0, EA1: CONSISTENT (287 pairs, 278 discriminating, no failure). The constant
+  C_1 = (comp/2) Sha_an Tam/tors^2 has now passed 446 discriminating pairs on 177 classes.
+- EB1: CONSISTENT in the three strata (358 items; 237 of them outside the admissible stratum already covered
+  by P2). The vanishing for q | Sha_an does not depend on q exactly dividing n_l.
+- EB2: CONSISTENT in the three strata (192 items): with 25 | Sha_an the sums vanish modulo 25, not only modulo 5.
+- EB3: CONSISTENT (18 of 18): the first non-vanishing term is 25 (C_1/25) B_l, with the same constant C_1 and
+  the same local term B_l as in F1. This is the first test of F3 beyond the residue of C_1 modulo q: it sees
+  the 5-adic valuation of C_1 (2, or 3 when 5 | Tam) and its unit part modulo 5.
+- Not testable from the tables: q = 7, 11, 13 dividing Sha_an (no rank-1 class with Sha_an = 49, 121, 169);
+  q exactly dividing Sha_an; rank 2.
+Nothing here is proved; all statements remain conjectures supported by exact-after-rounding identities.
+
+### E.7 Limitations added by the extension
+
+- Those of Section 5 (rounded numerical symbols, no exact comparison at these conductors, Sha_an analytic).
+  In part B the series is shorter (distances up to 2.3*10^-6) and the recognition assumes denominators <= 24.
+- delta_k uses logarithms modulo 5^k to the base `znprimroot(l)`; B_l uses the same base, so EB3 does not depend
+  on the base, but both sides come from one code (no independent implementation of the pairing).
+- EB3 rests on 18 items (10 of the 14 classes have an admissible prime l = 1 mod 125 within l <= 10000 and
+  3.0 l sqrt N <= 1.3*10^7); 4 of the 18 are predicted zeros.
+- The heuristic "delta_k(l) = C_1 h_l(P,P) with h_l integral" was tested only through EB1-EB3; at primes with
+  v_5(n_l) != 1 no formula for h_l modulo 5 was proposed or tested.
+- One class (196794cd, 8 items) was seen in the code test before the main run of part B; the predictions
+  EB1-EB3 were written before that test. The second pass for EB3 was added after 5 items were known (E.2).
+- Part A classes were chosen by a fixed rule (evenly spaced in the list ordered by conductor), not at random.

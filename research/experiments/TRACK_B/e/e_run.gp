@@ -15,7 +15,6 @@ Mmax=genv("E_MMAX",4*10^8); regref=genv("E_REG",0); tors=genv("E_TORS",1); tam=g
 sha=round(genv("E_SHA",1)); outf=getenv("E_OUT"); reftri=genv("E_REFTRI",0); np=genv("E_NP",5);
 tag=Str(lab," ",q);
 E=ellinit(ainvs); N=ellglobalred(E)[1];
-if(!issquarefree(N), print("DROP ",tag," conductor not squarefree (table index not implemented)"); quit);
 \\ --- saturated basis, confirmed against the tabulated regulator
 G=[]; for(eff=0,3, R=ellrank(E,eff); if(#R[4]>=3, G=R[4]; break));
 if(#G!=3, print("FAIL ",tag," basis: ",#G," points found"); quit);
@@ -29,7 +28,7 @@ f1=0;f2=0;f3=0;
   if(t!=0&&D!=0, if(issquare(D),f1=1,f2=1)); u=t^2/d;
   if(u!=0&&u!=1&&u!=2&&u!=4&&u^2-3*u+1!=0,f3=1); if(f1&&f2&&f3,break))};
 surj=(f1&&f2&&f3);
-print("HYP ",tag," N=",N," tors=",tors," tam=",tam," sha=",sha," qfree=",hyp," surj=",surj," regrelerr=",precision(relerr*1.,9)," basis=",G);
+print("HYP ",tag," N=",N," tors=",tors," tam=",tam," sha=",sha," discsign=",sign(E.disc)," qfree=",hyp," surj=",surj," regrelerr=",precision(relerr*1.,9)," basis=",G);
 if(!hyp||!surj, print("DROP ",tag," hypothesis fails (qfree=",hyp,", surj=",surj,")"); quit);
 \\ --- admissible primes
 L=[]; forprime(l=5,10^6, if(#L>=np,break); if(l%q==1&&N%l, my(n=ellcard(E,l)); if(n%q==0&&n%(q^2), L=concat(L,[l]))));
@@ -48,11 +47,11 @@ gen=vector(np); PHI=matrix(np,3); U=vector(np);
   my(s=sum(a=1,(l-1)/2,mu(a,l)*(znlog(Mod(a,l),gl)%q)));
   print("PRIME ",tag," l=",l," n=",n," g=",gen[i]," phi=",PHI[i,]," u=",U[i]);
   print("E0S ",tag," l=",l," sum=",s," modq=",if(denominator(s)%q,lift(Mod(s,q)),"NA")))};
-\\ --- table of the plus symbol on P^1(Z/N), N squarefree: class (g,e), g | N, e mod N/g
+\\ --- table of the plus symbol on P^1(Z/N): class (g,e), g | N, e mod N/g, gcd(e,g,N/g)=1 (other slots unused, 0)
 dv=divisors(N); F=List(); offs=vector(#dv); cnt=0;
 {for(k=1,#dv, my(g=dv[k],ng=N/dv[k]); offs[k]=cnt;
-  for(e=0,ng-1, my(d=e,bz,a,b,fr); while(gcd(d,g)!=1,d+=ng); bz=bezout(d,g); a=bz[1]; b=-bz[2];
-    fr=if(d==0,oo,b/d); listput(F,mseval(Ms,xpm,[fr,a/g])); cnt++))};
+  for(e=0,ng-1, my(d=e,bz,a,b,fr); cnt++; if(gcd(gcd(e,ng),g)!=1, listput(F,0); next); while(gcd(d,g)!=1,d+=ng); bz=bezout(d,g); a=bz[1]; b=-bz[2];
+    fr=if(d==0,oo,b/d); listput(F,mseval(Ms,xpm,[fr,a/g]))))};
 F=Vec(F); Dn=lcm(apply(denominator,F));
 if(Dn%q==0, print("FAIL ",tag," symbol denominator ",Dn," divisible by q"); quit);
 \\ --- reference sums with mseval (cross-checks of e_sum.c)

@@ -1,0 +1,37 @@
+classes: 14 ; items: 358 ; max denominator 2 ; max distance 2.32e-06
+  EB1_items_vn0 = 153
+  EB1_items_vn1 = 121
+  EB1_items_vn2+ = 84
+  EB1_zero_with_B_nonzero_vn1 = 105
+  EB1_zero_with_B_nonzero_vn2+ = 55
+  EB2_items_vn0 = 97
+  EB2_items_vn1 = 65
+  EB2_items_vn2+ = 30
+  EB3_items = 18
+  EB3_items_predicted_nonzero = 14
+  k3_other_items_vn0 = 41
+  k3_other_items_vn2+ = 7
+  k3_other_zero_mod_q3_vn0 = 11
+  k3_other_zero_mod_q3_vn2+ = 5
+EB3 items:
+  196794cd l=5501 n_l=5570 delta_3=50 B=3 predicted=50 ok
+  196794cd l=9001 n_l=9040 delta_3=25 B=4 predicted=25 ok
+  270928k l=3251 n_l=3315 delta_3=0 B=4 predicted=0 ok
+  271774a l=2251 n_l=2255 delta_3=0 B=0 predicted=0 ok
+  271774a l=3251 n_l=3235 delta_3=100 B=3 predicted=100 ok
+  271774a l=7001 n_l=6995 delta_3=25 B=2 predicted=25 ok
+  384208l l=751 n_l=795 delta_3=25 B=4 predicted=25 ok
+  397768b l=3001 n_l=2995 delta_3=75 B=2 predicted=75 ok
+  401842a l=3001 n_l=2980 delta_3=50 B=4 predicted=50 ok
+  401842a l=3251 n_l=3320 delta_3=50 B=4 predicted=50 ok
+  402486ba l=3001 n_l=3030 delta_3=50 B=1 predicted=50 ok
+  440789a l=3251 n_l=3290 delta_3=100 B=4 predicted=100 ok
+  447408k l=751 n_l=720 delta_3=0 B=0 predicted=0 ok
+  447408k l=4751 n_l=4780 delta_3=0 B=0 predicted=0 ok
+  447408k l=5501 n_l=5580 delta_3=25 B=4 predicted=25 ok
+  463761l l=251 n_l=270 delta_3=100 B=4 predicted=100 ok
+  463761l l=4001 n_l=4040 delta_3=25 B=1 predicted=25 ok
+  463761l l=5501 n_l=5460 delta_3=75 B=3 predicted=75 ok
+items computed twice: 63 ; with different values: 0
+failures: 0
+warning lines (R/X/W): 0
