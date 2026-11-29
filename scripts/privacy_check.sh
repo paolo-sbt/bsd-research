@@ -48,7 +48,14 @@ scan_text() {
     if printf '%s' "$txt" | grep -Fqi -- "$s"; then report "local identifier in $name"; fi
   done
   if [ -n "${PRIVACY_EXTRA_TERMS:-}" ] && [ -f "$PRIVACY_EXTRA_TERMS" ]; then
-    if printf '%s' "$txt" | grep -Eqi -f "$PRIVACY_EXTRA_TERMS"; then report "forbidden term in $name"; fi
+    # Single exception decided by the owner (2026-11-29): the exact whole lines listed in
+    # provenance_allow.txt (next to the terms file) are skipped, and only in paper/main.tex.
+    local allow chk="$txt"
+    allow="$(dirname "$PRIVACY_EXTRA_TERMS")/provenance_allow.txt"
+    if [ "$name" = "paper/main.tex" ] && [ -s "$allow" ]; then
+      chk="$(printf '%s\n' "$txt" | grep -Fxv -f "$allow" || true)"
+    fi
+    if printf '%s' "$chk" | grep -Eqi -f "$PRIVACY_EXTRA_TERMS"; then report "forbidden term in $name"; fi
   fi
 }
 
