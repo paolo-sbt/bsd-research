@@ -1,0 +1,22 @@
+# fyzmod1_2023 -- Feng, Yun, Zhang: Modularity of higher theta series I: cohomology of the generic fiber
+
+## Bibliographic data
+- Tony Feng, Zhiwei Yun, Wei Zhang. Modularity of higher theta series I: cohomology of the generic fiber. arXiv:2308.10979 (version 3). Journal publication not verified.
+- URL read: https://arxiv.org/abs/2308.10979 via HTML rendering https://ar5iv.org/abs/2308.10979. Section/theorem numbers only.
+
+## Abstract (quoted)
+"In a previous paper we constructed higher theta series for unitary groups over function fields, and conjectured their modularity properties. Here we prove the generic modularity of the $\ell$-adic realization of higher theta series in cohomology. The proof debuts a new type of Fourier transform, occurring on the Borel-Moore homology of moduli spaces for shtuka-type objects, that we call the arithmetic Fourier transform. Another novelty in the argument is a sheaf-cycle correspondence extending the classical sheaf-function correspondence, which facilitates the deployment of sheaf-theoretic methods to analyze algebraic cycles. Although the modularity property is a statement within classical algebraic geometry, the proof relies on derived algebraic geometry, especially a nascent theory of derived Fourier analysis on derived vector bundles, which we develop."
+
+## Setup and Theorem 1.1.1 (quoted, Section 1.1)
+$X'\to X$ etale double cover of smooth projective curves over $\mathbf F_q$, $p>2$; $n\ge m\ge1$, $r\ge0$. Higher theta series $\widetilde Z^r_m:\operatorname{Bun}_{\widetilde P_m}(k)\to\operatorname{Ch}_{r(n-m)}(\operatorname{Sht}^r_{GU(n)})$ (similitude version, constructed in [FYZ21b, Section 4]). $\ell$-adic realisation $|\widetilde Z^r_m|_\ell$ into Borel-Moore homology $\mathrm H^{BM}_{2r(n-m)}(\operatorname{Sht}^r_{GU(n)})$.
+"Theorem 1.1.1. The composition $\operatorname{Bun}_{\widetilde{P}_{m}}(k)\xrightarrow{|\widetilde{Z}^{r}_{m}|_{\ell}}\mathrm{H}^{\operatorname{BM}}_{2r(n-m)}(\operatorname{Sht}^{r}_{GU(n)})\rightarrow\varprojlim_{\mu}\mathrm{H}^{\operatorname{BM}}_{2r(n-m)}(\operatorname{Sht}^{r,\leq\mu}_{GU(n)}\times_{(X^{\prime})^{r}}\eta^{r})$ descends through $\operatorname{Bun}_{\widetilde{P}_{m}}(k)\twoheadrightarrow\operatorname{Bun}_{GU(2m)}(k)$ . In other words, its value on $(\mathcal{G},\mathfrak{M},h,\mathcal{E})\in\operatorname{Bun}_{\widetilde{P}_{m}}(k)$ is independent of the Lagrangian sub-bundle $\mathcal{E}\subset\mathcal{G}$ ."
+Restrictions: (i) to quasi-compact open substacks $\operatorname{Sht}^{r,\le\mu}$ (Harder-Narasimhan bound $\mu$); (ii) to the "generic locus" over $\eta^r=\operatorname{Spec}(F'\otimes_k\cdots\otimes_kF')\to (X')^r$ (contains the generic point of $(X')^r$ and also e.g. the generic point of the diagonal). Statement is in $\ell$-adic Borel-Moore homology, not in Chow groups.
+
+## Statements about number fields (quoted, Section 1)
+- "the modularity of arithmetic theta series has so far only been accessible through the codimension one (i.e., divisor) case; ... In particular, it has so far been inaccessible in situations with no arithmetic theta series of codimension one, such as unitary groups with signature $(p,q)$ where both $p,q>1$."
+- "for each $r\geq 0$ , there are higher theta series $\widetilde{Z}^{r}$ that specialize to classical theta functions when $r=0$ , and arithmetic theta series when $r=1$ ... these higher arithmetic theta series are related to higher derivatives of Siegel-Eisenstein series, a generalization of the Siegel-Weil and arithmetic Siegel-Weil formulas."
+- Section 1.2: Kudla-Millson [KM90] (Betti cohomology of the geometric generic fibre), Borcherds [Bor99] (codimension 1 orthogonal), Zhang [Zha09] and Bruinier-Westerholt-Raum [BWR15] (arbitrary codimension, orthogonal generic fibre); "Unfortunately for us, no analogue of Borcherds lifting exists in positive characteristic", and the Kudla-Millson argument "relies fundamentally on features that do not exist in positive characteristic". "our proof is completely different from existing proofs of modularity for arithmetic theta series."
+- On singular coefficients: function-field constant term $[\mathcal Z^r_{\mathcal E}(0)]$ is an infinite sum over sub-bundles $\mathcal K\subset\mathcal E$ (1.2.1); "what happens over number fields is that only one summand from (1.2.1) appears ... because the other pieces are precluded by considerations at the archimedean place."
+
+## Not accessed / not checked
+Proof sections (arithmetic Fourier transform, sheaf-cycle correspondence); journal status.

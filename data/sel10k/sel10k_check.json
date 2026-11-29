@@ -1,0 +1,42 @@
+{
+ "classes_in_range": 20728,
+ "curves_in_range": 33614,
+ "classes_r_an_le_1": 19347,
+ "classes_r_an_ge_2": 1381,
+ "excluded_all_in_range_r_an_0": true,
+ "classes_in_scope": 19333,
+ "rows": 19333,
+ "rows_equal_scope": true,
+ "status_in_csv": {
+  "certified": 19332,
+  "error": 1
+ },
+ "rows_certified_rechecked": 19332,
+ "row_check_failures": {},
+ "crosscheck_mismatches_vs_table": {
+  "tors": 0,
+  "tam": 0,
+  "sha_an_ord2": 0,
+  "ainvs": 0
+ },
+ "8190a_rerun_failures": [],
+ "8190a_rerun": {
+  "r2": "1",
+  "s": "0",
+  "ord2_L": "0",
+  "n0": "32768",
+  "den": "8192",
+  "twist_D": "-2519",
+  "twist_int": "256",
+  "point": "[3, 9]",
+  "err_log10": "-72",
+  "log10M2": "17"
+ },
+ "out_of_scope_justification": {
+  "modsym_exact_zero": 1342,
+  "lemma_R0_numerical_zero": 38,
+  "rank_ge_3": 1
+ },
+ "out_of_scope_unjustified": {},
+ "ALL_OK": true
+}

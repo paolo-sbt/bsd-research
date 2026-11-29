@@ -1,0 +1,25 @@
+{
+ "curves_ours": 64687,
+ "curves_ecdata": 64687,
+ "curves_elldata": 64687,
+ "classes_ours": 38042,
+ "classes_ecdata": 38042,
+ "classes_elldata": 38042,
+ "ours_eq_ecdata": true,
+ "ours_eq_elldata": true,
+ "max_conductor_ours": 9999,
+ "diff_ecdata": [],
+ "diff_elldata": [],
+ "root_plus_classes_ours": 18419,
+ "root_plus_classes_modsym": 18419,
+ "root_plus_sets_equal": true,
+ "root_plus_r_an_flag_mismatch": [],
+ "same_ap_pairs_within_conductor": [],
+ "scope_r_an_ge_2": 1970,
+ "scope_by_root": {
+  "1": 1969,
+  "-1": 1
+ },
+ "scope_r_an_uniform_in_class": true,
+ "gp_version": "[2, 19, 1]"
+}

@@ -1,0 +1,35 @@
+{
+ "candidates": 76456,
+ "curves_found": 462,
+ "j_mismatch": [],
+ "table_cm_curves": 462,
+ "found_not_in_table": [],
+ "table_not_found": [],
+ "cm_classes": 189,
+ "classes_isog_ok": 189,
+ "classes_all_cm": 189,
+ "classes_with_maximal_order_curve": 189,
+ "mode_counts": {
+  "w+": 99,
+  "w-": 90,
+  "none": 0
+ },
+ "w_pari_disagrees": [],
+ "excluded": 185,
+ "kept": [
+  "4761b",
+  "8649b",
+  "9248g",
+  "9747f"
+ ],
+ "kept_modes": {
+  "4761b": "w+",
+  "8649b": "w+",
+  "9248g": "w+",
+  "9747f": "w+"
+ },
+ "modsym_disagrees_with_w+_cert": [],
+ "kept_with_nonzero_modsym": [],
+ "seconds_enumeration": 1.16,
+ "seconds_total": 6.14
+}

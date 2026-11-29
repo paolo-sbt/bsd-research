@@ -1,0 +1,24 @@
+{
+ "files": [
+  "data/zeven/cert_0of1.csv"
+ ],
+ "rows": 2572,
+ "expected_rows": 2572,
+ "same_label_set": true,
+ "duplicates": 0,
+ "pos_rows": 2389,
+ "pos_by_R": {
+  "2": 2388,
+  "3": 1
+ },
+ "nonvan_rows": 183,
+ "certified": 2572,
+ "failures": 0,
+ "min_lam_lo_pos": 4.767028686267809,
+ "min_abs_lam_nonvan": 4.732370935346109,
+ "max_rel_diff_vs_pari": 2.219e-16,
+ "rel_diff_unavailable": 0,
+ "w_pari_disagrees": [],
+ "max_M": 1370,
+ "max_seconds": 0.14
+}
