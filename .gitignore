@@ -18,3 +18,5 @@ data/sweep/
 data/modsym/
 paper/*.xdv
 data/modsym_w*.log
+# transient in-progress outputs of running jobs (checkpoint.sh in-flight hold, ERR-020)
+*.part

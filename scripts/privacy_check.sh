@@ -4,6 +4,8 @@
 # Usage:
 #   scripts/privacy_check.sh --staged          # pre-commit: staged blobs only (default)
 #   scripts/privacy_check.sh --tree            # every tracked file in the working tree
+#   scripts/privacy_check.sh --all             # --tree plus untracked, non-ignored files
+#                                              # (run before ending a task that wrote new files)
 #   scripts/privacy_check.sh --history         # every blob, author and message in all history
 #   scripts/privacy_check.sh --msg FILE        # commit-msg: one message file
 #
@@ -60,12 +62,12 @@ case "$MODE" in
       scan_text "filename $f" <<< "$f"
     done < <(git diff --cached --name-only --diff-filter=ACMR)
     ;;
-  --tree)
+  --tree|--all)
     while IFS= read -r f; do
       [ -f "$f" ] || continue
       if is_text < "$f"; then scan_text "$f" < "$f"; fi
       scan_text "filename $f" <<< "$f"
-    done < <(git ls-files)
+    done < <(git ls-files; if [ "$MODE" = --all ]; then git ls-files --others --exclude-standard; fi)
     ;;
   --history)
     while IFS= read -r f; do scan_text "filename $f" <<< "$f"; done < <(
@@ -85,7 +87,7 @@ case "$MODE" in
     scan_text "commit message" < "$2"
     if grep -Eqi '^(co''-authored''-by|signed''-off''-by):' "$2"; then report "attribution trailer in commit message"; fi
     ;;
-  *) echo "usage: $0 [--staged|--tree|--history|--msg FILE]" >&2; exit 2 ;;
+  *) echo "usage: $0 [--staged|--tree|--all|--history|--msg FILE]" >&2; exit 2 ;;
 esac
 
 [ "$fail" -eq 0 ] && exit 0
